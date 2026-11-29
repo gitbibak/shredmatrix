@@ -35,6 +35,7 @@ const LongevityPanel = lazy(() => import('./LongevityPanel'));
 const PushPermission = lazy(() => import('./PushPermission'));
 const MilestoneStoryPrompt = lazy(() => import('./MilestoneStoryPrompt'));
 const HeardFromCard = lazy(() => import('./HeardFromCard'));
+const EmailReminderCard = lazy(() => import('./EmailReminderCard'));
 const EngagementSlot = lazy(() => import('./EngagementSlot'));
 
 const DailyChallenge = lazy(() => import('./DailyChallenge'));
@@ -372,6 +373,7 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
               <motion.div variants={containerVariants} initial="hidden" animate="visible">
                 <motion.div variants={columnVariants} className="max-w-4xl mx-auto space-y-4">
                   <TodayFocusPanel plan={plan} onNavigate={navigateFromToday} />
+                  <EmailReminderCard key={`email-${user?.id}`} userId={user?.id} lang={lang} />
                   <EngagementSlot key={user?.id} lang={lang} />
                   <MilestoneStoryPrompt key={`review-${user?.id}`} lang={lang} userId={user?.id} />
                   <Challenge28Card plan={plan} onPlanUpdate={onPlanUpdate} lang={lang} />

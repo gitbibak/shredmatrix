@@ -439,3 +439,9 @@ enabled = true
 # Requests are authenticated inside the function with a Vault-backed cron secret.
 verify_jwt = false
 entrypoint = "./functions/send-push/index.ts"
+
+[functions.send-lifecycle-email]
+enabled = true
+# Cron calls carry the Vault-backed secret; unsubscribe links carry a per-member token.
+verify_jwt = false
+entrypoint = "./functions/send-lifecycle-email/index.ts"

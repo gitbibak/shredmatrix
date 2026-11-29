@@ -1,0 +1,32 @@
+export const emailReminderCopy = {
+  tr: {
+    title: 'Planını e-postayla hatırlatalım mı?',
+    desc: 'Sadece 2 kısa e-posta: 2. gün ilk antrenmanın, 7. gün haftalık durumun. Reklam yok, istediğin an tek tıkla kapatabilirsin.',
+    yes: 'Evet, hatırlat',
+    no: 'Hayır, teşekkürler',
+    on: 'Tamam, e-posta hatırlatmaları açık.',
+    error: 'Kaydedilemedi. Bağlantını kontrol edip tekrar dene.',
+    toggle: 'E-posta hatırlatmaları',
+    toggleDesc: '2. ve 7. gün kısa hatırlatma e-postası.',
+  },
+  en: {
+    title: 'Want email reminders for your plan?',
+    desc: 'Just 2 short emails: your first workout on day 2 and a check-in on day 7. No ads, and you can turn them off with one click.',
+    yes: 'Yes, remind me',
+    no: 'No, thanks',
+    on: 'Done, email reminders are on.',
+    error: 'Could not save. Check your connection and try again.',
+    toggle: 'Email reminders',
+    toggleDesc: 'A short reminder email on day 2 and day 7.',
+  },
+  es: {
+    title: '¿Te recordamos tu plan por correo?',
+    desc: 'Solo 2 correos breves: tu primer entreno el día 2 y un repaso el día 7. Sin publicidad, y puedes desactivarlos con un clic.',
+    yes: 'Sí, recuérdamelo',
+    no: 'No, gracias',
+    on: 'Listo, los recordatorios por correo están activos.',
+    error: 'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.',
+    toggle: 'Recordatorios por correo',
+    toggleDesc: 'Un correo breve el día 2 y el día 7.',
+  },
+};

@@ -146,6 +146,8 @@ describe('WorkoutPanel guided session', () => {
     expect(trackEvent).toHaveBeenCalledWith('workout_session_abandoned', {
       progressBucket: 'under_25',
       exitMethod: 'button',
+      openBucket: 'under_15s',
+      exercisesSeen: 1,
     });
 
     expect(await screen.findByText('Resume where you left off')).toBeInTheDocument();
@@ -166,7 +168,7 @@ describe('WorkoutPanel guided session', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
 
     const exits = trackEvent.mock.calls.filter(([name]) => name === 'workout_session_abandoned');
-    expect(exits).toEqual([['workout_session_abandoned', { progressBucket: 'none', exitMethod: 'escape' }]]);
+    expect(exits).toEqual([['workout_session_abandoned', { progressBucket: 'none', exitMethod: 'escape', openBucket: 'under_15s', exercisesSeen: 1 }]]);
   });
 
   it('records a failed guided save without treating the finish attempt as an exit', async () => {
@@ -186,10 +188,10 @@ describe('WorkoutPanel guided session', () => {
     expect(screen.getByRole('dialog', { name: 'Pull' })).toBeInTheDocument();
     await waitFor(() => expect(within(session).getByLabelText('Close')).toBeEnabled());
     fireEvent.click(within(session).getByLabelText('Close'));
-    expect(trackEvent).toHaveBeenCalledWith('workout_session_abandoned', {
+    expect(trackEvent).toHaveBeenCalledWith('workout_session_abandoned', expect.objectContaining({
       progressBucket: 'under_25',
       exitMethod: 'button',
-    });
+    }));
   });
 
   it('does not report abandonment if Escape closes an in-flight successful finish', async () => {

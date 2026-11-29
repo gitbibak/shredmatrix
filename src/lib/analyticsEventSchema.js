@@ -12,6 +12,8 @@ const SHARE = ['cardType', 'destination', 'source'];
 
 export const GROWTH_EVENT_SCHEMAS = Object.freeze({
   visitor_started: { allowed: ['source', 'language'] },
+  email_reminder_prompt_view: { allowed: ['language'] },
+  email_reminder_choice: { allowed: ['language', 'result'], required: ['result'] },
   article_cta_click: { allowed: ['articleSlug', 'language', 'destination'], required: ['articleSlug', 'language', 'destination'] },
   affiliate_link_click: { allowed: ['placement', 'productId', 'language', 'store'], required: ['placement', 'productId'] },
   support_link_click: { allowed: ['placement', 'language'], required: ['placement'] },
