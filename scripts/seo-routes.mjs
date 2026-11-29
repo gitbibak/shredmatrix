@@ -16,6 +16,9 @@ const turkishPageLastmod = {
   'evde-dambil-antrenman-programi': '2026-09-01', 'evde-kas-gelistirme-hareketleri': '2026-09-01', 'baslangic-pilates-programi': '2026-10-15',
 };
 
+// Pages whose title, description or copy changed in the 29 November 2026 audit.
+const TURKISH_UPDATED_2026_11_29 = new Set(["28-gunluk-challenge", "30-gunluk-evde-spor-programi", "40-yas-ustu-evde-spor-programi", "baslangic-pilates-programi", "bazal-metabolizma-hesaplama", "direnc-bandi-antrenman-programi", "evde-dambil-antrenman-programi", "evde-kas-gelistirme-hareketleri", "fotografla-kalori-hesaplama", "gunluk-kalori-ihtiyaci-hesaplama", "kadinlar-icin-evde-spor-programi", "kalori-makro-takibi", "pilates-mi-yoga-mi", "ucretsiz-fitness-uygulamasi", "uyku-meditasyonu", "yoga-uygulamasi"]);
+
 export const BASE_URL = 'https://fullbalance.app';
 
 export const publicPages = [
@@ -36,14 +39,8 @@ export const publicPages = [
   ['/blog', '2026-10-10'],
   ['/en/blog', '2026-10-10'],
   ['/es/blog', '2026-10-10'],
-  ...Object.keys(turkishSeoPages).map((slug) => [`/${slug}`, turkishPageLastmod[slug] || '2026-09-02']),
+  ...Object.keys(turkishSeoPages).map((slug) => [`/${slug}`, TURKISH_UPDATED_2026_11_29.has(slug) ? '2026-11-29' : (turkishPageLastmod[slug] || '2026-09-02')]),
   ...blogArticles.map((article) => [getArticlePath(article), article.updatedAt]),
-  ...internationalSeoPages.map((page) => [
-    page.path,
-    ['/en', '/es'].includes(page.path) ? '2026-10-15' : ['photoCalories', 'calories', 'resistanceBand', 'fourWeekHome', 'womenHome', 'over40'].includes(page.topic)
-      ? '2026-09-02'
-      : page.topic === 'reformer'
-      ? '2026-08-28'
-      : (['homeWorkout', 'homeDumbbell', 'homeMuscle', 'beginnerPilates'].includes(page.topic) ? '2026-08-24' : '2026-08-14'),
-  ]),
+  // Every international landing changed in the 29 November 2026 audit (titles, copy, Pro plan wording).
+  ...internationalSeoPages.map((page) => [page.path, '2026-11-29']),
 ];

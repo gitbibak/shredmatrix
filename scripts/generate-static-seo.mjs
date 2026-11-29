@@ -6,6 +6,7 @@ import { blogArticles } from '../src/data/blogArticles.js';
 import { brandedTitle, getArticleLanguage, getArticlePath, getBlogPath, getBlogCopy } from '../src/data/blogLocale.js';
 import { getLandingBlogArticles } from '../src/data/blogRelated.js';
 import { reviewPages } from '../src/data/reviewPages.js';
+import { loadPublishedReviews } from './published-reviews.mjs';
 import { PRO_PRICE_USD, pricingAlternates, pricingPages } from '../src/data/pricingPages.js';
 import { REFUND_UPDATED, refundAlternates, refundPages } from '../src/data/refundPages.js';
 import { storePrices } from '../src/data/storePrices.js';
@@ -372,9 +373,23 @@ for (const page of internationalSeoPages) {
   await writeRoute(page.path, buildDocument({ title: page.metaTitle, description: page.description, canonical, image: `${BASE_URL}/og/full-balance-og-${page.lang}.png?v=2`, schema, body, lang: page.lang, alternates: page.alternates }));
 }
 
+const publishedReviews = await loadPublishedReviews(rootDir);
+const REVIEW_COPY = {
+  tr: { member: 'Full Balance üyesi', lang: { tr: 'Türkçe', en: 'İngilizce', es: 'İspanyolca' }, none: 'Henüz yayınlanmış yorum yok.', write: 'Uygulamayı kullanıyorsan Profil bölümünden yorum yazabilirsin.', start: 'Ücretsiz başla' },
+  en: { member: 'Full Balance member', lang: { tr: 'Turkish', en: 'English', es: 'Spanish' }, none: 'No published reviews yet.', write: 'If you use the app, you can write a review from your Profile.', start: 'Start free' },
+  es: { member: 'Miembro de Full Balance', lang: { tr: 'turco', en: 'inglés', es: 'español' }, none: 'Todavía no hay reseñas publicadas.', write: 'Si usas la app, puedes escribir una reseña desde tu Perfil.', start: 'Empieza gratis' },
+};
+
 for (const page of reviewPages) {
   const canonical = BASE_URL + page.path;
-  const body = `<main class="static-seo"><a href="${page.lang === 'tr' ? '/' : '/' + page.lang}">Full Balance</a><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.description)}</p></main>`;
+  const copy = REVIEW_COPY[page.lang] || REVIEW_COPY.en;
+  // Own-language reviews first; others keep their original wording with a language note.
+  const ordered = [...publishedReviews].sort((a, b) => Number(b.language === page.lang) - Number(a.language === page.lang));
+  const reviewList = ordered.length
+    ? `<section>${ordered.map((review) => `<figure><blockquote lang="${review.language}"><p>${escapeHtml(review.body)}</p>${review.summary ? `<p>${escapeHtml(review.summary)}</p>` : ''}</blockquote><figcaption>${escapeHtml(review.name ? `${review.name} · ${copy.member}` : copy.member)}${review.language !== page.lang ? ` (${escapeHtml(copy.lang[review.language])})` : ''}${review.date ? ` · <time datetime="${review.date}">${review.date}</time>` : ''}</figcaption></figure>`).join('')}</section>`
+    : `<p>${escapeHtml(copy.none)}</p>`;
+  const register = page.lang === 'tr' ? '/auth?mode=register' : `/auth?mode=register&amp;lang=${page.lang}`;
+  const body = `<main class="static-seo"><a href="${page.lang === 'tr' ? '/' : '/' + page.lang}">Full Balance</a><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.description)}</p>${reviewList}<p>${escapeHtml(copy.write)}</p><p><a href="${register}">${escapeHtml(copy.start)}</a></p></main>`;
   await writeRoute(page.path, buildDocument({ title: page.title + ' | Full Balance', description: page.description, canonical, image: `${BASE_URL}/og/full-balance-og-${page.lang}.png?v=2`, schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: page.title, url: canonical, inLanguage: page.lang }, body, lang: page.lang, alternates: Object.fromEntries(reviewPages.map((p) => [p.lang, p.path])) }));
 }
 
@@ -493,5 +508,13 @@ ${page.faqs.map(([question, answer]) => `<h3>${escapeHtml(question)}</h3><p>${es
 for (const page of alternativePages) {
   await writeRoute(page.path, alternativeDocument(page));
 }
+
+// App-only routes get the shell without the prerendered home hero: it is hidden
+// there anyway, but its high-priority image was still downloaded on every visit
+// to sign-in, onboarding and the dashboard.
+const APP_SHELL_ROUTES = ['/auth', '/dashboard', '/onboarding', '/loading', '/admin', '/pay'];
+const appShell = template.replace(/\n?\s*<div id="seo-static" data-home="true">[\s\S]*?<\/div>\n(\s*)<div id="root"><\/div>/, '\n$1<div id="root"></div>');
+if (appShell === template || appShell.includes('home-bodyweight')) throw new Error('App shell still contains the home hero');
+for (const route of APP_SHELL_ROUTES) await writeRoute(route, appShell);
 
 console.log(`Generated ${blogArticles.length + seoLandingPages.length + internationalSeoPages.length + founderPages.length + pricingPages.length + refundPages.length + 2 + reviewPages.length + alternativePages.length} static SEO pages.`);
