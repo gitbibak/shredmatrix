@@ -14,6 +14,8 @@ export async function loadReminderPreferences() {
     .from('push_subscriptions')
     .select('reminder_settings,notification_hour,timezone')
     .eq('user_id', user.id)
+    .order('updated_at', { ascending: false })
+    .limit(1)
     .maybeSingle();
   if (error) throw error;
   return {
@@ -39,9 +41,9 @@ export async function saveReminderPreferences(settings, language) {
       updated_at: new Date().toISOString(),
     })
     .eq('user_id', user.id)
-    .select('id')
-    .maybeSingle();
+    .select('id');
   if (error) throw error;
-  if (!data) throw new Error('not-subscribed');
+  // Reminder times apply to every device the member enabled.
+  if (!data?.length) throw new Error('not-subscribed');
   return normalized;
 }

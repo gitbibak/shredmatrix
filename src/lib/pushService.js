@@ -216,7 +216,15 @@ async function saveSubscription(subscription, language = 'en') {
 
     const sub = subscription.toJSON();
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-    const { error } = await supabase.from('push_subscriptions').upsert({
+    // A new device starts with the reminder times the member already chose.
+    const { data: existing } = await supabase
+      .from('push_subscriptions')
+      .select('endpoint, reminder_settings, notification_hour')
+      .eq('user_id', user.id)
+      .order('updated_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    const row = {
       user_id: user.id,
       endpoint: sub.endpoint,
       p256dh: sub.keys?.p256dh || '',
@@ -224,8 +232,13 @@ async function saveSubscription(subscription, language = 'en') {
       language: ['tr', 'en', 'es'].includes(language) ? language : 'en',
       timezone,
       updated_at: new Date().toISOString(),
-    }, {
-      onConflict: 'user_id',
+    };
+    if (existing && existing.endpoint !== sub.endpoint) {
+      if (existing.reminder_settings) row.reminder_settings = existing.reminder_settings;
+      if (existing.notification_hour) row.notification_hour = existing.notification_hour;
+    }
+    const { error } = await supabase.from('push_subscriptions').upsert(row, {
+      onConflict: 'user_id,endpoint',
     });
     if (error) throw error;
   } catch (err) {
@@ -241,15 +254,16 @@ export async function unsubscribeFromPush() {
   try {
     const registration = await navigator.serviceWorker.ready;
     const subscription = await registration.pushManager.getSubscription();
+    const endpoint = subscription?.endpoint;
     if (subscription) {
       await subscription.unsubscribe();
     }
 
-    // Remove from Supabase
-    if (isSupabaseReady()) {
+    // Remove only this device; the member's other devices keep their reminders.
+    if (isSupabaseReady() && endpoint) {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
-        await supabase.from('push_subscriptions').delete().eq('user_id', user.id);
+        await supabase.from('push_subscriptions').delete().eq('user_id', user.id).eq('endpoint', endpoint);
       }
     }
 
@@ -277,5 +291,56 @@ export async function sendLocalNotification(title, body, tag = 'fb-local', url =
     });
   } catch (err) {
     console.warn('[Push] Local notification failed:', err?.message || err);
+  }
+}
+
+const PUSH_SYNC_KEY = 'fb_push_synced';
+
+/**
+ * Members who already allowed notifications can lose the subscription itself
+ * (browser reset, a new phone, an expired endpoint the server removed). Without
+ * this they would never be asked again, because permission is no longer
+ * "default". Re-subscribes silently, at most once a day per member.
+ */
+export async function ensurePushSubscription({ userId, language = 'en' } = {}) {
+  if (!userId || !isSupabaseReady() || !isPushSupported()) return 'skipped';
+  if (Notification.permission !== 'granted') return 'skipped';
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    if (localStorage.getItem(PUSH_SYNC_KEY) === `${userId}:${today}`) return 'skipped';
+  } catch { /* Storage is optional. */ }
+  try {
+    const registration = await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('SW timeout')), 10000)),
+    ]);
+    let subscription = await registration.pushManager.getSubscription();
+    if (!subscription) {
+      subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+      });
+    }
+    await saveSubscription(subscription, language);
+    try { localStorage.setItem(PUSH_SYNC_KEY, `${userId}:${today}`); } catch { /* Optional. */ }
+    return 'synced';
+  } catch (err) {
+    console.warn('[Push] Background sync failed:', err?.message || err);
+    return 'failed';
+  }
+}
+
+/** On sign-out, stop this device's reminders without touching other devices. */
+export async function removeThisDeviceSubscription() {
+  if (!isSupabaseReady() || !('serviceWorker' in navigator)) return;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    const subscription = await registration?.pushManager?.getSubscription();
+    if (!subscription) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) await supabase.from('push_subscriptions').delete().eq('user_id', user.id).eq('endpoint', subscription.endpoint);
+    try { localStorage.removeItem(PUSH_SYNC_KEY); } catch { /* Optional. */ }
+  } catch (err) {
+    console.warn('[Push] Sign-out cleanup failed:', err?.message || err);
   }
 }

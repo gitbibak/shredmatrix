@@ -1045,6 +1045,7 @@ export const translations = {
       weekReset: 'Her Pazartesi sıfırlanır',
       you: 'Sen',
       user: 'Kullanıcı',
+      empty: 'Bu hafta henüz antrenman kaydı yok. İlk antrenmanını tamamlayan tabloda yerini alır.',
     },
 
     // ── Reminder ──
@@ -2331,6 +2332,7 @@ export const translations = {
       weekReset: 'Resets every Monday',
       you: 'You',
       user: 'User',
+      empty: 'No workouts logged this week yet. Finish your first one to take your place on the board.',
     },
     progressPeriod: {
       days7: '7 Days', days30: '30 Days', all: 'All',
@@ -3539,6 +3541,7 @@ export const translations = {
       weekReset: 'Se reinicia cada lunes',
       you: 'Tú',
       user: 'Usuario',
+      empty: 'Aún no hay entrenos registrados esta semana. Completa el primero para aparecer en la tabla.',
     },
     progressPeriod: {
       days7: '7 Días', days30: '30 Días', all: 'Todo',

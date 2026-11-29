@@ -44,13 +44,28 @@ export function buildFoodVocabulary(foods = []) {
     .filter((name) => name && !/^(salt|water)$/i.test(name));
 }
 
+async function getAccessToken() {
+  try {
+    const { supabase } = await import('./supabase');
+    const { data } = await supabase?.auth.getSession() || {};
+    return data?.session?.access_token || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function analyzeMealPhoto(image, language, fetchImpl = fetch, vocabulary = [], context = '') {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 120_000);
   try {
+    // Members send their session so the server applies the per-account limit;
+    // visitors on the public photo pages are served under the per-IP limit.
+    const headers = { 'content-type': 'application/json' };
+    const token = await getAccessToken();
+    if (token) headers.authorization = `Bearer ${token}`;
     const response = await fetchImpl('/api/analyze-meal', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers,
       body: JSON.stringify({ image, language, vocabulary, ...(context.trim() ? { context: context.trim().slice(0, 240) } : {}) }),
       signal: controller.signal,
     });

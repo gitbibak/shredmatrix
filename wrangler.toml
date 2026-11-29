@@ -19,9 +19,19 @@ binding = "AI"
 [vars]
 # Multimodal JSON model tested on meal photos; weights remain estimates.
 MEAL_MODEL = "@cf/qwen/qwen3.8-27b"
+# Public project URL and anon key (already shipped in the web app) used only to
+# verify a member's session on the meal photo endpoint.
+SUPABASE_URL = "https://ildknnvlhpipzakiadys.supabase.co"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsZGtubnZsaHBpcHpha2lhZHlzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MjM1MDAsImV4cCI6MjA5NzI5OTUwMH0.reJTzAfLzd2pE-5jjmHX7ny5CNHLFL-PCE3tpI7IhgY"
 
-# Per-IP cap for the meal photo endpoint; period must be 10 or 60 seconds.
+# Meal photo limits; period must be 10 or 60 seconds. Members are keyed by
+# account, visitors without a session by IP with a tighter cap.
 [[ratelimits]]
 name = "MEAL_RATE_LIMIT"
 namespace_id = "1001"
 simple = { limit = 12, period = 60 }
+
+[[ratelimits]]
+name = "MEAL_ANON_RATE_LIMIT"
+namespace_id = "1002"
+simple = { limit = 2, period = 60 }

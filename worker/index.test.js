@@ -7,10 +7,10 @@ const analysisAnswer = JSON.stringify({
   items: [{ name: 'Apple', estimated_grams: 150, calories: 78 }],
 });
 
-function mealRequest(body = { image: 'data:image/jpeg;base64,YQ==', language: 'en' }, origin = 'https://fullbalance.app') {
+function mealRequest(body = { image: 'data:image/jpeg;base64,YQ==', language: 'en' }, origin = 'https://fullbalance.app', extraHeaders = {}) {
   return new Request('https://fullbalance.app/api/analyze-meal', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', origin, 'cf-connecting-ip': '203.0.113.5' },
+    headers: { 'content-type': 'application/json', origin, 'cf-connecting-ip': '203.0.113.5', ...extraHeaders },
     body: JSON.stringify(body),
   });
 }
@@ -92,4 +92,62 @@ it('sends sanitized recipe context to the model without exposing it in the respo
   expect(response.status).toBe(200);
   expect(run.mock.calls[0][1].question).toContain('Churchill, no sugar');
   expect(await response.text()).not.toContain('context');
+});
+
+describe('meal photo access limits', () => {
+  const memberId = '11111111-2222-3333-4444-555555555555';
+  const okModel = () => vi.fn().mockResolvedValue({ result: { answer: analysisAnswer } });
+  const authEnv = (extra) => ({ SUPABASE_URL: 'https://project.supabase.co', SUPABASE_ANON_KEY: 'anon', ...extra });
+
+  it('keys a verified member by account and a visitor by IP on the tighter limiter', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ id: memberId })));
+    const memberLimit = vi.fn().mockResolvedValue({ success: true });
+    const anonLimit = vi.fn().mockResolvedValue({ success: true });
+    const env = authEnv({ AI: { run: okModel() }, MEAL_RATE_LIMIT: { limit: memberLimit }, MEAL_ANON_RATE_LIMIT: { limit: anonLimit } });
+
+    expect((await worker.fetch(mealRequest(undefined, undefined, { authorization: 'Bearer good' }), env)).status).toBe(200);
+    expect(memberLimit).toHaveBeenCalledWith({ key: `member:${memberId}` });
+    expect(fetchSpy.mock.calls[0][0]).toBe('https://project.supabase.co/auth/v1/user');
+
+    expect((await worker.fetch(mealRequest(), env)).status).toBe(200);
+    expect(anonLimit).toHaveBeenCalledWith({ key: '203.0.113.5' });
+    fetchSpy.mockRestore();
+  });
+
+  it('treats an invalid session as a visitor', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 401 }));
+    const memberLimit = vi.fn().mockResolvedValue({ success: true });
+    const anonLimit = vi.fn().mockResolvedValue({ success: false });
+    const run = okModel();
+    const env = authEnv({ AI: { run }, MEAL_RATE_LIMIT: { limit: memberLimit }, MEAL_ANON_RATE_LIMIT: { limit: anonLimit } });
+    expect((await worker.fetch(mealRequest(undefined, undefined, { authorization: 'Bearer forged' }), env)).status).toBe(429);
+    expect(memberLimit).not.toHaveBeenCalled();
+    expect(run).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('refuses the request when the limiter itself fails', async () => {
+    const run = okModel();
+    const limit = vi.fn().mockRejectedValue(new Error('limiter down'));
+    expect((await worker.fetch(mealRequest(), { AI: { run }, MEAL_ANON_RATE_LIMIT: { limit } })).status).toBe(429);
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('measures the real body size instead of trusting Content-Length', async () => {
+    const run = okModel();
+    const big = 'x'.repeat(4 * 1024 * 1024 + 10);
+    const request = new Request('https://fullbalance.app/api/analyze-meal', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'https://fullbalance.app', 'content-length': '10' },
+      body: JSON.stringify({ image: big }),
+    });
+    expect((await worker.fetch(request, { AI: { run } })).status).toBe(413);
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('accepts localhost only when local development is switched on', async () => {
+    const run = okModel();
+    expect((await worker.fetch(mealRequest(undefined, 'http://localhost:5173'), { AI: { run } })).status).toBe(403);
+    expect((await worker.fetch(mealRequest(undefined, 'http://localhost:5173'), { AI: { run }, ALLOW_LOCAL_ORIGINS: 'true' })).status).toBe(200);
+  });
 });

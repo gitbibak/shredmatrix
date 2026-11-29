@@ -180,6 +180,8 @@ export async function resetPassword(email) {
 
 export async function signOut() {
   if (isSupabaseReady()) {
+    // A shared phone must not keep receiving the previous member's reminders.
+    await import('./pushService').then((push) => push.removeThisDeviceSubscription()).catch(() => {});
     await supabase.auth.signOut();
   }
   activeUserId = null;

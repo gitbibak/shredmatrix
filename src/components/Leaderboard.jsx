@@ -45,52 +45,25 @@ export default function Leaderboard({ plan }) {
       monday.setHours(0, 0, 0, 0);
       const weekStart = localDateKey(monday);
 
-      // Fetch leaderboard scores for this week
-      const { data: scores, error } = await supabase
-        .from('leaderboard_scores')
-        .select('user_id, display_name, workouts, streak, score, updated_at')
-        .eq('week_start', weekStart)
-        .order(activeTab === 'streak' ? 'streak' : activeTab === 'score' ? 'score' : 'workouts', { ascending: false })
-        .limit(50);
+      // Top 50 of this week, without other members' account ids.
+      const { data: scores, error } = await supabase.rpc('get_weekly_leaderboard', {
+        p_week_start: weekStart,
+        p_sort: activeTab === 'streak' ? 'streak' : activeTab === 'score' ? 'score' : 'workouts',
+      });
+      if (error) throw error;
 
-      if (error) {
-        console.warn('[Leaderboard] Fetch error:', error.message);
-        // Use demo data if table doesn't exist yet
-        setLeaders(getDemoData());
-        setMyRank({ rank: 5, ...getDemoData()[4] });
-        setLoading(false);
-        return;
-      }
-
-      if (scores && scores.length > 0) {
-        setLeaders(scores);
-        const myIdx = scores.findIndex(s => s.user_id === user.id);
-        if (myIdx >= 0) {
-          setMyRank({ rank: myIdx + 1, ...scores[myIdx] });
-        }
-      } else {
-        setLeaders(getDemoData());
-        setMyRank({ rank: 5, ...getDemoData()[4] });
-      }
+      const rows = (scores || []).map((row) => ({ ...row, isMe: row.is_me }));
+      setLeaders(rows.filter((row) => row.rank <= 50));
+      const mine = rows.find((row) => row.isMe);
+      setMyRank(mine ? { ...mine } : null);
     } catch (err) {
+      // Show an honest empty state instead of invented rankings.
       console.warn('[Leaderboard]', err?.message);
-      setLeaders(getDemoData());
+      setLeaders([]);
+      setMyRank(null);
     } finally {
       setLoading(false);
     }
-  }
-
-  function getDemoData() {
-    return [
-      { display_name: `${t('leaderboard.user')} 1`, workouts: 6, streak: 14, score: 92 },
-      { display_name: `${t('leaderboard.user')} 2`, workouts: 5, streak: 21, score: 88 },
-      { display_name: `${t('leaderboard.user')} 3`, workouts: 5, streak: 10, score: 85 },
-      { display_name: `${t('leaderboard.user')} 4`, workouts: 4, streak: 7, score: 78 },
-      { display_name: t('leaderboard.you'), workouts: 3, streak: 5, score: 72, isMe: true },
-      { display_name: `${t('leaderboard.user')} 5`, workouts: 3, streak: 3, score: 65 },
-      { display_name: `${t('leaderboard.user')} 6`, workouts: 2, streak: 2, score: 55 },
-      { display_name: `${t('leaderboard.user')} 7`, workouts: 2, streak: 1, score: 48 },
-    ];
   }
 
   const getRankIcon = (index) => {
@@ -206,11 +179,15 @@ export default function Leaderboard({ plan }) {
                   <div className="flex items-center justify-center py-12">
                     <div className="w-6 h-6 border-2 border-purple-500/30 border-t-purple-400 rounded-full animate-spin" />
                   </div>
+                ) : leaders.length === 0 ? (
+                  <p className="py-10 text-center text-sm leading-6 text-slate-400">
+                    {t('leaderboard.empty')}
+                  </p>
                 ) : (
                   <div className="space-y-1.5">
                     {leaders.map((item, idx) => (
                       <motion.div
-                        key={idx}
+                        key={item.rank ?? idx}
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: idx * 0.05 }}

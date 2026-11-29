@@ -18,12 +18,14 @@ const json = (body, status = 200) => Response.json(body, {
   },
 });
 
-function isAllowedOrigin(request) {
+function isAllowedOrigin(request, env) {
   const origin = request.headers.get('origin');
   if (!origin) return false;
   try {
     const host = new URL(origin).hostname;
-    return host === 'fullbalance.app' || host === 'www.fullbalance.app' || host === 'localhost' || host === '127.0.0.1';
+    if (host === 'fullbalance.app' || host === 'www.fullbalance.app') return true;
+    // Local development only; the production worker never accepts these.
+    return env?.ALLOW_LOCAL_ORIGINS === 'true' && (host === 'localhost' || host === '127.0.0.1');
   } catch {
     return false;
   }
@@ -33,6 +35,67 @@ function clientKey(request) {
   return request.headers.get('cf-connecting-ip')
     || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
     || 'anonymous';
+}
+
+// Signed-in members are identified by their Supabase session so the limit
+// follows the person, not the network. Visitors on the public photo-calorie
+// pages keep the tool, under a tighter per-IP limit.
+async function memberId(request, env) {
+  const header = request.headers.get('authorization') || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  if (!token || token.length > 4096 || !env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return null;
+  try {
+    const response = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, {
+      headers: { apikey: env.SUPABASE_ANON_KEY, authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return null;
+    const user = await response.json();
+    return typeof user?.id === 'string' && /^[0-9a-f-]{36}$/i.test(user.id) ? user.id : null;
+  } catch {
+    return null;
+  }
+}
+
+// Fails closed: if the limiter itself errors, the request is refused rather
+// than letting unmetered AI calls through.
+async function withinLimit(limiter, key) {
+  if (!limiter?.limit) return true;
+  try {
+    const { success } = await limiter.limit({ key });
+    return Boolean(success);
+  } catch (error) {
+    console.warn('rate_limit_unavailable', error instanceof Error ? error.message : 'unknown');
+    return false;
+  }
+}
+
+// Content-Length can be missing or false on a chunked request; count the bytes.
+async function readJsonBody(request) {
+  const declared = Number(request.headers.get('content-length') || 0);
+  if (declared > MAX_BODY_BYTES) return { error: 'image_too_large' };
+  if (!request.body) return { error: 'invalid_request' };
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel().catch(() => {});
+      return { error: 'image_too_large' };
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  try {
+    return { body: JSON.parse(new TextDecoder().decode(bytes)) };
+  } catch {
+    return { error: 'invalid_request' };
+  }
 }
 
 function pickModelText(result) {
@@ -96,26 +159,17 @@ export async function runVisionModel(env, { image, prompt, model }) {
 
 async function analyzeMeal(request, env) {
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-  if (!isAllowedOrigin(request)) return json({ error: 'forbidden_origin' }, 403);
+  if (!isAllowedOrigin(request, env)) return json({ error: 'forbidden_origin' }, 403);
 
-  if (env.MEAL_RATE_LIMIT?.limit) {
-    try {
-      const { success } = await env.MEAL_RATE_LIMIT.limit({ key: clientKey(request) });
-      if (!success) return json({ error: 'rate_limited' }, 429);
-    } catch (error) {
-      console.warn('rate_limit_unavailable', error instanceof Error ? error.message : 'unknown');
-    }
-  }
+  const member = await memberId(request, env);
+  const allowed = member
+    ? await withinLimit(env.MEAL_RATE_LIMIT, `member:${member}`)
+    : await withinLimit(env.MEAL_ANON_RATE_LIMIT || env.MEAL_RATE_LIMIT, clientKey(request));
+  if (!allowed) return json({ error: 'rate_limited' }, 429);
 
-  const contentLength = Number(request.headers.get('content-length') || 0);
-  if (contentLength > MAX_BODY_BYTES) return json({ error: 'image_too_large' }, 413);
-
-  let body;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: 'invalid_request' }, 400);
-  }
+  const parsed = await readJsonBody(request);
+  if (parsed.error) return json({ error: parsed.error }, parsed.error === 'image_too_large' ? 413 : 400);
+  const { body } = parsed;
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return json({ error: 'invalid_request' }, 400);

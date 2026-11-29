@@ -150,6 +150,17 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
     getProfile().then((profile) => rememberAccountCreated(userId, profile?.created_at)).catch(() => {});
   }, [user?.id]);
 
+  // Repair a lost push subscription for members who already allowed reminders.
+  useEffect(() => {
+    if (!user?.id) return undefined;
+    const timer = window.setTimeout(() => {
+      import('../lib/pushService')
+        .then((push) => push.ensurePushSubscription({ userId: user.id, language: lang }))
+        .catch(() => {});
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [user?.id, lang]);
+
   useEffect(() => {
     if (activeTab !== 'workout') setWorkoutSelection(null);
   }, [activeTab]);
