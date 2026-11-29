@@ -6,6 +6,7 @@ import { BLOG_LANGUAGES, brandedTitle, getArticleLanguage, getArticlePath, getBl
 import { useTranslation } from '../i18n/LanguageContext';
 import { trackEvent } from '../lib/analytics';
 import { recordAcquisitionContent } from '../lib/acquisition';
+import OptimizedImage from './OptimizedImage';
 import '../data/articleCtaCheck';
 
 const BASE_URL = 'https://fullbalance.app';
@@ -176,12 +177,13 @@ export default function BlogArticle() {
         </header>
 
         <div className="mx-auto max-w-5xl px-5 pt-8">
-          <img
+          <OptimizedImage
             src={article.image}
             alt={article.imageAlt}
             width="1600"
             height="900"
             fetchPriority="high"
+            sizes="(min-width: 1024px) 1024px, 100vw"
             className="aspect-video w-full object-cover"
           />
         </div>

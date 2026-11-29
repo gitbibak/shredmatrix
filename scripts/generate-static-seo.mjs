@@ -15,6 +15,14 @@ import { SEO_LAST_REVIEWED, formatReviewedDate, internationalSeoPages, getAltern
 
 import { formatSampleExercise, getFourWeekPlan, getSampleWeek } from '../src/data/sampleWeekMap.js';
 
+// Blog photos have WebP variants (scripts/optimize-images.mjs); the JPG stays as fallback.
+function blogPicture(article) {
+  const img = `<img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="1600" height="900">`;
+  if (!/^\/images\/.+\.jpe?g$/i.test(article.image || '')) return img;
+  const base = article.image.replace(/\.jpe?g$/i, '');
+  return `<picture><source type="image/webp" srcset="${escapeHtml(base)}-960.webp 960w, ${escapeHtml(base)}.webp 1600w" sizes="(min-width: 960px) 960px, 100vw">${img}</picture>`;
+}
+
 function sampleWeekHtml(path, lang) {
   const sample = getSampleWeek(path, lang);
   if (!sample) return '';
@@ -164,7 +172,7 @@ function articleBody(article) {
   const author = lang === 'tr' ? `<a href="/editorial-policy">${escapeHtml(copy.author)}</a>` : escapeHtml(copy.author);
   const editorial = lang === 'tr' ? `<a href="/editorial-policy">${escapeHtml(copy.editorial)}</a>` : '';
   const cta = article.cta || { href: `/auth?mode=register${lang === 'tr' ? '' : `&lang=${lang}`}`, label: copy.start };
-  return `<main class="static-seo"><a href="${getBlogPath(lang)}">${escapeHtml(copy.all)}</a><article><header><p>${escapeHtml(article.category)} · ${escapeHtml(article.readTime)}</p><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.intro)}</p><p>${escapeHtml(copy.published)}: <time datetime="${article.publishedAt}">${escapeHtml(article.publishedAt)}</time> · ${escapeHtml(copy.updated)}: <time datetime="${article.updatedAt}">${escapeHtml(article.updatedAt)}</time> · ${author}</p></header><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="1600" height="900">${sections}${internalLinks}<aside><p>${escapeHtml(copy.disclaimer)}</p>${editorial}</aside><section><h2>${escapeHtml(copy.sources)}</h2><ul>${sources}</ul></section></article>${related ? `<nav aria-label="${escapeHtml(copy.related)}"><h2>${escapeHtml(copy.related)}</h2><ul>${related}</ul></nav>` : ''}<footer>${cta.title ? `<h2>${escapeHtml(cta.title)}</h2>` : ''}${cta.description ? `<p>${escapeHtml(cta.description)}</p>` : ''}<a href="${escapeHtml(cta.href)}">${escapeHtml(cta.label)}</a></footer></main>`;
+  return `<main class="static-seo"><a href="${getBlogPath(lang)}">${escapeHtml(copy.all)}</a><article><header><p>${escapeHtml(article.category)} · ${escapeHtml(article.readTime)}</p><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.intro)}</p><p>${escapeHtml(copy.published)}: <time datetime="${article.publishedAt}">${escapeHtml(article.publishedAt)}</time> · ${escapeHtml(copy.updated)}: <time datetime="${article.updatedAt}">${escapeHtml(article.updatedAt)}</time> · ${author}</p></header>${blogPicture(article)}${sections}${internalLinks}<aside><p>${escapeHtml(copy.disclaimer)}</p>${editorial}</aside><section><h2>${escapeHtml(copy.sources)}</h2><ul>${sources}</ul></section></article>${related ? `<nav aria-label="${escapeHtml(copy.related)}"><h2>${escapeHtml(copy.related)}</h2><ul>${related}</ul></nav>` : ''}<footer>${cta.title ? `<h2>${escapeHtml(cta.title)}</h2>` : ''}${cta.description ? `<p>${escapeHtml(cta.description)}</p>` : ''}<a href="${escapeHtml(cta.href)}">${escapeHtml(cta.label)}</a></footer></main>`;
 }
 
 function articleSchema(article) {

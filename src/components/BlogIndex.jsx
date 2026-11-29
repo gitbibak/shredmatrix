@@ -6,6 +6,7 @@ import { BLOG_LANGUAGES, getArticleLanguage, getArticlePath, getBlogCopy, getBlo
 import { useTranslation } from '../i18n/LanguageContext';
 import { recordAcquisitionContent } from '../lib/acquisition';
 import { trackLandingCta } from '../lib/analytics';
+import OptimizedImage from './OptimizedImage';
 
 const BASE_URL = 'https://fullbalance.app';
 
@@ -141,7 +142,7 @@ export default function BlogIndex() {
           {articles.map((article) => (
             <article key={article.slug} className="overflow-hidden border border-slate-800 bg-slate-900/55">
               <Link to={getArticlePath(article)} aria-label={`${copy.readAria} ${article.title}`}>
-                <img src={article.image} alt={article.imageAlt} width="1600" height="900" loading="lazy" className="aspect-video w-full object-cover" />
+                <OptimizedImage src={article.image} alt={article.imageAlt} width="1600" height="900" loading="lazy" sizes="(min-width: 768px) 50vw, 100vw" className="aspect-video w-full object-cover" />
               </Link>
               <div className="flex min-h-[260px] flex-col p-6">
               <div className="mb-5 flex items-center justify-between gap-3 text-xs">
