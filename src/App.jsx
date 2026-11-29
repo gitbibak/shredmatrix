@@ -41,7 +41,6 @@ const CoachPage = lazy(() => import('./components/CoachPage'));
 const OnboardingTour = lazy(() => import('./components/OnboardingTour'));
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./components/TermsOfService'));
-const StravaCallback = lazy(() => import('./components/StravaCallback'));
 const AdminPanel = lazy(() => import('./components/admin/AdminPanel'));
 const SeoLandingPage = lazy(() => import('./components/SeoLandingPage'));
 const InternationalLandingPage = lazy(() => import('./components/InternationalLandingPage'));
@@ -842,11 +841,8 @@ function AppContent() {
               </motion.div>
             } />
 
-            <Route path="/strava/callback" element={
-              <motion.div key="strava-cb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={pageTransition}>
-                <StravaCallback />
-              </motion.div>
-            } />
+            {/* The Strava integration was retired; old links land on the dashboard. */}
+            <Route path="/strava/callback" element={<Navigate to="/dashboard" replace />} />
 
             <Route path="/admin" element={
               <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>

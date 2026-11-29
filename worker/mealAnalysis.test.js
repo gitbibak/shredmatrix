@@ -85,3 +85,16 @@ describe('recipe uncertainty', () => {
     expect(prompt).toContain('needs_confirmation true');
   });
 });
+
+it('drops an impossible item instead of failing the whole photo', async () => {
+  const { normalizeMealAnalysis } = await import('./mealAnalysis.js');
+  const result = normalizeMealAnalysis(JSON.stringify({
+    is_food: true,
+    items: [
+      { name: 'Rice', estimated_grams: 150, calories: 195 },
+      { name: 'Oil', estimated_grams: 0, calories: 40 },
+    ],
+  }));
+  expect(result.items.map((item) => item.name)).toEqual(['Rice']);
+  expect(() => normalizeMealAnalysis(JSON.stringify({ is_food: true, items: [{ name: 'Oil', estimated_grams: 0, calories: 40 }] }))).toThrow('invalid_model_response');
+});

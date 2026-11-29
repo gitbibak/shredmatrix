@@ -23,8 +23,8 @@ export const PRINTABLE_CALENDARS = {
 export const originalBlogArticles = [
   {
     ...food, language: 'tr', translationKey: 'turkish-dish-calories', slug: 'turk-yemekleri-kalori-tablosu',
-    title: 'Türk Yemeklerinin Kalorisi: 19 Ev Yemeği, Porsiyon ve Yağ Payıyla',
-    description: 'Mercimek çorbası, menemen, kuru fasulye, lahmacun, mantı ve daha fazlası: her yemeğin porsiyon varsayımı, yaklaşık kalorisi, proteini ve kalorinin ne kadarının eklenen yağdan geldiği.',
+    title: 'Türk Yemeklerinin Kalorisi: 19 Ev Yemeği, Porsiyon ve Yağ',
+    description: 'Mercimek çorbası, menemen, kuru fasulye, lahmacun, mantı ve fazlası: porsiyon varsayımı, yaklaşık kalori, protein ve kalorinin ne kadarının yağdan geldiği.',
     category: 'Beslenme', readTime: '7 dk',
     imageAlt: 'Ev yemeği tabağı ve porsiyon, kalori ve yağ miktarı notlarını gösteren öğün değerlendirme çizimi',
     intro: 'Çoğu kalori tablosu Türk ev yemeklerini ya hiç bilmez ya da tek bir sayı verip geçer. Oysa aynı tabak, tencereye giren yağa göre 100 kaloriden fazla değişebilir. Bu tabloda her yemeğin hangi tarifle ve hangi porsiyonla hesaplandığını açıkça yazdık; böylece kendi tarifinle karşılaştırabilirsin.',
@@ -74,8 +74,8 @@ export const originalBlogArticles = [
   },
   {
     ...food, language: 'en', translationKey: 'turkish-dish-calories', slug: 'turkish-food-calories',
-    title: 'Turkish Food Calories: 19 Home Dishes With Portion and Oil Share',
-    description: 'Lentil soup, menemen, white bean stew, lahmacun, manti and more: the portion assumption, approximate calories, protein and how much of each dish comes from added oil.',
+    title: 'Turkish Food Calories: 19 Home Dishes, Portions and Oil',
+    description: 'Lentil soup, menemen, white bean stew, lahmacun, manti and more: portion assumptions, approximate calories, protein and how much comes from added oil.',
     category: 'Nutrition', readTime: '7 min',
     imageAlt: 'Meal review illustration showing a home-cooked plate with portion, calorie and oil notes',
     intro: 'Most calorie databases either skip Turkish home cooking or give one number with no recipe behind it. The same plate can differ by more than 100 calories depending on the oil in the pot, so every row below states the recipe and portion it was calculated from.',
@@ -125,8 +125,8 @@ export const originalBlogArticles = [
   },
   {
     ...food, language: 'es', translationKey: 'spanish-dish-calories', slug: 'calorias-comida-espanola',
-    title: 'Calorías de la Comida Española: 8 Platos Caseros con Ración y Aceite',
-    description: 'Tortilla de patatas, lentejas, paella, gazpacho, pisto y croquetas: la receta y la ración de cada plato, sus calorías y proteína aproximadas y cuánto viene del aceite añadido.',
+    title: 'Calorías de la Comida Española: 8 Platos con Ración y Aceite',
+    description: 'Tortilla de patatas, lentejas, paella, gazpacho, pisto y croquetas: ración de cada plato, calorías y proteína aproximadas y cuánto viene del aceite.',
     category: 'Nutrición', readTime: '6 min',
     imageAlt: 'Ilustración de revisión de comida con un plato casero y notas de ración, calorías y aceite',
     intro: 'Una tortilla de patatas puede tener 250 o 450 calorías por ración según cuánto aceite absorba la patata. Por eso, en esta tabla cada plato indica la receta y la ración con la que se calculó: así puedes compararla con la tuya en lugar de fiarte de un número suelto.',
@@ -165,7 +165,7 @@ export const originalBlogArticles = [
   },
   {
     ...training, language: 'tr', translationKey: 'challenge-calendar', slug: '28-gunluk-challenge-takvimi-yazdir',
-    title: '28 Günlük Spor Challenge Takvimi: Yazdır, Buzdolabına As, İşaretle',
+    title: '28 Günlük Spor Challenge Takvimi: Yazdır ve İşaretle',
     description: 'Ücretsiz yazdırılabilir 28 günlük antrenman takvimi: 4 hafta, haftada 3 antrenman, 12 kutucuk. Neden kâğıt takvim işe yarar ve nasıl kullanılır.',
     category: 'Antrenman', readTime: '4 dk',
     imageAlt: 'Dört haftalık antrenman takvimi ve işaretlenmiş antrenman günlerini gösteren antrenman günlüğü çizimi',
@@ -191,7 +191,7 @@ export const originalBlogArticles = [
   },
   {
     ...training, language: 'en', translationKey: 'challenge-calendar', slug: '28-day-workout-challenge-calendar-printable',
-    title: 'Printable 28-Day Workout Challenge Calendar: Print, Post, Tick',
+    title: 'Printable 28-Day Workout Challenge Calendar',
     description: 'A free printable 28-day workout calendar: 4 weeks, 3 workouts a week, 12 boxes to tick. Why a paper calendar works and how to use it well.',
     category: 'Training', readTime: '4 min',
     imageAlt: 'Workout journal illustration showing a four-week calendar with ticked workout days',
@@ -217,8 +217,8 @@ export const originalBlogArticles = [
   },
   {
     ...training, language: 'es', translationKey: 'challenge-calendar', slug: 'calendario-reto-28-dias-imprimible',
-    title: 'Calendario Imprimible del Reto de 28 Días: Imprime, Pega y Marca',
-    description: 'Calendario de entrenamiento de 28 días gratis para imprimir: 4 semanas, 3 entrenos por semana, 12 casillas. Por qué funciona un calendario en papel y cómo usarlo.',
+    title: 'Calendario Imprimible del Reto de 28 Días: Imprime y Marca',
+    description: 'Calendario de entrenamiento de 28 días gratis para imprimir: 4 semanas, 3 entrenos por semana, 12 casillas. Por qué funciona en papel y cómo usarlo.',
     category: 'Entrenamiento', readTime: '4 min',
     imageAlt: 'Ilustración de un diario de entrenamiento con un calendario de cuatro semanas y días marcados',
     intro: 'Los hábitos nuevos suelen fallar porque se olvidan, no por falta de motivación. Un calendario en un lugar visible, con una casilla que marcas después de cada entreno, es sencillo y sorprendentemente eficaz. Imprime gratis el calendario de 28 días.',
@@ -243,7 +243,7 @@ export const originalBlogArticles = [
   },
   {
     ...training, language: 'tr', translationKey: 'spot-reduction', slug: 'bolgesel-yag-yakimi-mumkun-mu',
-    title: 'Bölgesel Yağ Yakımı Mümkün mü? Mekik Göbek Eritir mi, Araştırmalar Ne Diyor',
+    title: 'Bölgesel Yağ Yakımı Mümkün mü? Mekik Göbek Eritir mi?',
     description: 'Mekik çekmek göbek yağını, bacak çalışmak bacak yağını eritir mi? İki kontrollü çalışmanın sonuçları, neden böyle olduğu ve gerçekten işe yarayan yaklaşım.',
     category: 'Antrenman', readTime: '5 dk',
     imageAlt: 'Antrenman günlüğü çizimi: tüm vücut hareketleri ve haftalık antrenman kayıtları',
@@ -293,8 +293,8 @@ export const originalBlogArticles = [
   },
   {
     ...training, language: 'es', translationKey: 'spot-reduction', slug: 'grasa-localizada-se-puede-quemar',
-    title: '¿Se Puede Quemar Grasa Localizada? Lo que Dicen Dos Estudios Controlados',
-    description: '¿Los abdominales queman la grasa de la barriga? ¿Entrenar piernas adelgaza las piernas? Resultados de dos estudios controlados, por qué la grasa no se pierde por zonas y qué funciona.',
+    title: '¿Se Puede Quemar Grasa Localizada? Qué Dicen los Estudios',
+    description: '¿Los abdominales queman la grasa de la barriga? Lo que muestran dos estudios controlados, por qué la grasa no se pierde por zonas y qué sí funciona.',
     category: 'Entrenamiento', readTime: '5 min',
     imageAlt: 'Ilustración de un diario de entrenamiento con ejercicios de cuerpo completo y registros semanales',
     intro: 'Respuesta corta: no. Entrenar una zona no quema la grasa de esa zona. Los abdominales fortalecen el core, pero no reducen la grasa abdominal más rápido que la del resto del cuerpo. Veamos qué encontraron dos estudios controlados y qué hacer en su lugar.',

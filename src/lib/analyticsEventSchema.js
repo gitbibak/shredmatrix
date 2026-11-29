@@ -29,6 +29,7 @@ export const GROWTH_EVENT_SCHEMAS = Object.freeze({
   plan_generation_started: { allowed: ['goalType', 'environment', 'language'] },
   plan_generated: { allowed: ['goalType', 'environment', 'language'] },
   workout_started: { allowed: ['module', 'source'] },
+  workout_day_viewed: { allowed: ['module', 'source'] },
   workout_completed: { allowed: ['module', 'source'] },
   workout_session_started: { allowed: ['module', 'source', 'resumed', 'starter'] },
   workout_session_completed: { allowed: ['module', 'mode', 'durationBucket', 'records'] },

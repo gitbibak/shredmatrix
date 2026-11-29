@@ -61,8 +61,8 @@ const definitions = {
       ],
     },
     en: {
-      title: 'Free Cal AI Alternative: Photo Calorie Counter With No Subscription',
-      description: 'Looking for a free Cal AI alternative? Full Balance estimates calories from a meal photo in your browser, with no signup, no credit card and no daily scan limit.',
+      title: 'Free Cal AI Alternative: Photo Calories, No Subscription',
+      description: 'Looking for a free Cal AI alternative? Full Balance estimates calories from a meal photo in your browser, with no signup, no card and no daily scan limit.',
       heading: 'A free Cal AI alternative',
       answer: 'If you want calorie estimates from meal photos without paying for a subscription, try Full Balance. Its photo calorie counter runs in the browser, needs no account or credit card and has no daily scan limit. With a free account you also get a workout and nutrition plan.',
       rows: [
@@ -83,8 +83,8 @@ const definitions = {
       ],
     },
     es: {
-      title: 'Alternativa Gratis a Cal AI: Calorías con Foto sin Suscripción',
-      description: '¿Buscas una alternativa gratis a Cal AI? Full Balance estima calorías desde una foto de tu comida en el navegador, sin registro, sin tarjeta y sin límite diario.',
+      title: 'Alternativa Gratis a Cal AI: Calorías desde una Foto',
+      description: '¿Buscas una alternativa gratis a Cal AI? Full Balance estima calorías desde una foto de tu comida en el navegador, sin registro, tarjeta ni límite diario.',
       heading: 'Una alternativa gratis a Cal AI',
       answer: 'Si quieres estimar calorías con fotos de tus comidas sin pagar una suscripción, prueba Full Balance. Su contador de calorías con foto funciona en el navegador, no pide cuenta ni tarjeta y no tiene límite diario. Con una cuenta gratis también tienes plan de entreno y de nutrición.',
       rows: [
@@ -110,7 +110,7 @@ const definitions = {
     paths: { tr: '/myfitnesspal-ucretsiz-alternatif', en: '/en/free-myfitnesspal-alternative', es: '/es/alternativa-gratis-myfitnesspal' },
     toolHref: { tr: '/gunluk-kalori-ihtiyaci-hesaplama', en: '/en/calorie-macro-calculator', es: '/es/calculadora-calorias-macros' },
     tr: {
-      title: 'Ücretsiz MyFitnessPal Alternatifi: Kalori, Makro ve Antrenman Planı',
+      title: 'Ücretsiz MyFitnessPal Alternatifi: Kalori, Makro, Antrenman',
       description: 'Premium ödemeden kalori ve makro hedefi, haftalık menü ve fotoğrafla kalori isteyenler için Full Balance; antrenman planı da aynı ücretsiz hesapta.',
       heading: 'Ücretsiz MyFitnessPal alternatifi',
       answer: 'Kalori ve makro hedefini, haftalık menünü ve antrenman planını tek yerde ücretsiz istiyorsan Full Balance\'ı dene. Premium katmanı yok; fotoğrafla kalori tahmini dahil bütün araçlar açık. Çok büyük bir markalı ürün veritabanına ve barkod okumaya ihtiyacın varsa MyFitnessPal daha güçlü.',
@@ -131,8 +131,8 @@ const definitions = {
       ],
     },
     en: {
-      title: 'Free MyFitnessPal Alternative: Calories, Macros and a Workout Plan',
-      description: 'Want calorie and macro targets, a weekly meal plan and photo calorie estimates without Premium? Full Balance is free and adds a workout plan in the same account.',
+      title: 'Free MyFitnessPal Alternative: Calories, Macros, Workouts',
+      description: 'Want calorie and macro targets, a weekly meal plan and photo calorie estimates without Premium? Full Balance is free and adds a workout plan too.',
       heading: 'A free MyFitnessPal alternative',
       answer: 'If you want calorie and macro targets, a weekly meal plan and a workout plan in one place for free, try Full Balance. There is no premium tier; every tool, including photo calorie estimates, is open. If you need a huge branded food database and barcode scanning, MyFitnessPal is stronger.',
       rows: [
@@ -152,7 +152,7 @@ const definitions = {
       ],
     },
     es: {
-      title: 'Alternativa Gratis a MyFitnessPal: Calorías, Macros y Plan de Entreno',
+      title: 'Alternativa Gratis a MyFitnessPal: Calorías y Entreno',
       description: '¿Quieres objetivos de calorías y macros, menú semanal y calorías con foto sin Premium? Full Balance es gratis y suma un plan de entreno en la misma cuenta.',
       heading: 'Una alternativa gratis a MyFitnessPal',
       answer: 'Si quieres objetivos de calorías y macros, un menú semanal y un plan de entreno en un solo lugar y gratis, prueba Full Balance. No hay nivel premium; todas las herramientas, incluidas las calorías con foto, están abiertas. Si necesitas una base enorme de productos de marca y escanear códigos, MyFitnessPal es más completo.',
@@ -178,7 +178,7 @@ const definitions = {
     paths: { tr: '/fitbod-ucretsiz-alternatif', en: '/en/free-fitbod-alternative', es: '/es/alternativa-gratis-fitbod' },
     toolHref: { tr: '/evde-dambil-antrenman-programi', en: '/en/home-dumbbell-workout-plan', es: '/es/entrenamiento-en-casa-con-mancuernas' },
     tr: {
-      title: 'Ücretsiz Fitbod Alternatifi: Kişisel Antrenman Planı, Abonelik Yok',
+      title: 'Ücretsiz Fitbod Alternatifi: Kişisel Antrenman Planı',
       description: 'Hedefine, seviyene ve ekipmanına göre kişisel antrenman planı ve set set rehberli antrenman isteyip abonelik ödemek istemeyenler için Full Balance.',
       heading: 'Ücretsiz Fitbod alternatifi',
       answer: 'Hedefine, seviyene ve elindeki ekipmana göre hazırlanan bir antrenman planı ve set set yönlendiren bir antrenman modu istiyorsan ama abonelik ödemek istemiyorsan Full Balance\'ı dene. Plan, rehberli antrenman, beslenme hedefi ve ilerleme takibi ücretsiz.',
@@ -190,7 +190,7 @@ const definitions = {
         ['Antrenman sonrası geri bildirime göre ayar', 'Var'],
         ['Beslenme planı', 'Dahil'],
       ],
-      better: ['Akıllı saatle derin entegrasyon istiyorsan: Full Balance\'ta yalnızca Strava bağlantısı var.', 'Mağazadan yerel uygulama istiyorsan: Full Balance şimdilik tarayıcıdan çalışıyor.'],
+      better: ['Akıllı saat entegrasyonu istiyorsan: Full Balance şu an hiçbir saatle bağlantı kurmuyor.', 'Mağazadan yerel uygulama istiyorsan: Full Balance şimdilik tarayıcıdan çalışıyor.'],
       pick: 'Akıllı saat entegrasyonu ve mağaza uygulaması senin için şartsa Fitbod. Ücretsiz kişisel plan, rehberli antrenman ve aynı yerde beslenme istiyorsan Full Balance.',
       faqs: [
         ['Ekipmanım yoksa plan işe yarar mı?', 'Evet. Kayıtta ekipmanını seçersin; ekipmansız, dambıl, direnç bandı ve salon için farklı hareketler gelir.'],
@@ -199,7 +199,7 @@ const definitions = {
       ],
     },
     en: {
-      title: 'Free Fitbod Alternative: Personal Workout Plan With No Subscription',
+      title: 'Free Fitbod Alternative: Workout Plan With No Subscription',
       description: 'Want a workout plan built for your goal, level and equipment with set-by-set guided workouts, but no subscription? Try Full Balance for free.',
       heading: 'A free Fitbod alternative',
       answer: 'If you want a workout plan built for your goal, level and the equipment you have, plus a guided mode that walks you through every set, but do not want to pay a subscription, try Full Balance. The plan, guided workouts, nutrition targets and progress tracking are free.',
@@ -211,7 +211,7 @@ const definitions = {
         ['Adjusts from post-workout feedback', 'Yes'],
         ['Nutrition plan', 'Included'],
       ],
-      better: ['You want deep smartwatch integration: Full Balance only connects to Strava.', 'You want a native store app: Full Balance runs in the browser for now.'],
+      better: ['You want smartwatch integration: Full Balance does not connect to any watch right now.', 'You want a native store app: Full Balance runs in the browser for now.'],
       pick: 'Pick Fitbod if smartwatch integration and a store app are musts. Pick Full Balance if you want a free personal plan, guided workouts and nutrition in the same place.',
       faqs: [
         ['Does it work without equipment?', 'Yes. You choose your equipment at signup and get different exercises for bodyweight, dumbbells, resistance bands or the gym.'],
@@ -220,7 +220,7 @@ const definitions = {
       ],
     },
     es: {
-      title: 'Alternativa Gratis a Fitbod: Plan de Entreno Personal sin Suscripción',
+      title: 'Alternativa Gratis a Fitbod: Plan de Entreno Personal',
       description: '¿Quieres un plan de entreno según tu objetivo, nivel y material, con entrenos guiados serie a serie, pero sin suscripción? Prueba Full Balance gratis.',
       heading: 'Una alternativa gratis a Fitbod',
       answer: 'Si quieres un plan de entreno según tu objetivo, tu nivel y el material que tienes, y un modo guiado que te lleva serie a serie, pero no quieres pagar una suscripción, prueba Full Balance. El plan, los entrenos guiados, los objetivos de nutrición y el seguimiento son gratis.',
@@ -232,7 +232,7 @@ const definitions = {
         ['Ajuste según tu valoración tras entrenar', 'Sí'],
         ['Plan de nutrición', 'Incluido'],
       ],
-      better: ['Quieres integración profunda con reloj inteligente: Full Balance solo conecta con Strava.', 'Quieres una app nativa de tienda: por ahora Full Balance funciona en el navegador.'],
+      better: ['Quieres integración con reloj inteligente: Full Balance ahora no se conecta con ningún reloj.', 'Quieres una app nativa de tienda: por ahora Full Balance funciona en el navegador.'],
       pick: 'Elige Fitbod si la integración con reloj y una app de tienda son imprescindibles. Elige Full Balance si quieres un plan personal gratis, entrenos guiados y nutrición en el mismo lugar.',
       faqs: [
         ['¿Funciona sin material?', 'Sí. Eliges tu material al registrarte y recibes ejercicios distintos para peso corporal, mancuernas, bandas o gimnasio.'],
@@ -252,7 +252,7 @@ const definitions = {
     paths: { tr: '/lose-it-ucretsiz-alternatif', en: '/en/free-lose-it-alternative', es: '/es/alternativa-gratis-lose-it' },
     toolHref: { tr: '/gunluk-kalori-ihtiyaci-hesaplama', en: '/en/calorie-macro-calculator', es: '/es/calculadora-calorias-macros' },
     tr: {
-      title: 'Lose It! Alternatifi: Ücretsiz Kalori Hedefi, Menü ve Antrenman',
+      title: 'Lose It! Alternatifi: Ücretsiz Kalori Hedefi ve Antrenman',
       description: 'Lose It! gibi kalori takibi isteyen ama premium ödemeden kalori hedefi, haftalık menü, fotoğrafla kalori ve antrenman planı isteyenler için Full Balance.',
       heading: 'Ücretsiz Lose It! alternatifi',
       answer: 'Lose It!\'in ücretsiz bir sürümü var, bazı özellikleri ise Premium gerektiriyor. Full Balance\'ta premium katmanı yok: kalori ve makro hedefi, 7 günlük menü, fotoğrafla kalori tahmini ve kişisel antrenman planı aynı ücretsiz hesapta.',
@@ -273,7 +273,7 @@ const definitions = {
       ],
     },
     en: {
-      title: 'Lose It! Alternative: Free Calorie Targets, Meal Plan and Workouts',
+      title: 'Lose It! Alternative: Free Calories, Meal Plan and Workouts',
       description: 'Want calorie and macro targets, a weekly meal plan, photo calorie estimates and a workout plan with no premium tier? Full Balance is free.',
       heading: 'A free Lose It! alternative',
       answer: 'Lose It! has a free version, and some features need Premium. Full Balance has no premium tier: calorie and macro targets, a 7-day meal plan, photo calorie estimates and a personal workout plan are all in the same free account.',
@@ -326,7 +326,7 @@ const definitions = {
     paths: { tr: '/hevy-ucretsiz-alternatif', en: '/en/free-hevy-alternative', es: '/es/alternativa-gratis-hevy' },
     toolHref: { tr: '/evde-dambil-antrenman-programi', en: '/en/home-dumbbell-workout-plan', es: '/es/entrenamiento-en-casa-con-mancuernas' },
     tr: {
-      title: 'Hevy Alternatifi: Hazır Kişisel Plan, Antrenman ve Beslenme Ücretsiz',
+      title: 'Hevy Alternatifi: Kişisel Antrenman ve Beslenme, Ücretsiz',
       description: 'Antrenmanı kaydetmenin yanında hedefine ve ekipmanına göre hazır bir plan ve beslenme hedefi isteyenler için ücretsiz Hevy alternatifi: Full Balance.',
       heading: 'Hevy alternatifi: plan ve beslenme dahil',
       answer: 'Hevy, antrenmanını kaydetmek için ücretsiz sürümü olan sevilen bir uygulama. Full Balance ise planı senin yerine hazırlar: hedefine, seviyene ve ekipmanına göre kişisel program kurar, set set yönlendirir ve aynı hesapta kalori ve makro hedefi, menü ve fotoğrafla kalori sunar. Premium katmanı yok.',
@@ -338,7 +338,7 @@ const definitions = {
         ['Fotoğrafla kalori tahmini', 'Dahil'],
         ['Premium katmanı', 'Yok'],
       ],
-      better: ['Kendi programını zaten biliyorsan ve sadece kaydetmek istiyorsan: Hevy\'nin ücretsiz sürümü bu iş için çok iyi.', 'Arkadaşlarınla antrenman paylaştığın sosyal bir akış ve akıllı saat uygulaması istiyorsan: Full Balance\'ta bunlar yok, yalnızca Strava bağlantısı var.', 'Mağazadan yerel uygulama istiyorsan: Full Balance şimdilik tarayıcıdan çalışıyor.'],
+      better: ['Kendi programını zaten biliyorsan ve sadece kaydetmek istiyorsan: Hevy\'nin ücretsiz sürümü bu iş için çok iyi.', 'Arkadaşlarınla antrenman paylaştığın sosyal bir akış ve akıllı saat uygulaması istiyorsan: Full Balance\'ta bunlar yok.', 'Mağazadan yerel uygulama istiyorsan: Full Balance şimdilik tarayıcıdan çalışıyor.'],
       pick: 'Programını kendin yazıyorsan Hevy. Hazır bir kişisel plan, set set yönlendirme ve beslenmeyi tek ücretsiz uygulamada istiyorsan Full Balance.',
       faqs: [
         ['Evde ekipmansız çalışabilir miyim?', 'Evet. Kayıtta ekipmanını seçersin; ekipmansız, dambıl, bant ve salon için farklı hareketler gelir.'],
@@ -359,7 +359,7 @@ const definitions = {
         ['Photo calorie estimate', 'Included'],
         ['Premium tier', 'None'],
       ],
-      better: ['You already know your program and only want to log it: Hevy\'s free version is excellent at that.', 'You want a social feed with friends and a smartwatch app: Full Balance has neither, only a Strava connection.', 'You want a native store app: Full Balance runs in the browser for now.'],
+      better: ['You already know your program and only want to log it: Hevy\'s free version is excellent at that.', 'You want a social feed with friends and a smartwatch app: Full Balance has neither.', 'You want a native store app: Full Balance runs in the browser for now.'],
       pick: 'Pick Hevy if you write your own program. Pick Full Balance if you want a ready personal plan, guided workouts and nutrition in one free app.',
       faqs: [
         ['Can I train at home with no equipment?', 'Yes. You choose your equipment at signup and get exercises for bodyweight, dumbbells, bands or the gym.'],
@@ -380,7 +380,7 @@ const definitions = {
         ['Calorías con foto', 'Incluido'],
         ['Nivel premium', 'Ninguno'],
       ],
-      better: ['Ya conoces tu programa y solo quieres registrarlo: la versión gratis de Hevy es excelente para eso.', 'Quieres un feed social con amigos y app de reloj: Full Balance no tiene ninguno, solo conexión con Strava.', 'Quieres una app nativa de tienda: por ahora Full Balance funciona en el navegador.'],
+      better: ['Ya conoces tu programa y solo quieres registrarlo: la versión gratis de Hevy es excelente para eso.', 'Quieres un feed social con amigos y app de reloj: Full Balance no tiene ninguno.', 'Quieres una app nativa de tienda: por ahora Full Balance funciona en el navegador.'],
       pick: 'Elige Hevy si escribes tu propio programa. Elige Full Balance si quieres un plan personal listo, entrenos guiados y nutrición en una app gratis.',
       faqs: [
         ['¿Puedo entrenar en casa sin material?', 'Sí. Eliges tu material al registrarte y recibes ejercicios para peso corporal, mancuernas, bandas o gimnasio.'],
@@ -394,7 +394,7 @@ const definitions = {
     paths: { tr: '/yazio-ucretsiz-alternatif', en: '/en/free-yazio-alternative', es: '/es/alternativa-gratis-yazio' },
     toolHref: { tr: '/fotografla-kalori-hesaplama', en: '/en/photo-calorie-counter', es: '/es/contar-calorias-con-foto' },
     tr: {
-      title: 'Yazio Alternatifi: Ücretsiz Kalori, Menü, Fotoğrafla Kalori ve Antrenman',
+      title: 'Yazio Alternatifi: Ücretsiz Kalori, Menü ve Antrenman',
       description: 'Yazio PRO ödemeden kalori ve makro hedefi, haftalık menü, fotoğrafla kalori ve kişisel antrenman planı isteyenler için ücretsiz Yazio alternatifi.',
       heading: 'Ücretsiz Yazio alternatifi',
       answer: 'Yazio\'nun ücretsiz bir sürümü var, bazı özellikleri PRO gerektiriyor. Full Balance\'ta premium katmanı yok: kalori ve makro hedefi, 7 günlük menü, fotoğrafla kalori tahmini ve kişisel antrenman planı aynı ücretsiz hesapta. Türkçe kullanılabiliyor.',
@@ -415,7 +415,7 @@ const definitions = {
       ],
     },
     en: {
-      title: 'Yazio Alternative: Free Calories, Meal Plan, Photo Calories and Workouts',
+      title: 'Yazio Alternative: Free Calories, Meal Plan and Workouts',
       description: 'Want calorie and macro targets, a weekly meal plan, photo calorie estimates and a personal workout plan without Yazio PRO? Try Full Balance free.',
       heading: 'A free Yazio alternative',
       answer: 'Yazio has a free version, and some features need PRO. Full Balance has no premium tier: calorie and macro targets, a 7-day meal plan, photo calorie estimates and a personal workout plan are all in the same free account.',
@@ -436,7 +436,7 @@ const definitions = {
       ],
     },
     es: {
-      title: 'Alternativa a Yazio: Calorías, Menú, Calorías con Foto y Entreno Gratis',
+      title: 'Alternativa a Yazio: Calorías, Menú y Entreno Gratis',
       description: '¿Quieres objetivos de calorías y macros, menú semanal, calorías con foto y plan de entreno sin Yazio PRO? Prueba Full Balance gratis.',
       heading: 'Una alternativa gratis a Yazio',
       answer: 'Yazio tiene versión gratis y algunas funciones requieren PRO. Full Balance no tiene nivel premium: objetivos de calorías y macros, menú de 7 días, calorías con foto y plan de entreno personal están en la misma cuenta gratis.',

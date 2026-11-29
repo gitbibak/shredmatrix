@@ -25,7 +25,7 @@ describe('localized blog navigation', () => {
   it('keeps the English catalogue in English and links its own article paths', () => {
     open('/en/blog');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('healthy living');
-    expect(screen.queryByText('Longevity Nedir? Sağlıklı Yaşamı Destekleyen 5 Temel Alışkanlık')).toBeNull();
+    expect(screen.queryByText('Longevity Nedir? Sağlıklı Yaşam İçin 5 Temel Alışkanlık')).toBeNull();
     expect(screen.getByRole('link', { name: /How Accurate Is a Photo/ }).getAttribute('href')).toBe('/en/blog/how-accurate-photo-calorie-counter');
     expect(document.querySelector('link[rel="canonical"]').href).toBe('https://fullbalance.app/en/blog');
   });

@@ -8,7 +8,6 @@ let selectedLanguage = 'tr';
 vi.mock('../i18n/LanguageContext', () => ({
   useTranslation: () => ({ lang: selectedLanguage, t: (key) => key }),
 }));
-vi.mock('./CoachFeatureSection', () => ({ default: () => null }));
 vi.mock('./ApprovedTestimonials', () => ({ default: () => null }));
 vi.mock('./OptimizedImage', () => ({ default: () => null }));
 

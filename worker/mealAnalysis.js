@@ -49,20 +49,24 @@ export function normalizeMealAnalysis(raw) {
   const sourceItems = Array.isArray(parsed.items) ? parsed.items : [];
 
   if (sourceItems.length > MAX_ITEMS) throw new Error('incomplete_model_response');
-  const items = sourceItems.map((item, index) => {
-    if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error('invalid_model_response');
+  // One impossible item (0 g, missing calories) is dropped instead of failing the
+  // whole photo; impossible values are still never repaired into plausible ones.
+  const validItems = sourceItems.filter((item) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
     const weight = Number(item.estimated_grams ?? item.estimated_weight_g ?? item.weight_g ?? item.grams ?? item.weight);
     const kcal = Number(item.calories ?? item.nutrition?.calories);
-    if (!Number.isFinite(weight) || weight <= 0 || weight > 2000 || !Number.isFinite(kcal) || kcal < 0) {
-      throw new Error('invalid_model_response');
-    }
+    return Number.isFinite(weight) && weight > 0 && weight <= 2000 && Number.isFinite(kcal) && kcal >= 0
+      && kcal <= weight * MAX_KCAL_PER_GRAM;
+  });
+  if (validItems.length === 0) throw new Error('invalid_model_response');
+  const items = validItems.map((item, index) => {
+    const weight = Number(item.estimated_grams ?? item.estimated_weight_g ?? item.weight_g ?? item.grams ?? item.weight);
     const nutrition = item.nutrition && typeof item.nutrition === 'object' ? item.nutrition : {};
     const grams = Math.round(clamp(
       item.estimated_grams ?? item.estimated_weight_g ?? item.weight_g ?? item.grams ?? item.weight,
       1,
       2000,
     ));
-    if (kcal > weight * MAX_KCAL_PER_GRAM) throw new Error('invalid_model_response');
     // Round only valid values; never repair an impossible model estimate.
     const calories = Math.round(clamp(item.calories ?? nutrition.calories, 0, Math.min(4000, grams * MAX_KCAL_PER_GRAM)));
     const canonical = cleanText(item.canonical_name ?? item.canonical ?? item.name_en ?? '', 80);

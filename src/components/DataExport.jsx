@@ -14,12 +14,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-function csvCell(value) {
-  if (value == null) return '';
-  const str = String(value);
-  return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
-}
-
 function collectDates(...groups) {
   const dates = new Set();
   groups.flat().forEach((entry) => {

@@ -7,8 +7,8 @@ export const pricingAlternates = { tr: '/fiyatlandirma', en: '/en/pricing', es: 
 export const pricingPages = [
   {
     lang: 'tr', locale: 'tr-TR', path: pricingAlternates.tr, home: 'Ana sayfa',
-    title: 'Full Balance Fiyatlandırma: 0 TL, Abonelik Yok, Kredi Kartı Yok',
-    description: 'Full Balance tamamen ücretsizdir: abonelik, deneme süresi, premium duvarı ve uygulama içi reklam yok. Antrenman, beslenme, fotoğrafla kalori ve takip araçlarının tamamı açık.',
+    title: 'Full Balance Fiyatlandırma: 0 TL, Abonelik ve Kart Yok',
+    description: 'Full Balance tamamen ücretsiz: abonelik, deneme süresi, ödeme duvarı ve uygulama içi reklam yok. Antrenman, beslenme, fotoğrafla kalori ve takip araçları açık.',
     eyebrow: 'Fiyatlandırma', heading: 'Fiyat: 0 TL. Her zaman.',
     intro: 'Full Balance’ta ödeme ekranı yoktur. Kayıt olursun, planın hazırlanır, kullanırsın. Kredi kartı istenmez, 7 günlük deneme yoktur, "premium’a geç" düğmesi yoktur.',
     priceLabel: 'Aylık ücret', price: '0 TL', priceNote: 'Yıllık ücret de 0 TL. Gizli ücret, ek paket veya kilitli özellik yok.',
@@ -51,7 +51,7 @@ export const pricingPages = [
   {
     lang: 'en', locale: 'en-US', path: pricingAlternates.en, home: 'Home',
     title: 'Full Balance Pricing: $0, No Subscription, No Credit Card',
-    description: 'Full Balance is completely free: no subscription, no trial, no paywall and no in-app ads. Workouts, nutrition, photo calorie estimates and every tracking tool are open.',
+    description: 'Full Balance is completely free: no subscription, no trial, no paywall and no in-app ads. Workouts, nutrition, photo calories and every tracking tool are open.',
     eyebrow: 'Pricing', heading: 'Price: $0. Always.',
     intro: 'There is no checkout in Full Balance. You sign up, your plan is generated, you use it. No credit card, no 7-day trial, no "upgrade to premium" button.',
     priceLabel: 'Monthly price', price: '$0', priceNote: 'Yearly price is also $0. No hidden fees, add-on packs or locked features.',
@@ -94,7 +94,7 @@ export const pricingPages = [
   {
     lang: 'es', locale: 'es-ES', path: pricingAlternates.es, home: 'Inicio',
     title: 'Precios de Full Balance: 0 €, sin suscripción, sin tarjeta',
-    description: 'Full Balance es totalmente gratis: sin suscripción, sin prueba, sin muro de pago y sin anuncios. Entrenamiento, nutrición, calorías por foto y todas las herramientas de seguimiento están abiertas.',
+    description: 'Full Balance es totalmente gratis: sin suscripción, sin prueba, sin muro de pago y sin anuncios. Entreno, nutrición, calorías por foto y seguimiento abiertos.',
     eyebrow: 'Precios', heading: 'Precio: 0 €. Siempre.',
     intro: 'En Full Balance no hay pantalla de pago. Te registras, se genera tu plan y lo usas. Sin tarjeta, sin prueba de 7 días, sin botón de "pasar a premium".',
     priceLabel: 'Precio mensual', price: '0 €', priceNote: 'El precio anual también es 0 €. Sin costes ocultos, paquetes extra ni funciones bloqueadas.',

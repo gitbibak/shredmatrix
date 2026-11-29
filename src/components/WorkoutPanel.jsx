@@ -513,6 +513,7 @@ export default function WorkoutPanel({ plan, onPlanUpdate, selectionRequest }) {
   const [pendingStart, setPendingStart] = useState(null);
   const startSessionRef = useRef(null);
   const startingSessionRef = useRef(false);
+  const quickLogRef = useRef(false);
   const toast = useToast();
   const s = (key, values) => sessionText(lang, key, values);
 
@@ -543,9 +544,13 @@ export default function WorkoutPanel({ plan, onPlanUpdate, selectionRequest }) {
     recordProductStep('workout_plan_viewed').catch((error) => console.warn('[Activation]', error?.message || error));
   }, [plan]);
 
+  // Opening a day is a view, not a start: real starts are workout_session_started
+  // (guided) and workout_completed (quick log). Re-saving the plan must not count again.
+  const viewedDayRef = useRef(-1);
   useEffect(() => {
-    if (openIndex < 0 || !plan?.workoutSplit?.[openIndex]) return;
-    trackEvent('workout_started', {
+    if (openIndex < 0 || !plan?.workoutSplit?.[openIndex] || viewedDayRef.current === openIndex) return;
+    viewedDayRef.current = openIndex;
+    trackEvent('workout_day_viewed', {
       module: resolveGoalKey(plan.goal || plan.primaryGoal || ''),
       source: 'workout_panel',
     });
@@ -627,7 +632,9 @@ export default function WorkoutPanel({ plan, onPlanUpdate, selectionRequest }) {
   const handleCompleteWorkout = async (day) => {
     const today = toDateStr(new Date());
     const focus = day.focus;
-    if (completedDays[focus]) return;
+    // A double tap must not save the same workout twice.
+    if (completedDays[focus] || quickLogRef.current) return;
+    quickLogRef.current = true;
 
     const entry = {
       date: today,
@@ -662,6 +669,8 @@ export default function WorkoutPanel({ plan, onPlanUpdate, selectionRequest }) {
       });
     } catch {
       toast.error(t('errors.saveFailed'));
+    } finally {
+      quickLogRef.current = false;
     }
   };
 

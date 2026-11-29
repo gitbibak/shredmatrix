@@ -1,7 +1,10 @@
 -- ============================================
--- Full Balance / ShredMatrix — Idempotent Supabase Schema
--- Run in Supabase Dashboard -> SQL Editor.
--- Safe to rerun: tables, columns, indexes, buckets, triggers and policies are guarded.
+-- Full Balance / ShredMatrix — ORIGINAL BASE SCHEMA (historical, do not rerun)
+-- DO NOT run this file against the production database. Later files in
+-- supabase/migrations/ revoke policies, grants and functions that this file
+-- recreates (e.g. the profiles FOR ALL policy, retired trainer RPCs and
+-- delete_current_user). Re-running it would undo that hardening.
+-- Apply only new files from supabase/migrations/, in order.
 -- ============================================
 
 -- Required for gen_random_uuid() on older Postgres setups.

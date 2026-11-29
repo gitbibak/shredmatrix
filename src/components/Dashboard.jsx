@@ -40,8 +40,6 @@ const EngagementSlot = lazy(() => import('./EngagementSlot'));
 
 const DailyChallenge = lazy(() => import('./DailyChallenge'));
 const Leaderboard = lazy(() => import('./Leaderboard'));
-const StravaConnectCard = lazy(() => import('./StravaPanel').then(m => ({ default: m.StravaConnectCard })));
-const StravaActivitiesPanel = lazy(() => import('./StravaPanel').then(m => ({ default: m.StravaActivitiesPanel })));
 
 import BrandMark from './BrandMark';
 import {
@@ -149,6 +147,11 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
     try { if (localStorage.getItem(`fb_account_created:${userId}`)) return; } catch { return; }
     getProfile().then((profile) => rememberAccountCreated(userId, profile?.created_at)).catch(() => {});
   }, [user?.id]);
+
+  // The Strava integration was retired: drop any access token left on the device.
+  useEffect(() => {
+    try { localStorage.removeItem('fullbalance_strava'); } catch { /* Storage is optional. */ }
+  }, []);
 
   // Repair a lost push subscription for members who already allowed reminders.
   useEffect(() => {
@@ -526,7 +529,7 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
                       <LongevityPanel plan={plan} />
                     </DisclosureSection>
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                      <StravaActivitiesPanel /><Leaderboard plan={plan} />
+                      <Leaderboard plan={plan} />
                     </div>
                   </div>
                 )}
@@ -558,7 +561,6 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
                 <Link to="/coach" className="hover:text-slate-200">{coachText(lang)('title')}</Link>
               </div>
               <div className="mt-6 space-y-6">
-                <StravaConnectCard />
                 <DataExport />
               </div>
               </Suspense>

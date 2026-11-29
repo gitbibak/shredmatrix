@@ -114,22 +114,6 @@ export const translations = {
         firstWorkoutMsg: 'Yolculuğun başladı! Tutarlılık her şeydir.',
       },
     },
-    // ── Strava ──
-    strava: {
-      title: 'Strava',
-      connected: 'Hesabın bağlı',
-      notConnected: 'Henüz bağlanmadı',
-      connect: 'Strava Bağla',
-      disconnect: 'Bağlantıyı Kes',
-      active: 'Aktif',
-      inactive: 'Pasif',
-      activities: 'Strava Aktiviteleri',
-      runs: 'Koşu',
-      rides: 'Bisiklet',
-      totalRuns: 'Toplam Koşu',
-      last4weeks: 'Son 4 hafta',
-      noActivities: 'Henüz aktivite yok',
-    },
     // ── Celebration ──
     celebration: {
       title: 'TEBRiKLER! 🎉',
@@ -272,7 +256,7 @@ export const translations = {
         tag: '6 Hedef Kategorisi',
         title: 'Hedefini Seç,', titleAccent: 'Yolculuğuna Başla',
         desc: 'Fitness, wellness ve zihinsel sağlık — hepsi tek platformda. Hedefine özel program ve beslenme planı.',
-        muscle: { title: 'Kas Gelişimi', b1: 'Hypertrophy & strength split', b2: 'Progressive overload takibi', b3: 'Bulk & lean gain beslenme planı' },
+        muscle: { title: 'Kas Gelişimi', b1: 'Hipertrofi ve kuvvet bölümü', b2: 'Kademeli yüklenme takibi', b3: 'Kilo ve kas kazanımı için beslenme planı' },
         fatburn: { title: 'Yağ Yakımı', b1: 'HIIT & Tabata protokolleri', b2: 'Kalori açığı hesaplayıcı', b3: 'Kardiyo + direnç komboları' },
         meditation: { title: 'Meditasyon', b1: 'Nefes çalışmaları & farkındalık', b2: 'Zen & Vipassana seansları', b3: 'Stres & uyku programları' },
         yoga: { title: 'Yoga', b1: 'Güneşe Selamdan Ashtangaya', b2: 'Esneklik & mobilite akışları', b3: 'Rehberli seanslar ve ipuçları' },
@@ -333,7 +317,7 @@ export const translations = {
       // ── Compare ──
       compare: {
         tag: 'Neden Full Balance?',
-        title: 'Personal Trainer vs',
+        title: 'Kişisel antrenör ve',
         titleAccent: 'Full Balance',
         c1: { label: 'Maliyet', pt: '₺2.000-5.000/ay', fb: '%100 Ücretsiz' },
         c2: { label: 'Kapsam', pt: 'Tek odak (fitness)', fb: 'Fitness + Yoga + Meditasyon + Beslenme' },
@@ -703,7 +687,7 @@ export const translations = {
       total: 'Toplam',
       programWarning: 'Programın {{days}} gündür aynı. Gelişimin için programını güncellemeyi düşün!',
       sets: 'set', reps: 'tekrar',
-      coreFinisher: 'Core Finisher',
+      coreFinisher: 'Core Bitirici',
       cardioNote: 'Kardiyo Önerisi',
       warmup: 'Isınma',
       progression: 'İlerleme',
@@ -1432,22 +1416,6 @@ export const translations = {
         firstWorkout: '🎉 First workout complete!',
         firstWorkoutMsg: 'Your journey begins! Consistency is everything.',
       },
-    },
-    // ── Strava ──
-    strava: {
-      title: 'Strava',
-      connected: 'Account connected',
-      notConnected: 'Not connected yet',
-      connect: 'Connect Strava',
-      disconnect: 'Disconnect',
-      active: 'Active',
-      inactive: 'Inactive',
-      activities: 'Strava Activities',
-      runs: 'Runs',
-      rides: 'Rides',
-      totalRuns: 'Total Runs',
-      last4weeks: 'Last 4 weeks',
-      noActivities: 'No activities yet',
     },
     // ── Celebration ──
     celebration: {
@@ -2642,22 +2610,6 @@ export const translations = {
         firstWorkoutMsg: '¡Tu viaje comienza! La constancia lo es todo.',
       },
     },
-    // ── Strava ──
-    strava: {
-      title: 'Strava',
-      connected: 'Cuenta conectada',
-      notConnected: 'Aún no conectado',
-      connect: 'Conectar Strava',
-      disconnect: 'Desconectar',
-      active: 'Activo',
-      inactive: 'Inactivo',
-      activities: 'Actividades de Strava',
-      runs: 'Carreras',
-      rides: 'Ciclismo',
-      totalRuns: 'Carreras Totales',
-      last4weeks: 'Últimas 4 semanas',
-      noActivities: 'Aún no hay actividades',
-    },
     // ── Celebration ──
     celebration: {
       title: '¡EXCELENTE! 🎉',
@@ -2840,7 +2792,7 @@ export const translations = {
       },
       compare: {
         tag: '¿Por qué Full Balance?',
-        title: 'Personal Trainer vs',
+        title: 'Entrenador personal vs.',
         titleAccent: 'Full Balance',
         c1: { label: 'Costo', pt: '$100-300/mes', fb: '100% Gratis' },
         c2: { label: 'Alcance', pt: 'Enfoque único (fitness)', fb: 'Fitness + Yoga + Meditación + Nutrición' },
@@ -3155,7 +3107,7 @@ export const translations = {
       title: 'Plan Nutricional', macroDistribution: 'Distribución de Macros',
       mealPlan: 'Plan de Comidas', dailyCost: 'Diario', weeklyCost: 'Semanal',
       swap: 'Cambiar', altLabel: 'Alt.',
-      protein: 'Proteína', carbs: 'Carbs', fat: 'Grasa',
+      protein: 'Proteína', carbs: 'Carbohidratos', fat: 'Grasa',
       subtitle: 'Plan de nutrición personalizado para cada día de entrenamiento',
       swapTooltip: 'Mostrar comida alternativa',
       shoppingList: 'Lista de Compras',
@@ -3178,7 +3130,7 @@ export const translations = {
       restDays: 'días de descanso', total: 'Total',
       programWarning: 'Tu programa lleva {{days}} días igual. ¡Considera actualizarlo para mejor progreso!',
       sets: 'series', reps: 'reps',
-      coreFinisher: 'Core Finisher',
+      coreFinisher: 'Final de core',
       cardioNote: 'Recomendación de Cardio',
       warmup: 'Calentamiento',
       progression: 'Progresión',
@@ -3629,7 +3581,7 @@ export const translations = {
       decreasePortion: 'Reducir porción',
       increasePortion: 'Aumentar porción',
       confidenceLabel: 'Confianza del modelo',
-      categories: { meat: 'Carne y Pescado', dairy: 'Lácteos', grain: 'Cereales', veggie: 'Verduras', fruit: 'Frutas', snack: 'Snacks', drink: 'Bebidas', fastfood: 'Comida Rápida', dessert: 'Postres', sauce: 'Salsas y Esp.' },
+      categories: { meat: 'Carne y Pescado', dairy: 'Lácteos', grain: 'Cereales', veggie: 'Verduras', fruit: 'Frutas', snack: 'Tentempiés', drink: 'Bebidas', fastfood: 'Comida Rápida', dessert: 'Postres', sauce: 'Salsas y Esp.' },
     },
     advisor: {
       title: 'Asesor de Programa', phase: 'Fase', week: 'Semana', of: '/',

@@ -17,8 +17,8 @@ const homeDefaults = { publishedAt: '2026-10-20', updatedAt: '2026-10-20', accen
 export const growthBlogArticles = [
   {
     ...homeDefaults, language: 'tr', slug: 'tek-dambil-ile-evde-antrenman-programi',
-    title: 'Tek Dambılla Evde Antrenman Programı: Haftada 3 Gün Tüm Vücut',
-    description: 'Sadece bir dambılın varsa evde tüm vücut programını nasıl uygularsın? Hareket hareket tek dambıl karşılıkları, set ve tekrar düzeni ve ne zaman ağırlık artırılır.',
+    title: 'Tek Dambılla Evde Antrenman Programı: Haftada 3 Gün',
+    description: 'Sadece bir dambılın varsa evde tüm vücut programını nasıl uygularsın? Tek dambıl karşılıkları, set ve tekrar düzeni ve ne zaman ağırlık artırılır.',
     category: 'Antrenman', readTime: '6 dk', image: '/images/blog/dumbbell-log.svg',
     imageAlt: 'Tek dambılla yapılan squat, row ve press hareketlerinin set ve tekrar kayıtlarını gösteren antrenman günlüğü',
     intro: 'Tek bir dambıl, evde tüm vücut antrenmanı için sanıldığından çok daha fazlasını yapar. Goblet squat, tek kol row ve tek kol press zaten tek dambılla yapılan hareketlerdir; iki dambıl isteyen hareketleri ise iki tarafı sırayla çalıştırarak uyarlayabilirsin. Bu rehber, evde dambıl sayfasındaki gerçek başlangıç haftasını tek dambıla çevirir.',
@@ -47,7 +47,7 @@ export const growthBlogArticles = [
   },
   {
     ...homeDefaults, language: 'tr', slug: 'direnc-bandi-mi-dambil-mi',
-    title: 'Direnç Bandı mı Dambıl mı? Evde Hangisi Daha İyi, Nasıl Seçilir',
+    title: 'Direnç Bandı mı Dambıl mı? Evde Hangisi Daha İyi',
     description: 'Evde kuvvet ve kas için direnç bandı mı dambıl mı almalısın? Araştırmalar ne diyor, hangi hareketlerde hangisi daha iyi ve ikisi birlikte nasıl kullanılır.',
     category: 'Antrenman', readTime: '6 dk', image: '/images/blog/dumbbell-log.svg',
     imageAlt: 'Direnç bandı ve dambıl ile yapılan hareketlerin yük ve tekrar kayıtlarını karşılaştıran antrenman günlüğü',
@@ -107,7 +107,7 @@ export const growthBlogArticles = [
   },
   {
     ...defaults, language: 'en', translationKey: 'photo-accuracy', slug: 'how-accurate-photo-calorie-counter',
-    title: 'How Accurate Is a Photo Calorie Counter? Portions, Oils and Corrections',
+    title: 'How Accurate Is a Photo Calorie Counter? Portions and Oils',
     description: 'Learn why calorie estimates from food photos vary with portions, cooking oil and sauces, and how to review an estimate before using it.',
     category: 'Nutrition', readTime: '5 min', image: '/images/blog/meal-review.svg',
     imageAlt: 'Illustrated plate with separate food, portion and hidden ingredient review steps',
@@ -138,7 +138,7 @@ export const growthBlogArticles = [
   },
   {
     ...defaults, language: 'es', translationKey: 'photo-accuracy', slug: 'precision-calorias-foto-porciones-aceite',
-    title: '¿Qué Precisión Tiene Contar Calorías con una Foto? Porciones, Aceite y Correcciones',
+    title: '¿Qué Precisión Tiene Contar Calorías con una Foto?',
     description: 'Aprende por qué una estimación de calorías cambia con las porciones, el aceite y las salsas, y cómo revisar una foto de comida antes de usar el resultado.',
     category: 'Nutrición', readTime: '5 min', image: '/images/blog/meal-review.svg',
     imageAlt: 'Plato ilustrado con pasos separados para revisar alimentos, porciones e ingredientes ocultos',
@@ -200,7 +200,7 @@ export const growthBlogArticles = [
   },
   {
     ...defaults, language: 'tr', slug: 'dambil-antrenman-gunlugu-ilerleme-takibi',
-    title: 'Dambıl Antrenman Günlüğü Nasıl Tutulur? İlerlemeyi Karşılaştırma Rehberi',
+    title: 'Dambıl Antrenman Günlüğü Nasıl Tutulur? İlerleme Takibi',
     description: 'Hareket, yük, tekrar ve dinlenmeyi aynı biçimde kaydet; evde dambıl antrenmanında ilerlemeyi tek seans yerine karşılaştırılabilir kayıtlarla değerlendir.',
     category: 'İlerleme', readTime: '4 dk', image: '/images/blog/dumbbell-log.svg',
     imageAlt: 'Hareket yükü, set tekrarları ve dinlenme için alanları olan örnek antrenman günlüğü',
@@ -228,7 +228,7 @@ export const growthBlogArticles = [
   },
   {
     ...defaults, language: 'en', slug: 'estimate-mixed-meal-rice-chicken-sauce',
-    title: 'How to Review a Mixed Meal Estimate: Rice, Chicken, Sauce and Portions',
+    title: 'How to Review a Mixed Meal Estimate: Rice, Chicken, Sauce',
     description: 'Review a mixed meal photo without double counting: separate foods, keep cooked weights consistent and account for your share of oil, dressing and sauce.',
     category: 'Meal review', readTime: '4 min', image: '/images/blog/meal-review.svg',
     imageAlt: 'Illustration separating a mixed plate into foods, portion review and added ingredient checks',
@@ -256,7 +256,7 @@ export const growthBlogArticles = [
   },
   {
     ...defaults, language: 'en', slug: 'home-workout-progress-without-new-equipment',
-    title: 'How to Track Home Workout Progress Without Buying New Equipment',
+    title: 'How to Track Home Workout Progress Without New Equipment',
     description: 'Make home workout sessions comparable by recording exercise variation, repetitions and rest before deciding whether to change your routine or equipment.',
     category: 'Training', readTime: '4 min', image: '/images/blog/dumbbell-log.svg',
     imageAlt: 'Exercise journal illustration with repetition, rest and session comparison fields',

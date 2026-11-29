@@ -6,7 +6,7 @@ export const blogArticles = [
   ...growthBlogArticles,
   {
     slug: 'antrenman-oncesi-sonrasi-ne-yenir',
-    title: 'Antrenman Öncesi ve Sonrası Ne Yenir? Pratik Beslenme Rehberi',
+    title: 'Antrenman Öncesi ve Sonrası Ne Yenir? Pratik Rehber',
     description: 'Antrenman öncesi ve sonrası ne yenir, öğün ne zaman planlanır ve su tüketimi nasıl ayarlanır? Hedefe göre uygulanabilir örneklerle öğrenin.',
     category: 'Beslenme',
     publishedAt: '2026-08-12',
@@ -82,7 +82,7 @@ export const blogArticles = [
   },
   {
     slug: 'longevity-nedir-saglikli-yasam-aliskanliklari',
-    title: 'Longevity Nedir? Sağlıklı Yaşamı Destekleyen 5 Temel Alışkanlık',
+    title: 'Longevity Nedir? Sağlıklı Yaşam İçin 5 Temel Alışkanlık',
     description: 'Longevity kavramını, sağlıklı yaş alma yaklaşımını ve hareket, kuvvet, mobilite, uyku ile beslenme alışkanlıklarını sade bir rehberle öğrenin.',
     category: 'Longevity',
     publishedAt: '2026-08-10',

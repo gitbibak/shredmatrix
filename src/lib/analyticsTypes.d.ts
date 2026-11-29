@@ -18,6 +18,7 @@ export interface GrowthEventMap {
   plan_generation_started: { goalType?: string; environment?: string; language?: string };
   plan_generated: { goalType?: string; environment?: string; language?: string };
   workout_started: { module?: string; source?: string };
+  workout_day_viewed: { module?: string; source?: string };
   workout_completed: { module?: string; source?: string };
   support_link_click: { placement: string; language?: string };
   engagement_ask_shown: { kind: 'founder_note' | 'idea' | 'support' | 'review'; placement: string };

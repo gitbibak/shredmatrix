@@ -35,7 +35,7 @@ const fadeUp = {
 
 const copy = {
   tr: {
-    metaTitle: 'Full Balance - Ücretsiz Fitness, Beslenme ve Longevity Uygulaması',
+    metaTitle: 'Full Balance - Ücretsiz Fitness ve Beslenme Uygulaması',
     metaDescription: 'Evde ekipmansız, temel ekipmanla veya salonda; 6 hedef modu, kişisel beslenme, su, uyku ve ilerleme takibi tamamen ücretsiz.',
     navCta: 'Ücretsiz başla',
     freeBadge: 'Tamamen ücretsiz · Kredi kartı gerekmez',

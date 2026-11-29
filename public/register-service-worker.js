@@ -5,11 +5,12 @@ if ('serviceWorker' in navigator) {
     });
     caches.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
   } else {
-    navigator.serviceWorker.register('/sw.js')
-      .then((registration) => {
-        console.log('[SW] Registered:', registration.scope);
-        registration.update();
-      })
+    // Wait for the page to finish loading so the worker's precache does not
+    // compete with the app's own first download on a slow phone connection.
+    const register = () => navigator.serviceWorker.register('/sw.js')
+      .then((registration) => registration.update())
       .catch((error) => console.warn('[SW] Registration failed:', error));
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
   }
 }
