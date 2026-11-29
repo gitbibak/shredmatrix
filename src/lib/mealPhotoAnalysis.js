@@ -70,7 +70,13 @@ export async function analyzeMealPhoto(image, language, fetchImpl = fetch, vocab
       signal: controller.signal,
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'analysis_unavailable');
+    if (!response.ok) {
+      // 402 photo_limit_reached: the free daily allowance (Full Balance Pro) is used up.
+      const error = new Error(response.status === 402 ? 'photo_limit_reached' : (data.error || 'analysis_unavailable'));
+      error.status = response.status;
+      if (response.status === 402) error.remaining = 0;
+      throw error;
+    }
     return data;
   } finally {
     clearTimeout(timeout);

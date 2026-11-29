@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, FileText } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { refundAlternates } from '../data/refundPages';
 import { useTranslation } from '../i18n/LanguageContext';
 
 export default function TermsOfService() {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
 
   const sections = [
     { title: t('terms.s1.title') || 'Hizmet Tanımı', content: t('terms.s1.content') || 'Full Balance, kişiselleştirilmiş fitness, beslenme ve wellness programları sunan ücretsiz bir web uygulamasıdır. Uygulama eğitim ve bilgi amaçlıdır; tıbbi tavsiye niteliği taşımaz.' },
@@ -14,6 +15,7 @@ export default function TermsOfService() {
     { title: t('terms.s4.title') || 'Fikri Mülkiyet', content: t('terms.s4.content') || 'Full Balance\'ın tüm içeriği (tasarım, metin, görseller, algoritmalar) telif hakkı ile korunmaktadır. İçeriğin izinsiz kopyalanması, dağıtılması veya ticari amaçla kullanılması yasaktır.' },
     { title: t('terms.s5.title') || 'Hesap Sonlandırma', content: t('terms.s5.content') || 'Hesabınızı istediğiniz zaman silebilirsiniz. Kötüye kullanım, spam veya diğer kullanıcılara zarar verme durumunda hesabınız askıya alınabilir veya silinebilir.' },
     { title: t('terms.s6.title') || 'Değişiklikler', content: t('terms.s6.content') || 'Bu kullanım şartlarını önceden bildirimde bulunmaksızın güncelleme hakkımız saklıdır. Güncel şartlar her zaman bu sayfada yayınlanır.' },
+    { title: t('terms.s7.title'), content: t('terms.s7.content'), refund: true },
   ];
 
   return (
@@ -40,7 +42,7 @@ export default function TermsOfService() {
             </div>
             <div>
               <h1 className="text-2xl font-extrabold font-outfit">{t('terms.title') || 'Kullanım Şartları'}</h1>
-              <p className="text-xs text-slate-500">{t('terms.updated') || 'Son güncelleme: Haziran 2026'}</p>
+              <p className="text-xs text-slate-500">{t('terms.updated') || 'Son güncelleme: Kasım 2026'}</p>
             </div>
           </div>
 
@@ -55,6 +57,7 @@ export default function TermsOfService() {
               >
                 <h2 className="text-sm font-bold font-outfit text-white mb-2">{i + 1}. {s.title}</h2>
                 <p className="text-xs text-slate-400 leading-relaxed">{s.content}</p>
+                {s.refund && <Link to={refundAlternates[lang] || refundAlternates.tr} className="mt-2 inline-block text-xs text-orange-300 underline hover:text-orange-200">{t('terms.refundLink')}</Link>}
               </motion.div>
             ))}
           </div>

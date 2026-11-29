@@ -23,6 +23,10 @@ MEAL_MODEL = "@cf/qwen/qwen3.8-27b"
 # verify a member's session on the meal photo endpoint.
 SUPABASE_URL = "https://ildknnvlhpipzakiadys.supabase.co"
 SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsZGtubnZsaHBpcHpha2lhZHlzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MjM1MDAsImV4cCI6MjA5NzI5OTUwMH0.reJTzAfLzd2pE-5jjmHX7ny5CNHLFL-PCE3tpI7IhgY"
+# Full Balance Pro gate for meal photos (3 analyses per UTC day on the free plan). Keep "false"
+# until Paddle is live and the client is built with the VITE_PADDLE_* variables.
+BILLING_ENABLED = "false"
+FREE_MEAL_PHOTOS_PER_DAY = "3"
 
 # Meal photo limits; period must be 10 or 60 seconds. Members are keyed by
 # account, visitors without a session by IP with a tighter cap.

@@ -1,8 +1,10 @@
 import PricingComparison from './PricingComparison';
 import { useEffect } from 'react';
-import { ArrowLeft, BadgeCheck, Check, CircleDollarSign, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, Check, CircleDollarSign, Crown, HeartHandshake, ShieldCheck } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { pricingAlternates, pricingPages } from '../data/pricingPages';
+import { PRO_PRICE_USD, pricingAlternates, pricingPages } from '../data/pricingPages';
+import { isBillingEnabled } from '../lib/billing';
+import { UpgradeButton } from './UpgradeSheet';
 import StorePriceTable from './StorePriceTable';
 
 const BASE_URL = 'https://fullbalance.app';
@@ -44,7 +46,7 @@ export default function PricingPage() {
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'FAQPage', '@id': `${canonical}#faq`, inLanguage: c.locale, mainEntity: c.faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
-        { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: `${BASE_URL}/`, applicationCategory: 'HealthApplication', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'tr' ? 'TRY' : lang === 'es' ? 'EUR' : 'USD', availability: 'https://schema.org/InStock' } },
+        { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: `${BASE_URL}/`, applicationCategory: 'HealthApplication', isAccessibleForFree: true, offers: [{ '@type': 'Offer', name: c.plans.free, price: '0', priceCurrency: lang === 'tr' ? 'TRY' : lang === 'es' ? 'EUR' : 'USD', availability: 'https://schema.org/InStock' }, { '@type': 'Offer', name: `${c.plans.pro} (${c.plans.proMonthly})`, price: PRO_PRICE_USD.monthly, priceCurrency: 'USD' }, { '@type': 'Offer', name: `${c.plans.pro} (${c.plans.proYearly})`, price: PRO_PRICE_USD.yearly, priceCurrency: 'USD' }] },
       ],
     });
     document.head.appendChild(schema);
@@ -69,18 +71,29 @@ export default function PricingPage() {
         <h1 className="mt-3 font-outfit text-4xl font-extrabold leading-tight sm:text-5xl">{c.heading}</h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300">{c.intro}</p>
 
-        <section className="mt-10 grid gap-4 sm:grid-cols-[1fr_1.6fr]">
-          <div className="border border-emerald-500/30 bg-emerald-500/5 p-6">
-            <p className="text-xs uppercase tracking-wider text-slate-400">{c.priceLabel}</p>
-            <p className="mt-2 font-outfit text-6xl font-black text-emerald-400">{c.price}</p>
-            <p className="mt-3 text-xs leading-5 text-slate-400">{c.priceNote}</p>
-            <Link to={registerHref} className="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-emerald-500 px-5 font-outfit text-sm font-bold text-slate-950 hover:bg-emerald-400">{c.cta}</Link>
+        <section aria-labelledby="pricing-plans" className="mt-10">
+          <h2 id="pricing-plans" className="sr-only">{c.plans.title}</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="border border-emerald-500/30 bg-emerald-500/5 p-6">
+              <p className="text-xs uppercase tracking-wider text-slate-400">{c.plans.free}</p>
+              <p className="mt-2 font-outfit text-5xl font-black text-emerald-400">{c.plans.freePrice}<span className="ml-2 text-sm font-semibold text-slate-400">{c.plans.freeNote}</span></p>
+              <ul className="mt-4 space-y-2">{c.plans.freeItems.map((item) => <li key={item} className="flex gap-2 text-sm text-slate-200"><Check size={16} className="mt-0.5 shrink-0 text-emerald-400" />{item}</li>)}</ul>
+              <Link to={registerHref} className="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-emerald-500 px-5 font-outfit text-sm font-bold text-slate-950 hover:bg-emerald-400">{c.cta}</Link>
+            </div>
+            <div className="border border-amber-300/40 bg-amber-300/5 p-6">
+              <p className="flex items-center gap-2 text-xs uppercase tracking-wider text-amber-200"><Crown size={14} />{c.plans.pro}</p>
+              <p className="mt-2 font-outfit text-4xl font-black text-amber-200">{c.plans.proMonthly}</p>
+              <p className="text-sm text-slate-400">{c.plans.proYearly}</p>
+              <ul className="mt-4 space-y-2">{c.plans.proItems.map((item) => <li key={item} className="flex gap-2 text-sm text-slate-200"><Check size={16} className="mt-0.5 shrink-0 text-amber-300" />{item}</li>)}</ul>
+              <p className="mt-3 text-xs leading-5 text-slate-400">{c.plans.proNote}</p>
+              {isBillingEnabled()
+                ? <UpgradeButton language={lang} className="mt-5 w-full" />
+                : <p className="mt-5 inline-flex min-h-12 w-full items-center justify-center border border-amber-300/40 px-5 text-sm font-bold text-amber-200">{c.plans.comingSoon}</p>}
+            </div>
           </div>
-          <ul className="grid gap-2 self-start sm:grid-cols-2">
-            {c.compareRows.slice(0, 6).map(([feature, ours]) => (
-              <li key={feature} className="flex items-start gap-2 border border-slate-800 bg-slate-900/50 p-3 text-sm"><Check size={16} className="mt-0.5 shrink-0 text-emerald-400" /><span><span className="block text-slate-400">{feature}</span><span className="font-semibold text-white">{ours}</span></span></li>
-            ))}
-          </ul>
+          <p className="mt-4 text-sm font-semibold text-emerald-300">{c.plans.coreFree}</p>
+          <p className="mt-2 text-sm leading-6 text-slate-300">{c.plans.founder}</p>
+          <Link to={c.refundHref} className="mt-2 inline-block text-sm text-orange-300 hover:text-orange-200">{c.refund}</Link>
         </section>
 
         <section className="mt-14">
@@ -99,6 +112,7 @@ export default function PricingPage() {
             <h2 className="flex items-center gap-2 font-outfit text-2xl font-bold"><ShieldCheck size={22} className="text-orange-400" />{c.honestyTitle}</h2>
             <p className="mt-4 text-sm leading-6 text-slate-300">{c.honesty}</p>
             <Link to="/privacy" className="mt-4 inline-block text-sm text-orange-300 hover:text-orange-200">{c.privacy}</Link>
+            <Link to={c.refundHref} className="ml-4 mt-4 inline-block text-sm text-orange-300 hover:text-orange-200">{c.refund}</Link>
           </div>
         </section>
 

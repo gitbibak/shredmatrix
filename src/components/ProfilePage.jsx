@@ -18,6 +18,7 @@ import InviteFriendsCard from './InviteFriendsCard';
 import SupportCard from './SupportCard';
 import ReminderSettings from './ReminderSettings';
 import EmailReminderToggle from './EmailReminderToggle';
+import PlanStatusCard from './PlanStatusCard';
 import ProgressPhotoComparison from './ProgressPhotoComparison';
 
 const PHOTO_KEY = 'shredmatrix_profile_photo';
@@ -522,6 +523,7 @@ export default function ProfilePage({ plan, user, onLogout, onUpdatePlan, onPlan
         </div>
       </motion.div>
 
+      <motion.div variants={itemV}><PlanStatusCard /></motion.div>
       <ReminderSettings />
       <motion.div variants={itemV}><EmailReminderToggle /></motion.div>
       {/* ── Progress Photos Gallery ── */}

@@ -26,6 +26,11 @@ describe('meal photo API client', () => {
     expect(JSON.parse(options.body)).toEqual({ image: 'data:image/jpeg;base64,abc', language: 'tr', vocabulary: ['Rice (Cooked)'] });
   });
 
+  it('turns a 402 from the worker into photo_limit_reached', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({ ok: false, status: 402, json: async () => ({ error: 'photo_limit_reached', remaining: 0 }) });
+    await expect(analyzeMealPhoto('data:image/jpeg;base64,abc', 'tr', fetchImpl)).rejects.toMatchObject({ message: 'photo_limit_reached', status: 402, remaining: 0 });
+  });
+
   it('builds the vocabulary from English database names without salt or water', () => {
     const vocabulary = buildFoodVocabulary(FOODS);
     expect(vocabulary).toContain('Chicken Breast');

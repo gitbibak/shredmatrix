@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.108.1';
+import { cancelBeforeDeletion } from '../_shared/paddle.js';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -65,6 +66,24 @@ Deno.serve(async (req: Request) => {
 
     const { data: target } = await adminClient.from('profiles').select('role').eq('id', userId).maybeSingle();
     if (target?.role === 'admin') return json({ ok: false, error: 'Başka bir yönetici hesabı silinemez.' }, 403);
+
+    // A live Paddle subscription would keep charging a deleted account: cancel it first, or refuse.
+    const { data: entitlement, error: entitlementError } = await adminClient
+      .from('account_entitlements')
+      .select('paddle_subscription_id, subscription_status')
+      .eq('user_id', userId)
+      .maybeSingle();
+    // Before the billing migration is applied the table does not exist yet; nothing to cancel then.
+    if (entitlementError && !['42P01', 'PGRST205'].includes(entitlementError.code)) throw entitlementError;
+    const cancel = await cancelBeforeDeletion(entitlement, {
+      apiKey: Deno.env.get('PADDLE_API_KEY'),
+      environment: Deno.env.get('PADDLE_ENVIRONMENT'),
+      fetchImpl: fetch,
+    });
+    if (!cancel.ok) {
+      console.error('[admin-delete-user] Paddle subscription could not be canceled');
+      return json({ ok: false, error: cancel.code }, cancel.status);
+    }
 
     const files = await listFiles(adminClient, userId);
     if (files.length) {

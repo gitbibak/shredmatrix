@@ -57,6 +57,39 @@ async function memberId(request, env) {
   }
 }
 
+export const DEFAULT_FREE_MEAL_PHOTOS_PER_DAY = 3;
+
+function freePhotoLimit(env) {
+  const value = Number.parseInt(env?.FREE_MEAL_PHOTOS_PER_DAY, 10);
+  return Number.isInteger(value) && value >= 1 && value <= 100 ? value : DEFAULT_FREE_MEAL_PHOTOS_PER_DAY;
+}
+
+// Full Balance Pro daily allowance, only when BILLING_ENABLED is "true". Runs with the member's
+// own JWT: consume_meal_photo() is SECURITY DEFINER and counts for auth.uid(), so the worker
+// never needs the service key. Pro and founding members come back unlimited. Fails closed.
+async function consumeMealPhoto(request, env) {
+  const token = (request.headers.get('authorization') || '').slice(7).trim();
+  try {
+    const response = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/consume_meal_photo`, {
+      method: 'POST',
+      headers: {
+        apikey: env.SUPABASE_ANON_KEY,
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ p_limit: freePhotoLimit(env) }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return { error: true };
+    const rows = await response.json();
+    const row = Array.isArray(rows) ? rows[0] : rows;
+    if (!row || typeof row.allowed !== 'boolean') return { error: true };
+    return { allowed: row.allowed, remaining: row.unlimited ? null : Math.max(0, Number(row.remaining) || 0) };
+  } catch {
+    return { error: true };
+  }
+}
+
 // Fails closed: if the limiter itself errors, the request is refused rather
 // than letting unmetered AI calls through.
 async function withinLimit(limiter, key) {
@@ -182,10 +215,19 @@ async function analyzeMeal(request, env) {
   const vocabulary = sanitizeVocabulary(body.vocabulary);
   const model = typeof env.MEAL_MODEL === 'string' && env.MEAL_MODEL.startsWith('@cf/') ? env.MEAL_MODEL : DEFAULT_MEAL_MODEL;
 
+  // Visitors without a session keep the per-IP limiter only; the daily allowance is per member.
+  let photoRemaining;
+  if (member && env.BILLING_ENABLED === 'true') {
+    const usage = await consumeMealPhoto(request, env);
+    if (usage.error) return json({ error: 'analysis_unavailable' }, 503);
+    if (!usage.allowed) return json({ error: 'photo_limit_reached', remaining: 0 }, 402);
+    photoRemaining = usage.remaining;
+  }
+
   try {
     const modelOutput = await runVisionModel(env, { image, prompt: buildMealPrompt(language, vocabulary, sanitizeMealContext(body.context)), model });
     const analysis = normalizeMealAnalysis(modelOutput);
-    return json({ ...analysis, model });
+    return json({ ...analysis, model, ...(photoRemaining !== undefined ? { photoRemaining } : {}) });
   } catch (error) {
     console.error('meal_analysis_failed', error instanceof Error ? error.message : 'unknown');
     return json({ error: 'analysis_unavailable' }, 503);

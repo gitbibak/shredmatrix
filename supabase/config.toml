@@ -434,3 +434,14 @@ enabled = true
 # Cron calls carry the Vault-backed secret; unsubscribe links carry a per-member token.
 verify_jwt = false
 entrypoint = "./functions/send-lifecycle-email/index.ts"
+
+[functions.paddle-webhook]
+enabled = true
+# Paddle cannot send a Supabase JWT; every request is authenticated by the Paddle-Signature HMAC.
+verify_jwt = false
+entrypoint = "./functions/paddle-webhook/index.ts"
+
+[functions.paddle-portal]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/paddle-portal/index.ts"

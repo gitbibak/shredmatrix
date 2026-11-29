@@ -1,4 +1,4 @@
-// Optional "buy me a protein shake" support. Everything in the app stays free;
+// Optional "buy me a protein shake" support. The core plan stays free;
 // the buttons stay hidden until SUPPORT_URL is set to the founder's own page
 // (Buy Me a Coffee or similar), so nothing points at a page that does not exist.
 export const SUPPORT_URL = 'https://buymeacoffee.com/tolgadeveci';
@@ -21,9 +21,9 @@ export const supportCopy = {
     howFreeLink: 'Destek ol 🥤',
     long: [
       'Merhaba, ben Tolga 👋',
-      'Full Balance\'ı, herkesin kişisel antrenman ve beslenme planına ücretsiz ulaşabilmesi için geliştiriyorum. Abonelik, reklam ya da premium duvarı yok, bundan sonra da olmayacak.',
+      'Full Balance\'ı, herkesin kişisel antrenman ve beslenme planına ücretsiz ulaşabilmesi için geliştiriyorum. Çekirdek plan ücretsiz, reklam yok; Pro isteğe bağlı.',
       'Uygulamanın sunucuları, yapay zekâ araçları ve sürekli geliştirilmesi bir maliyet ve emek gerektiriyor. Verdiğin destek; Full Balance\'ın ayakta kalmasına, yeni özelliklerin eklenmesine, bu işe zaman ayırıp hayatımı sürdürebilmeme ve yeni projeler geliştirebilmeme yardımcı oluyor.',
-      'Destek olmak tamamen isteğe bağlı; uygulamanın her özelliği herkes için ücretsiz kalacak. Bir protein shake ısmarlarsan çok mutlu olurum 🥤 Kullandığın ve paylaştığın için de ayrıca teşekkür ederim.',
+      'Destek olmak tamamen isteğe bağlı; çekirdek plan herkes için ücretsiz kalacak. Bir protein shake ısmarlarsan çok mutlu olurum 🥤 Kullandığın ve paylaştığın için de ayrıca teşekkür ederim.',
     ],
   },
   en: {
@@ -39,9 +39,9 @@ export const supportCopy = {
     howFreeLink: 'Support 🥤',
     long: [
       'Hi, I\'m Tolga 👋',
-      'I build Full Balance so anyone can get a personal training and nutrition plan for free. No subscription, no ads, no premium wall, and that won\'t change.',
+      'I build Full Balance so anyone can get a personal training and nutrition plan for free. The core plan is free, there are no ads, and Pro is optional.',
       'Servers, AI tools and ongoing development take time and money. Your support keeps Full Balance running, funds new features, and helps me keep doing this work, make a living and build new projects.',
-      'Supporting is completely optional; every feature stays free for everyone. If you\'d like to buy me a protein shake, I\'d be really grateful 🥤 And thank you for using and sharing the app.',
+      'Supporting is completely optional; the core plan stays free for everyone. If you\'d like to buy me a protein shake, I\'d be really grateful 🥤 And thank you for using and sharing the app.',
     ],
   },
   es: {
@@ -57,9 +57,9 @@ export const supportCopy = {
     howFreeLink: 'Apoyar 🥤',
     long: [
       'Hola, soy Tolga 👋',
-      'Desarrollo Full Balance para que cualquiera pueda tener un plan personal de entrenamiento y nutrición gratis. Sin suscripción, sin anuncios ni muros premium, y seguirá así.',
+      'Desarrollo Full Balance para que cualquiera pueda tener un plan personal de entrenamiento y nutrición gratis. El plan básico es gratis, no hay anuncios y Pro es opcional.',
       'Los servidores, las herramientas de IA y el desarrollo continuo requieren tiempo y dinero. Tu apoyo mantiene Full Balance en marcha, financia nuevas funciones y me ayuda a seguir dedicándome a esto, ganarme la vida y crear nuevos proyectos.',
-      'Apoyar es totalmente opcional; todas las funciones seguirán siendo gratuitas para todos. Si quieres invitarme a un batido de proteínas, te lo agradeceré mucho 🥤 Y gracias por usar y compartir la app.',
+      'Apoyar es totalmente opcional; el plan básico seguirá siendo gratuito para todos. Si quieres invitarme a un batido de proteínas, te lo agradeceré mucho 🥤 Y gracias por usar y compartir la app.',
     ],
   },
 };

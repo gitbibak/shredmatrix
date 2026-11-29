@@ -42,7 +42,7 @@ const pages = Object.fromEntries(Object.entries(turkishSeoPages).map(([slug, pag
 
 const supportCards = [
   { icon: Shield, text: 'Kredi kartı yok' },
-  { icon: Award, text: 'Premium duvarı yok' },
+  { icon: Award, text: 'Ücretsiz çekirdek plan' },
   { icon: BarChart3, text: 'Takip ve rapor dahil' },
   { icon: Scale, text: 'Kişisel metrikler' },
   { icon: Moon, text: 'Uyku ve toparlanma' },
@@ -235,7 +235,7 @@ export default function SeoLandingPage({ slug }) {
                 style={{ borderColor: `${page.accent}55`, color: page.accent, backgroundColor: `${page.accent}12` }}
               >
                 <Icon size={14} />
-                Tamamen ücretsiz
+                Ücretsiz çekirdek plan
               </div>
               <h1 className="font-outfit text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
                 {page.title}{' '}
@@ -338,7 +338,7 @@ export default function SeoLandingPage({ slug }) {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-400">Daha Fazla Arama</p>
             <h2 className="mt-3 font-outfit text-3xl font-extrabold text-white">Hedefine Göre Devam Et</h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-500">
-              Full Balance sadece tek bir fitness aracı değil; beslenme, antrenman, wellness ve ilerleme takibini aynı ücretsiz deneyimde birleştirir.
+              Full Balance sadece tek bir fitness aracı değil; beslenme, antrenman, wellness ve ilerleme takibini aynı ücretsiz çekirdek planda birleştirir.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

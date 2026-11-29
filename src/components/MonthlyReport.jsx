@@ -12,6 +12,9 @@ import {
 import { useTranslation } from '../i18n/LanguageContext';
 import { getWorkoutLogs, getWaterHistory, getProgress, getSleep } from '../lib/dataService';
 import { parseLocalDate } from '../utils/calendarDate';
+import { useEntitlement } from '../lib/entitlement';
+import { getProCopy } from '../i18n/proCopy';
+import { UpgradeButton } from './UpgradeSheet';
 
 const containerV = {
   hidden: { opacity: 0 },
@@ -87,6 +90,7 @@ function ChartTooltip({ active, payload, label }) {
 /* ── Main Component ── */
 export default function MonthlyReport({ plan }) {
   const { t, lang } = useTranslation();
+  const access = useEntitlement();
   const localeMap = { tr: 'tr-TR', en: 'en-US', es: 'es-ES' };
   const locale = localeMap[lang] || 'tr-TR';
 
@@ -252,6 +256,35 @@ export default function MonthlyReport({ plan }) {
             transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
             className="w-8 h-8 border-2 border-orange-500 border-t-transparent rounded-full"
           />
+        </div>
+      </div>
+    );
+  }
+
+  // Full Balance Pro: free members see a short preview (always the full report while billing is off).
+  if (!access.unlocked) {
+    const copy = getProCopy(lang);
+    return (
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4" data-testid="monthly-report-locked">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <CalendarDays size={16} className="text-orange-400" />
+            <h3 className="text-sm font-bold font-outfit text-white">{t('report.monthlyTitle')}</h3>
+          </div>
+          <span className="text-[10px] text-slate-500 bg-slate-800 px-2.5 py-0.5 rounded-full">{copy.reportPreview}</span>
+        </div>
+        <StatCard
+          icon={Dumbbell}
+          label={t('report.workouts')}
+          value={report.workoutCount}
+          sub={`${report.prevWorkoutCount} ${t('report.vsLastMonth')}`}
+          color="#ff6d00"
+          trend={report.workoutTrend}
+          trendLabel={t('report.vsLastMonth')}
+        />
+        <div className="rounded-xl border border-amber-300/30 bg-amber-300/10 p-4">
+          <p className="text-xs leading-5 text-amber-100">{copy.reportLocked}</p>
+          <UpgradeButton className="mt-3" />
         </div>
       </div>
     );

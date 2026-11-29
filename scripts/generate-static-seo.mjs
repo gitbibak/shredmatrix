@@ -6,7 +6,8 @@ import { blogArticles } from '../src/data/blogArticles.js';
 import { brandedTitle, getArticleLanguage, getArticlePath, getBlogPath, getBlogCopy } from '../src/data/blogLocale.js';
 import { getLandingBlogArticles } from '../src/data/blogRelated.js';
 import { reviewPages } from '../src/data/reviewPages.js';
-import { pricingAlternates, pricingPages } from '../src/data/pricingPages.js';
+import { PRO_PRICE_USD, pricingAlternates, pricingPages } from '../src/data/pricingPages.js';
+import { REFUND_UPDATED, refundAlternates, refundPages } from '../src/data/refundPages.js';
 import { storePrices } from '../src/data/storePrices.js';
 import { alternativePages } from '../src/data/alternativePages.js';
 import { BASE_URL } from './seo-routes.mjs';
@@ -383,17 +384,30 @@ for (const page of pricingPages) {
   const prices = storePrices[page.lang] || storePrices.en;
   const priceTable = `<section><h2>${escapeHtml(prices.title)}</h2><p>${escapeHtml(prices.intro)}</p><table><thead><tr>${prices.head.map((head) => `<th>${escapeHtml(head)}</th>`).join('')}</tr></thead><tbody>${prices.rows.map(([app, purpose, price, ours, source]) => `<tr><td><a href="${escapeHtml(source)}" rel="nofollow noopener">${escapeHtml(app)}</a></td><td>${escapeHtml(purpose)}</td><td>${escapeHtml(price)}</td><td>${escapeHtml(ours)}</td></tr>`).join('')}</tbody></table><p>${escapeHtml(prices.note)}</p></section>`;
   const faqs = page.faqs.map(([question, answer]) => `<section><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></section>`).join('');
-  const body = `<main class="static-seo"><header><a href="/${page.lang === 'tr' ? '' : page.lang}">${escapeHtml(page.home)}</a><p>${escapeHtml(page.eyebrow)}</p><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.intro)}</p><p><strong>${escapeHtml(page.priceLabel)}: ${escapeHtml(page.price)}</strong> ${escapeHtml(page.priceNote)}</p></header><article><section><h2>${escapeHtml(page.compareTitle)}</h2>${table}</section>${priceTable}<section><h2>${escapeHtml(page.whyTitle)}</h2><ul>${page.why.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>${escapeHtml(page.honestyTitle)}</h2><p>${escapeHtml(page.honesty)}</p><a href="/privacy">${escapeHtml(page.privacy)}</a></section><section><h2>${escapeHtml(page.faqTitle)}</h2>${faqs}</section></article><footer><a href="/auth?mode=register&amp;lang=${page.lang}">${escapeHtml(page.cta)}</a> · <a href="${escapeHtml(page.compareHref)}">${escapeHtml(page.compareLink)}</a><ul>${alternativePages.filter((item) => item.lang === page.lang).map((item) => `<li><a href="${item.path}">${escapeHtml(item.heading)}</a></li>`).join('')}</ul></footer></main>`;
+  const body = `<main class="static-seo"><header><a href="/${page.lang === 'tr' ? '' : page.lang}">${escapeHtml(page.home)}</a><p>${escapeHtml(page.eyebrow)}</p><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.intro)}</p><p><strong>${escapeHtml(page.priceLabel)}: ${escapeHtml(page.price)}</strong> ${escapeHtml(page.priceNote)}</p></header><article><section><h2>${escapeHtml(page.plans.title)}</h2><h3>${escapeHtml(page.plans.free)}: ${escapeHtml(page.plans.freePrice)}</h3><ul>${page.plans.freeItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul><h3>${escapeHtml(page.plans.pro)}: ${escapeHtml(page.plans.proMonthly)} ${escapeHtml(page.plans.proYearly)}</h3><ul>${page.plans.proItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul><p>${escapeHtml(page.plans.proNote)}</p><p>${escapeHtml(page.plans.comingSoon)}</p><p>${escapeHtml(page.plans.coreFree)}</p><p>${escapeHtml(page.plans.founder)}</p><p><a href="${escapeHtml(page.refundHref)}">${escapeHtml(page.refund)}</a></p></section><section><h2>${escapeHtml(page.compareTitle)}</h2>${table}</section>${priceTable}<section><h2>${escapeHtml(page.whyTitle)}</h2><ul>${page.why.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>${escapeHtml(page.honestyTitle)}</h2><p>${escapeHtml(page.honesty)}</p><a href="/privacy">${escapeHtml(page.privacy)}</a></section><section><h2>${escapeHtml(page.faqTitle)}</h2>${faqs}</section></article><footer><a href="/auth?mode=register&amp;lang=${page.lang}">${escapeHtml(page.cta)}</a> · <a href="${escapeHtml(page.compareHref)}">${escapeHtml(page.compareLink)}</a><ul>${alternativePages.filter((item) => item.lang === page.lang).map((item) => `<li><a href="${item.path}">${escapeHtml(item.heading)}</a></li>`).join('')}</ul></footer></main>`;
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: page.title, description: page.description, inLanguage: page.locale, about: { '@id': `${BASE_URL}/#app` } },
       { '@type': 'FAQPage', '@id': `${canonical}#faq`, inLanguage: page.locale, mainEntity: page.faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
-      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: `${BASE_URL}/`, applicationCategory: 'HealthApplication', operatingSystem: 'Web, iOS, Android, PWA', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: page.lang === 'tr' ? 'TRY' : page.lang === 'es' ? 'EUR' : 'USD', availability: 'https://schema.org/InStock' }, publisher: { '@id': `${BASE_URL}/#organization` } },
+      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: `${BASE_URL}/`, applicationCategory: 'HealthApplication', operatingSystem: 'Web, iOS, Android, PWA', isAccessibleForFree: true, offers: [{ '@type': 'Offer', name: page.plans.free, price: '0', priceCurrency: page.lang === 'tr' ? 'TRY' : page.lang === 'es' ? 'EUR' : 'USD', availability: 'https://schema.org/InStock' }, { '@type': 'Offer', name: `${page.plans.pro} (${page.plans.proMonthly})`, price: PRO_PRICE_USD.monthly, priceCurrency: 'USD' }, { '@type': 'Offer', name: `${page.plans.pro} (${page.plans.proYearly})`, price: PRO_PRICE_USD.yearly, priceCurrency: 'USD' }], publisher: { '@id': `${BASE_URL}/#organization` } },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Full Balance', item: `${BASE_URL}/` }, { '@type': 'ListItem', position: 2, name: page.eyebrow, item: canonical }] },
     ],
   };
   await writeRoute(page.path, buildDocument({ title: page.title, description: page.description, canonical, image: `${BASE_URL}/og/full-balance-og-${page.lang}.png?v=2`, schema, body, lang: page.lang, alternates: pricingAlternates }));
+}
+
+for (const page of refundPages) {
+  const canonical = `${BASE_URL}${page.path}`;
+  const body = `<main class="static-seo"><header><a href="/${page.lang === 'tr' ? '' : page.lang}">${escapeHtml(page.home)}</a><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.updatedLabel)}: <time datetime="${REFUND_UPDATED}">${REFUND_UPDATED}</time></p></header><article>${page.sections.map(([title, text]) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(text)}</p></section>`).join('')}</article><footer>${Object.values(page.links).map(([label, href]) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join(' · ')}</footer></main>`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: page.title, description: page.description, inLanguage: page.locale, dateModified: REFUND_UPDATED, about: { '@id': `${BASE_URL}/#app` } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Full Balance', item: `${BASE_URL}/` }, { '@type': 'ListItem', position: 2, name: page.heading, item: canonical }] },
+    ],
+  };
+  await writeRoute(page.path, buildDocument({ title: page.title, description: page.description, canonical, image: `${BASE_URL}/og/full-balance-og-${page.lang}.png?v=2`, schema, body, lang: page.lang, alternates: refundAlternates }));
 }
 
 // "Free alternative to X" pages are standalone documents (no app bundle):
@@ -480,4 +494,4 @@ for (const page of alternativePages) {
   await writeRoute(page.path, alternativeDocument(page));
 }
 
-console.log(`Generated ${blogArticles.length + seoLandingPages.length + internationalSeoPages.length + founderPages.length + pricingPages.length + 2 + reviewPages.length + alternativePages.length} static SEO pages.`);
+console.log(`Generated ${blogArticles.length + seoLandingPages.length + internationalSeoPages.length + founderPages.length + pricingPages.length + refundPages.length + 2 + reviewPages.length + alternativePages.length} static SEO pages.`);

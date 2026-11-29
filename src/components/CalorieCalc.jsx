@@ -16,6 +16,8 @@ import {
   rescaleMealItem,
   suggestHiddenIngredients,
 } from '../lib/mealPhotoAnalysis';
+import { getProCopy } from '../i18n/proCopy';
+import { UpgradeButton } from './UpgradeSheet';
 
 // ═══════════════════════════════════════════════════════════
 // 200+ foods database — per 100g values
@@ -76,6 +78,9 @@ export default function CalorieCalc({ language, embedded = false }) {
   const [completedItems, setCompletedItems] = useState(null);
   const [photo, setPhoto] = useState(null);
   const [photoError, setPhotoError] = useState('');
+  // Full Balance Pro: set only when the server reports the free daily photo allowance is used up.
+  const [photoLimitReached, setPhotoLimitReached] = useState(false);
+  const [photoRemaining, setPhotoRemaining] = useState(null);
   const [photoContext, setPhotoContext] = useState('');
   const [photoLoading, setPhotoLoading] = useState(false);
   const [photoAnalyzing, setPhotoAnalyzing] = useState(false);
@@ -173,6 +178,7 @@ export default function CalorieCalc({ language, embedded = false }) {
     const requestId = ++photoRequestRef.current;
     photoFileRef.current = file;
     setPhotoError('');
+    setPhotoLimitReached(false);
     setPhotoLoading(true);
     if (!revising) {
       setAnalysisMeta(null);
@@ -189,6 +195,7 @@ export default function CalorieCalc({ language, embedded = false }) {
       trackEvent('meal_photo_started', { surface: language ? 'public_tool' : 'dashboard', language: activeLang });
       const analysis = await analyzeMealPhoto(image, activeLang, fetch, FOOD_VOCABULARY, context);
       if (requestId !== photoRequestRef.current) return;
+      setPhotoRemaining(Number.isInteger(analysis.photoRemaining) ? analysis.photoRemaining : null);
       if (!analysis.isFood || !Array.isArray(analysis.items) || analysis.items.length === 0) {
         setPhotoError(tt('calorieCalc.photoErrorNoFood'));
         trackEvent('meal_photo_analysis_failed', { reason: 'no_food', language: activeLang });
@@ -209,6 +216,13 @@ export default function CalorieCalc({ language, embedded = false }) {
       });
     } catch (error) {
       if (requestId !== photoRequestRef.current) return;
+      if (error?.message === 'photo_limit_reached') {
+        setPhotoLimitReached(true);
+        setPhotoRemaining(0);
+        setPhotoError(getProCopy(activeLang).photoLimit);
+        trackEvent('meal_photo_analysis_failed', { reason: 'daily_limit', language: activeLang });
+        return;
+      }
       const readFailure = ['image_read_failed', 'image_decode_failed'].includes(error?.message);
       setPhotoError(tt(readFailure ? 'calorieCalc.photoErrorRead' : 'calorieCalc.photoErrorAnalysis'));
       trackEvent('meal_photo_analysis_failed', { reason: readFailure ? 'read' : 'service', language: activeLang });
@@ -228,6 +242,7 @@ export default function CalorieCalc({ language, embedded = false }) {
     setPhoto(null);
     setPhotoContext('');
     setPhotoError('');
+    setPhotoLimitReached(false);
     setAnalysisMeta(null);
     setHiddenSuggestions([]);
     setShowManualAdd(false);
@@ -304,6 +319,7 @@ export default function CalorieCalc({ language, embedded = false }) {
               </button>
             </div>
             {photoLoading && <p className="mt-2 text-[10px] text-cyan-200">{tt('calorieCalc.photoLoading')}</p>}
+            {photoRemaining !== null && !photoLimitReached && <p className="mt-2 text-[10px] text-cyan-200/80">{getProCopy(activeLang).photoRemaining(photoRemaining)}</p>}
           </div>
         )}
         <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" onChange={selectPhoto} className="hidden" aria-label={tt('calorieCalc.photoTake')} />
@@ -317,8 +333,8 @@ export default function CalorieCalc({ language, embedded = false }) {
       {photoError && (
         <div role="alert" className="mb-4 flex items-start gap-2 rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-[10px] leading-relaxed text-red-200">
           <AlertTriangle size={14} className="mt-0.5 shrink-0" />
-          <span>{photoError}</span>
-          {photoFileRef.current && !photoAnalyzing && <button type="button" onClick={() => selectPhoto({ target: { files: [photoFileRef.current], value: '' } })} aria-label={activeLang === 'tr' ? 'Analizi tekrar dene' : activeLang === 'es' ? 'Reintentar análisis' : 'Retry analysis'} title={activeLang === 'tr' ? 'Analizi tekrar dene' : activeLang === 'es' ? 'Reintentar análisis' : 'Retry analysis'} className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-red-400/30"><RotateCcw size={18} /></button>}
+          <span>{photoError}{photoLimitReached && <span className="mt-2 block"><UpgradeButton language={activeLang} /></span>}</span>
+          {photoFileRef.current && !photoAnalyzing && !photoLimitReached && <button type="button" onClick={() => selectPhoto({ target: { files: [photoFileRef.current], value: '' } })} aria-label={activeLang === 'tr' ? 'Analizi tekrar dene' : activeLang === 'es' ? 'Reintentar análisis' : 'Retry analysis'} title={activeLang === 'tr' ? 'Analizi tekrar dene' : activeLang === 'es' ? 'Reintentar análisis' : 'Retry analysis'} className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-red-400/30"><RotateCcw size={18} /></button>}
         </div>
       )}
 

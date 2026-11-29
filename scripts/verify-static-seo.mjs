@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { blogArticles } from '../src/data/blogArticles.js';
 import { brandedTitle, getArticleLanguage, getArticlePath, getBlogPath, getBlogCopy } from '../src/data/blogLocale.js';
 import { reviewPages } from '../src/data/reviewPages.js';
+import { refundAlternates, refundPages } from '../src/data/refundPages.js';
 import { BASE_URL, publicPages } from './seo-routes.mjs';
 import { seoLandingPages } from './seo-static-pages.mjs';
 import { internationalSeoPages, getAlternatesForTurkishPath } from '../src/data/internationalSeoPages.js';
@@ -121,6 +122,20 @@ for (const [route, lang, price] of pricingRoutes) {
   assert(html.includes('"isAccessibleForFree":true'), `${route} free flag is missing`);
   assert(html.includes('"price":"0"'), `${route} zero-price offer is missing`);
   assert(html.includes(`hreflang="tr" href="${BASE_URL}/fiyatlandirma"`), `${route} Turkish alternate is missing`);
+  assert(html.includes(`rel="canonical" href="${BASE_URL}/${route}"`), `${route} canonical is missing`);
+  assert(html.includes('Full Balance Pro') && html.includes('"price":"4.99"') && html.includes('"price":"29.99"'), `${route} Pro plan is missing`);
+  assert(html.includes(refundAlternates[lang]), `${route} refund policy link is missing`);
+  for (const forbidden of ['Her zaman.', 'Always.', 'Siempre.', 'premium duvarı yok', 'no paywall', 'sin muro de pago']) assert(!html.includes(forbidden), `${route} still promises "${forbidden}"`);
+}
+
+for (const page of refundPages) {
+  const html = await readFile(join(distDir, page.path.slice(1), 'index.html'), 'utf8');
+  assert(html.includes(`<html lang="${page.lang}">`), `${page.path} document language is missing`);
+  assert(html.includes(`rel="canonical" href="${BASE_URL}${page.path}"`), `${page.path} canonical is missing`);
+  assertSingleLocalizedH1(html, page.path, page.lang);
+  assert(html.includes('Paddle') && html.includes('info@fullbalance.app') && html.includes('14'), `${page.path} refund terms are missing`);
+  for (const [alt, path] of Object.entries(refundAlternates)) assert(html.includes(`hreflang="${alt}" href="${BASE_URL}${path}"`), `${page.path} ${alt} alternate is missing`);
+  assert(occurrences(html, 'type="application/ld+json"') === 1, `${page.path} has conflicting structured data blocks`);
 }
 
 const founderRoutes = [
@@ -186,4 +201,4 @@ for (const [path] of publicPages) {
   assert(sitemap.includes(`<loc>${BASE_URL}${path}</loc>`), `${path} is missing from sitemap.xml`);
 }
 
-console.log(`Verified ${blogArticles.length + seoLandingPages.length + internationalSeoPages.length + founderRoutes.length + 4 + alternativePages.length} static SEO pages and ${publicPages.length} sitemap URLs.`);
+console.log(`Verified ${blogArticles.length + seoLandingPages.length + internationalSeoPages.length + founderRoutes.length + 4 + refundPages.length + alternativePages.length} static SEO pages and ${publicPages.length} sitemap URLs.`);

@@ -151,3 +151,78 @@ describe('meal photo access limits', () => {
     expect((await worker.fetch(mealRequest(undefined, 'http://localhost:5173'), { AI: { run }, ALLOW_LOCAL_ORIGINS: 'true' })).status).toBe(200);
   });
 });
+
+describe('Full Balance Pro daily photo allowance', () => {
+  const memberId = '11111111-2222-3333-4444-555555555555';
+  const okModel = () => vi.fn().mockResolvedValue({ result: { answer: analysisAnswer } });
+  const env = (extra) => ({ SUPABASE_URL: 'https://project.supabase.co', SUPABASE_ANON_KEY: 'anon', MEAL_RATE_LIMIT: { limit: vi.fn().mockResolvedValue({ success: true }) }, ...extra });
+  const signedIn = () => mealRequest(undefined, undefined, { authorization: 'Bearer member-token' });
+  function mockSupabase(rpcRow, rpcStatus = 200) {
+    return vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => (
+      String(url).endsWith('/auth/v1/user')
+        ? new Response(JSON.stringify({ id: memberId }))
+        : new Response(JSON.stringify(rpcRow === undefined ? [] : [rpcRow]), { status: rpcStatus })
+    ));
+  }
+
+  it('allows a free member within the allowance and reports what is left', async () => {
+    const fetchSpy = mockSupabase({ allowed: true, remaining: 2, unlimited: false });
+    const run = okModel();
+    const response = await worker.fetch(signedIn(), env({ AI: { run }, BILLING_ENABLED: 'true' }));
+    expect(response.status).toBe(200);
+    expect((await response.json()).photoRemaining).toBe(2);
+    const [rpcUrl, rpcInit] = fetchSpy.mock.calls[1];
+    expect(rpcUrl).toBe('https://project.supabase.co/rest/v1/rpc/consume_meal_photo');
+    // The member's own token, never a service key.
+    expect(rpcInit.headers.authorization).toBe('Bearer member-token');
+    expect(JSON.parse(rpcInit.body)).toEqual({ p_limit: 3 });
+    fetchSpy.mockRestore();
+  });
+
+  it('blocks with 402 once the free allowance is used up, before running the model', async () => {
+    const fetchSpy = mockSupabase({ allowed: false, remaining: 0, unlimited: false });
+    const run = okModel();
+    const response = await worker.fetch(signedIn(), env({ AI: { run }, BILLING_ENABLED: 'true' }));
+    expect(response.status).toBe(402);
+    expect(await response.json()).toEqual({ error: 'photo_limit_reached', remaining: 0 });
+    expect(run).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('lets Pro and founding members through without a remaining count', async () => {
+    const fetchSpy = mockSupabase({ allowed: true, remaining: null, unlimited: true });
+    const response = await worker.fetch(signedIn(), env({ AI: { run: okModel() }, BILLING_ENABLED: 'true' }));
+    expect(response.status).toBe(200);
+    expect((await response.json()).photoRemaining).toBeNull();
+    fetchSpy.mockRestore();
+  });
+
+  it('fails closed when the allowance cannot be checked', async () => {
+    const fetchSpy = mockSupabase(undefined, 500);
+    const run = okModel();
+    expect((await worker.fetch(signedIn(), env({ AI: { run }, BILLING_ENABLED: 'true' }))).status).toBe(503);
+    expect(run).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('has no gate at all while billing is disabled', async () => {
+    const fetchSpy = mockSupabase({ allowed: false, remaining: 0, unlimited: false });
+    for (const flag of [undefined, 'false']) {
+      const response = await worker.fetch(signedIn(), env({ AI: { run: okModel() }, BILLING_ENABLED: flag }));
+      expect(response.status).toBe(200);
+      expect(await response.json()).not.toHaveProperty('photoRemaining');
+    }
+    expect(fetchSpy.mock.calls.some(([url]) => String(url).includes('/rpc/'))).toBe(false);
+    fetchSpy.mockRestore();
+  });
+
+  it('keeps visitors without a session on the per-IP limiter only', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    const anonLimit = vi.fn().mockResolvedValue({ success: true });
+    const response = await worker.fetch(mealRequest(), env({ AI: { run: okModel() }, BILLING_ENABLED: 'true', MEAL_ANON_RATE_LIMIT: { limit: anonLimit } }));
+    expect(response.status).toBe(200);
+    expect(anonLimit).toHaveBeenCalledWith({ key: '203.0.113.5' });
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+});

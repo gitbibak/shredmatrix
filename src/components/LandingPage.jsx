@@ -13,6 +13,7 @@ import { useTranslation } from '../i18n/LanguageContext';
 import { trackLandingCta, trackShare } from '../lib/analytics';
 import { MODULE_IMAGES } from '../data/moduleAssets';
 import { pricingAlternates, pricingPages } from '../data/pricingPages';
+import { refundAlternates } from '../data/refundPages';
 import { blogArticles } from '../data/blogArticles';
 import { getArticleLanguage, getArticlePath, getBlogPath } from '../data/blogLocale';
 import OptimizedImage from './OptimizedImage';
@@ -36,15 +37,15 @@ const fadeUp = {
 const copy = {
   tr: {
     metaTitle: 'Full Balance - Ücretsiz Fitness ve Beslenme Uygulaması',
-    metaDescription: 'Evde ekipmansız, temel ekipmanla veya salonda; 6 hedef modu, kişisel beslenme, su, uyku ve ilerleme takibi tamamen ücretsiz.',
+    metaDescription: 'Evde ekipmansız, temel ekipmanla veya salonda; 6 hedef modu, kişisel beslenme, su, uyku ve ilerleme takibi ücretsiz çekirdek planda.',
     navCta: 'Ücretsiz başla',
-    freeBadge: 'Tamamen ücretsiz · Kredi kartı gerekmez',
-    heroTitle: 'Kişisel antrenman ve beslenme planın. Tamamen ücretsiz.',
-    heroDesc: 'Hedefine, seviyene ve evindeki ekipmana göre hazırlanır. Antrenmanda setlerini işaretle, dinlenmeyi uygulama saysın; öğününün fotoğrafını çek, kalorisini gör.',
+    freeBadge: 'Ücretsiz başla · Kredi kartı gerekmez',
+    heroTitle: 'Kişisel antrenman ve beslenme planın. Ücretsiz başla.',
+    heroDesc: 'Hedefine, seviyene ve evindeki ekipmana göre hazırlanır. Antrenmanda setlerini işaretle, dinlenmeyi uygulama saysın; öğününün fotoğrafını çek, kalorisini gör (ücretsiz planda günde 3 fotoğraf).',
     primaryCta: 'Ücretsiz hesabını oluştur',
     share: 'Arkadaşına gönder',
     copied: 'Bağlantı kopyalandı',
-    freeNote: 'Abonelik yok · premium duvarı yok · gizli ücret yok',
+    freeNote: 'Çekirdek plan ücretsiz · Pro isteğe bağlı · gizli ücret yok',
     homeEyebrow: 'Ortamına gerçekten uygun',
     homeTitle: 'Evde ne varsa, programında yalnızca o var.',
     homeDesc: 'Kayıt sırasında nerede çalışacağını seç. Full Balance egzersizlerini hedefin, seviyen, sağlık tercihlerin ve seçtiğin ortamla uyumlu hazırlar.',
@@ -58,10 +59,10 @@ const copy = {
     goalsTitle: 'Sana uygun başlangıç noktasını seç',
     goalsDesc: 'Her hedef başlangıç, orta, ileri ve usta seviyelerine göre farklı planlanır. Hedefini daha sonra değiştirebilirsin.',
     longevityNote: 'Biyolojik yaş veya yaşam süresi tahmini yapmaz; yalnızca kaydettiğin alışkanlıkları anlamlandırır.',
-    photoMealCta: 'Fotoğrafla ücretsiz dene',
+    photoMealCta: 'Fotoğrafla dene',
     freeTitle: 'Gerçekten ücretsiz ne demek?',
-    freeDesc: 'Temel özellikleri göstermek için ödeme istemiyoruz. Full Balance’ın kişisel planları ve takip araçları ücretsiz kullanılabilir.',
-    freeItems: ['Kredi kartı istenmez', 'Abonelik ve deneme süresi yok', '6 hedefin tamamı açık', 'Beslenme ve longevity dahil', 'Verilerini dışa aktarabilirsin', 'Türkçe, İngilizce ve İspanyolca'],
+    freeDesc: 'Temel özellikleri göstermek için ödeme istemiyoruz. Kişisel plan, antrenman modu, beslenme ve takip araçları ücretsiz planda kalıyor. Pro; sınırsız fotoğraflı kalori, programın ileri fazları ve tam aylık rapor ekleyen isteğe bağlı bir plandır.',
+    freeItems: ['Kredi kartı istenmez', 'Çekirdek plan için abonelik gerekmez', '6 hedefin tamamı ücretsiz', 'Beslenme ve longevity dahil', 'Verilerini dışa aktarabilirsin', 'Türkçe, İngilizce ve İspanyolca'],
     stepsEyebrow: 'Basit başlangıç',
     stepsTitle: 'Üç adımda kişisel planın hazır',
     steps: [
@@ -82,17 +83,17 @@ const copy = {
   en: {
     metaTitle: 'Full Balance - Free Fitness, Nutrition and Longevity App',
     metaDescription: 'Free personal plans for home workouts with or without equipment and gym training, plus nutrition, water, sleep and progress tracking.',
-    navCta: 'Start free', freeBadge: 'Completely free · No credit card', heroTitle: 'Your personal workout and nutrition plan. Completely free.',
-    heroDesc: 'Built for your goal, your level and the equipment you have at home. Tick off your sets while the app counts your rest; snap a meal and see its calories.',
-    primaryCta: 'Create your free account', share: 'Share with a friend', copied: 'Link copied', freeNote: 'No subscription · no paywall · no hidden fees',
+    navCta: 'Start free', freeBadge: 'Free to start · No credit card', heroTitle: 'Your personal workout and nutrition plan. Free to start.',
+    heroDesc: 'Built for your goal, your level and the equipment you have at home. Tick off your sets while the app counts your rest; snap a meal and see its calories (3 photos a day on the free plan).',
+    primaryCta: 'Create your free account', share: 'Share with a friend', copied: 'Link copied', freeNote: 'Core plan is free · Pro is optional · no hidden fees',
     homeEyebrow: 'Built for your actual setup', homeTitle: 'Your plan only uses what you have at home.', homeDesc: 'Choose where you train during signup. Full Balance adapts exercises to your goal, level, health preferences and selected environment.',
     noEquipmentTitle: 'Home · No equipment', noEquipmentDesc: 'Bodyweight movements and safe household support. No gym machine or equipment you do not own.',
     equipmentTitle: 'Home · Basic equipment', equipmentDesc: 'Exercises and practical alternatives for dumbbells, resistance bands and a mat.',
     homeVenueNote: 'Choose the gym for machine and free-weight programming. Equipment-specific goals such as reformer only show compatible environments.', homeCta: 'Create my free setup-based plan',
     goalsEyebrow: '6 personal goals', goalsTitle: 'Choose the right place to begin', goalsDesc: 'Each goal has foundation, intermediate, advanced and master plans. You can change your goal later.', longevityNote: 'It does not predict biological age or lifespan; it only helps you understand recorded habits.',
-    photoMealCta: 'Try it free with a photo',
-    freeTitle: 'What does truly free mean?', freeDesc: 'We do not ask for payment to reveal essential features. Personal plans and tracking tools are free to use.',
-    freeItems: ['No credit card', 'No subscription or trial', 'All 6 goals unlocked', 'Nutrition and longevity included', 'Export your data', 'Turkish, English and Spanish'],
+    photoMealCta: 'Try it with a photo',
+    freeTitle: 'What does truly free mean?', freeDesc: 'We do not ask for payment to reveal essential features. Your personal plan, workout mode, nutrition and tracking tools stay on the free plan. Pro is optional and adds unlimited photo calories, the advanced program phases and the full monthly report.',
+    freeItems: ['No credit card', 'No subscription needed for the core plan', 'All 6 goals free', 'Nutrition and longevity included', 'Export your data', 'Turkish, English and Spanish'],
     stepsEyebrow: 'Simple start', stepsTitle: 'Your personal plan in three steps', steps: [['Choose your goal', 'Select one of six goals and your experience level.'], ['Add the essentials', 'Complete the short profile, health and allergy preferences.'], ['Start today', 'See your workout and nutrition plan; recommendations adapt as you progress.']],
     guidesEyebrow: 'Sourced guides', guidesTitle: 'Understand why each habit matters', guidesDesc: 'Clear, practical and sourced guides on training and nutrition.', readGuide: 'Read guide',
     allGuides: 'All guides',
@@ -102,17 +103,17 @@ const copy = {
   es: {
     metaTitle: 'Full Balance - App Gratuita de Fitness, Nutrición y Longevidad',
     metaDescription: 'Planes personales gratis para entrenar en casa con o sin equipo o en el gimnasio, con nutrición, agua, sueño y seguimiento del progreso.',
-    navCta: 'Empieza gratis', freeBadge: 'Totalmente gratis · Sin tarjeta', heroTitle: 'Tu plan personal de entrenamiento y nutrición. Totalmente gratis.',
-    heroDesc: 'Se adapta a tu objetivo, tu nivel y el material que tienes en casa. Marca tus series mientras la app cuenta el descanso; fotografía tu comida y ve sus calorías.',
-    primaryCta: 'Crea tu cuenta gratis', share: 'Compartir', copied: 'Enlace copiado', freeNote: 'Sin suscripción · sin muro de pago · sin costes ocultos',
+    navCta: 'Empieza gratis', freeBadge: 'Empieza gratis · Sin tarjeta', heroTitle: 'Tu plan personal de entrenamiento y nutrición. Empieza gratis.',
+    heroDesc: 'Se adapta a tu objetivo, tu nivel y el material que tienes en casa. Marca tus series mientras la app cuenta el descanso; fotografía tu comida y ve sus calorías (3 fotos al día en el plan gratis).',
+    primaryCta: 'Crea tu cuenta gratis', share: 'Compartir', copied: 'Enlace copiado', freeNote: 'Plan básico gratis · Pro opcional · sin costes ocultos',
     homeEyebrow: 'Creado para tu espacio real', homeTitle: 'Tu plan solo utiliza lo que tienes en casa.', homeDesc: 'Elige dónde entrenas durante el registro. Full Balance adapta los ejercicios a tu objetivo, nivel, preferencias de salud y entorno.',
     noEquipmentTitle: 'Casa · Sin equipo', noEquipmentDesc: 'Movimientos con peso corporal y apoyo doméstico seguro. Sin máquinas ni material que no tengas.',
     equipmentTitle: 'Casa · Equipo básico', equipmentDesc: 'Ejercicios y alternativas para mancuernas, bandas de resistencia y esterilla.',
     homeVenueNote: 'Elige gimnasio para usar máquinas y peso libre. Objetivos específicos como reformer solo muestran entornos compatibles.', homeCta: 'Crear mi plan gratuito según mi espacio',
     goalsEyebrow: '6 objetivos personales', goalsTitle: 'Elige el punto de partida adecuado', goalsDesc: 'Cada objetivo incluye niveles inicial, intermedio, avanzado y maestro. Puedes cambiarlo después.', longevityNote: 'No predice edad biológica ni longevidad; solo interpreta los hábitos registrados.',
-    photoMealCta: 'Probar gratis con una foto',
-    freeTitle: '¿Qué significa realmente gratis?', freeDesc: 'No pedimos pagos para mostrar funciones esenciales. Los planes y herramientas de seguimiento son gratuitos.',
-    freeItems: ['Sin tarjeta', 'Sin suscripción ni prueba', 'Los 6 objetivos abiertos', 'Nutrición y longevidad incluidas', 'Exporta tus datos', 'Turco, inglés y español'],
+    photoMealCta: 'Probar con una foto',
+    freeTitle: '¿Qué significa realmente gratis?', freeDesc: 'No pedimos pagos para mostrar funciones esenciales. Tu plan personal, el modo entrenamiento, la nutrición y el seguimiento siguen en el plan gratis. Pro es opcional y añade calorías con foto ilimitadas, las fases avanzadas del programa y el informe mensual completo.',
+    freeItems: ['Sin tarjeta', 'Sin suscripción para el plan básico', 'Los 6 objetivos gratis', 'Nutrición y longevidad incluidas', 'Exporta tus datos', 'Turco, inglés y español'],
     stepsEyebrow: 'Inicio sencillo', stepsTitle: 'Tu plan personal en tres pasos', steps: [['Elige tu objetivo', 'Selecciona uno de seis objetivos y tu nivel.'], ['Añade lo esencial', 'Completa el perfil breve y tus preferencias de salud y alergias.'], ['Empieza hoy', 'Consulta entrenamiento y nutrición; las recomendaciones se adaptan a tu progreso.']],
     guidesEyebrow: 'Guías con fuentes', guidesTitle: 'Comprende por qué importa cada hábito', guidesDesc: 'Guías claras y prácticas sobre nutrición y hábitos saludables.', readGuide: 'Leer guía',
     allGuides: 'Todas las guías',
@@ -129,7 +130,7 @@ const more = {
     priceEyebrow: 'Ücret karşılaştırması',
     priceOthers: 'Benzer uygulamalarda yıllık abonelik',
     priceUpTo: 'en fazla',
-    priceOurs: 'Full Balance\'ta her şey',
+    priceOurs: 'Full Balance ücretsiz plan',
     priceNote: (h) => `Fiyatlar ${h.date} tarihinde ${h.store} sayfalarından okundu; bölge ve kampanyaya göre değişebilir.`,
     priceLink: 'Karşılaştırmayı gör',
     showEyebrow: 'Uygulamanın içi',
@@ -148,8 +149,8 @@ const more = {
     faqEyebrow: 'Sık sorulanlar',
     faqTitle: 'Aklındaki sorular',
     faqs: [
-      ['Gerçekten tamamen ücretsiz mi?', 'Evet. Kişisel plan, antrenman modu, beslenme planı, fotoğrafla kalori ve ilerleme takibi ücretsiz. Kredi kartı istenmez, deneme süresi yoktur, premium duvarı yoktur.'],
-      ['Nasıl ücretsiz kalıyor?', 'Verilerin satılmaz ve reklam amacıyla paylaşılmaz. Full Balance, isteyen kullanıcıların küçük ve tamamen isteğe bağlı destekleriyle ayakta kalıyor.'],
+      ['Gerçekten ücretsiz mi?', 'Evet, çekirdek plan ücretsiz: kişisel plan, antrenman modu, beslenme planı, ilerleme takibi ve günde 3 fotoğraflı kalori analizi. Kredi kartı istenmez. İsteğe bağlı Pro (aylık 4,99 USD veya yıllık 29,99 USD) sınırsız fotoğraf analizi, programın ileri fazları ve tam aylık rapor ekler.'],
+      ['Nasıl ücretsiz kalıyor?', 'Verilerin satılmaz ve reklam amacıyla paylaşılmaz. Full Balance, isteğe bağlı Pro planı ve isteyen kullanıcıların küçük destekleriyle ayakta kalıyor. Pro lansmanından önce açılan hesaplar Pro özelliklerini ömür boyu ücretsiz kullanır.'],
       ['Uygulama indirmem gerekiyor mu?', 'Hayır. Full Balance tarayıcıda çalışır; telefonunda ana ekrana ekleyerek uygulama gibi açabilirsin. Aynı hesapla telefon ve bilgisayarda kullanırsın.'],
       ['Ekipmanım yok, yeni başlıyorum. Bana uygun mu?', 'Evet. Kayıtta evde ekipmansız, evde temel ekipman veya salon seçersin. Başlangıç seviyesinde hareketler daha basittir ve her birinin anlatımı vardır.'],
       ['Verilerim ne oluyor?', 'Verilerin hesabında tutulur; dışa aktarabilir ve Profil bölümünden hesabını kalıcı olarak silebilirsin. Öğün fotoğrafları yalnızca analiz için işlenir, saklanmaz.'],
@@ -161,7 +162,7 @@ const more = {
     priceEyebrow: 'Price check',
     priceOthers: 'Yearly subscription in similar apps',
     priceUpTo: 'up to',
-    priceOurs: 'Everything in Full Balance',
+    priceOurs: 'Full Balance free plan',
     priceNote: (h) => `Prices read from ${h.store} pages on ${h.date}; they can vary by region and promotion.`,
     priceLink: 'See the comparison',
     showEyebrow: 'Inside the app',
@@ -180,8 +181,8 @@ const more = {
     faqEyebrow: 'FAQ',
     faqTitle: 'Questions you might have',
     faqs: [
-      ['Is it really completely free?', 'Yes. Your personal plan, workout mode, nutrition plan, photo calories and progress tracking are free. No credit card, no trial, no paywall.'],
-      ['How does it stay free?', 'Your data is never sold or shared for advertising. Full Balance is kept running by small, completely optional support from people who use it.'],
+      ['Is it really free?', 'Yes, the core plan is free: your personal plan, workout mode, nutrition plan, progress tracking and 3 photo calorie analyses a day. No credit card needed. Optional Pro ($4.99 a month or $29.99 a year) adds unlimited photo analyses, the advanced program phases and the full monthly report.'],
+      ['How does it stay free?', 'Your data is never sold or shared for advertising. Full Balance is kept running by optional Pro and small, optional support from people who use it. Accounts created before the Pro launch keep Pro features free forever.'],
       ['Do I need to download an app?', 'No. Full Balance runs in your browser; add it to your phone\'s home screen to open it like an app. Use the same account on your phone and computer.'],
       ['I have no equipment and I am a beginner. Is it for me?', 'Yes. At signup you choose home with no equipment, home with basic equipment or the gym. Beginner exercises are simpler and each one comes with instructions.'],
       ['What happens to my data?', 'Your data stays in your account; you can export it and permanently delete your account from your profile. Meal photos are processed only for the analysis and never stored.'],
@@ -193,7 +194,7 @@ const more = {
     priceEyebrow: 'Comparación de precios',
     priceOthers: 'Suscripción anual en apps similares',
     priceUpTo: 'hasta',
-    priceOurs: 'Todo en Full Balance',
+    priceOurs: 'Full Balance plan gratis',
     priceNote: (h) => `Precios leídos en ${h.store} el ${h.date}; pueden variar según región y promoción.`,
     priceLink: 'Ver la comparación',
     showEyebrow: 'Dentro de la app',
@@ -212,8 +213,8 @@ const more = {
     faqEyebrow: 'Preguntas frecuentes',
     faqTitle: 'Dudas habituales',
     faqs: [
-      ['¿Es totalmente gratis de verdad?', 'Sí. Tu plan personal, el modo entrenamiento, el plan de nutrición, las calorías con foto y el seguimiento del progreso son gratis. Sin tarjeta, sin prueba y sin muro de pago.'],
-      ['¿Cómo sigue siendo gratis?', 'Tus datos no se venden ni se comparten con fines publicitarios. Full Balance se mantiene gracias al apoyo pequeño y totalmente voluntario de quienes la usan.'],
+      ['¿Es gratis de verdad?', 'Sí, el plan básico es gratis: tu plan personal, el modo entrenamiento, el plan de nutrición, el seguimiento del progreso y 3 análisis de calorías con foto al día. No hace falta tarjeta. Pro, opcional (4,99 USD al mes o 29,99 USD al año), añade análisis con foto ilimitados, las fases avanzadas del programa y el informe mensual completo.'],
+      ['¿Cómo sigue siendo gratis?', 'Tus datos no se venden ni se comparten con fines publicitarios. Full Balance se mantiene gracias a Pro, que es opcional, y al apoyo voluntario de quienes la usan. Las cuentas creadas antes del lanzamiento de Pro mantienen las funciones Pro gratis para siempre.'],
       ['¿Tengo que descargar una app?', 'No. Full Balance funciona en el navegador; añádela a la pantalla de inicio del móvil para abrirla como una app. Usas la misma cuenta en el móvil y en el ordenador.'],
       ['No tengo material y soy principiante. ¿Es para mí?', 'Sí. Al registrarte eliges casa sin equipo, casa con equipo básico o gimnasio. Los ejercicios de nivel inicial son más sencillos y cada uno tiene su explicación.'],
       ['¿Qué pasa con mis datos?', 'Tus datos se guardan en tu cuenta; puedes exportarlos y eliminar tu cuenta de forma permanente desde tu perfil. Las fotos de comida solo se procesan para el análisis y no se guardan.'],
@@ -488,7 +489,7 @@ export default function LandingPage({ onStart, language }) {
       <section className="py-16 sm:py-24">
         <div className="mx-auto grid min-w-0 max-w-6xl grid-cols-1 gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start [&>div]:min-w-0">
           <div>
-            <Eyebrow>{lang === 'tr' ? '%100 ücretsiz' : lang === 'es' ? '100% gratis' : '100% free'}</Eyebrow>
+            <Eyebrow>{lang === 'tr' ? 'Ücretsiz plan' : lang === 'es' ? 'Plan gratis' : 'Free plan'}</Eyebrow>
             <h2 className="max-w-full break-words font-outfit text-2xl font-extrabold leading-tight sm:text-4xl">{c.freeTitle}</h2>
             <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">{c.freeDesc}</p>
             <SupportCard lang={lang} placement="landing_free_section" variant="note" />
@@ -570,6 +571,7 @@ export default function LandingPage({ onStart, language }) {
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500">
               <Link to="/privacy" className="hover:text-white">{t('auth.privacyLink') || 'Gizlilik'}</Link>
               <Link to="/terms" className="hover:text-white">{t('auth.termsLink') || 'Koşullar'}</Link>
+              <Link to={refundAlternates[lang] || refundAlternates.tr} className="hover:text-white">{lang === 'tr' ? 'İade politikası' : lang === 'es' ? 'Política de reembolso' : 'Refund policy'}</Link>
               <Link to="/coach" className="hover:text-white">{coachMarketing[lang].nav}</Link>
               <Link to="/contact" className="hover:text-white">{t('contact.link') || 'İletişim'}</Link>
               <Link to="/editorial-policy" className="hover:text-white">{lang === 'tr' ? 'Yayın ilkeleri' : lang === 'es' ? 'Política editorial' : 'Editorial policy'}</Link>

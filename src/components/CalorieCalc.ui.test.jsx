@@ -77,6 +77,16 @@ describe('meal photo controls', () => {
     expect(screen.queryByRole('button', { name: 'Analizi tekrar dene' })).not.toBeInTheDocument();
     expect(screen.getByAltText('Kalori tahmini için seçilen öğün')).toBeInTheDocument();
   });
+  it('explains the free daily photo limit instead of offering a retry', async () => {
+    analyzeMealPhoto.mockRejectedValueOnce(Object.assign(new Error('photo_limit_reached'), { status: 402 }));
+    renderCalculator();
+    fireEvent.change(screen.getByLabelText('Galeriden seç'), {
+      target: { files: [new File(['photo'], 'meal.jpg', { type: 'image/jpeg' })] },
+    });
+    expect(await screen.findByText(/Bugünkü 3 ücretsiz fotoğraf analizini kullandın/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Analizi tekrar dene' })).not.toBeInTheDocument();
+    expect(trackEvent).toHaveBeenCalledWith('meal_photo_analysis_failed', expect.objectContaining({ reason: 'daily_limit' }));
+  });
   it('does not restore results after the photo was removed during analysis', async () => {
     let finish;
     analyzeMealPhoto.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));

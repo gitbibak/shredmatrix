@@ -4,9 +4,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Brain, TrendingUp, TrendingDown, Minus, RefreshCw, ChevronRight, Sparkles, AlertTriangle, Check, Shield, UtensilsCrossed, Heart, Target, Scale, Ruler, Flame, Moon, Zap, Clock, Trophy, Star, Leaf } from 'lucide-react';
 import { analyzeProgress, advancePhase } from '../data/adaptiveEngine';
 import { regeneratePlanWithPhase } from '../data/planGenerator';
+import { useEntitlement } from '../lib/entitlement';
+import { getProCopy } from '../i18n/proCopy';
+import UpgradeSheet from './UpgradeSheet';
 
 export default function ProgramAdvisor({ plan, onPlanUpdate }) {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const access = useEntitlement();
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [phaseLocked, setPhaseLocked] = useState(false);
   const [analysis, setAnalysis] = useState(null);
   const [showDetails, setShowDetails] = useState(false);
   const [upgraded, setUpgraded] = useState(false);
@@ -26,6 +32,12 @@ export default function ProgramAdvisor({ plan, onPlanUpdate }) {
   const phaseNames = t('advisor.phaseNames') || ['Temel', 'İleri', 'Yoğun', 'Elit'];
 
   const handleUpgrade = async (phase) => {
+    // Full Balance Pro: phases after the foundation phase need Pro (always open while billing is off).
+    if (phase >= 1 && !access.unlocked) {
+      setPhaseLocked(true);
+      setUpgradeOpen(true);
+      return;
+    }
     await advancePhase(phase);
     if (onPlanUpdate) {
       const newPlan = regeneratePlanWithPhase(plan, phase);
@@ -291,6 +303,14 @@ export default function ProgramAdvisor({ plan, onPlanUpdate }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {phaseLocked && !access.unlocked && (
+        <p role="status" className="mb-3 rounded-xl border border-amber-300/30 bg-amber-300/10 p-3 text-xs text-amber-100">
+          {getProCopy(lang).phaseLocked}{' '}
+          <button type="button" onClick={() => setUpgradeOpen(true)} className="font-bold underline">{getProCopy(lang).upgrade}</button>
+        </p>
+      )}
+      <UpgradeSheet open={upgradeOpen} onClose={() => setUpgradeOpen(false)} />
 
       {/* Action Buttons */}
       <div className="flex gap-2">

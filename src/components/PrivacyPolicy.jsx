@@ -27,6 +27,7 @@ export default function PrivacyPolicy() {
     { title: t('privacy.s4.title') || 'Çerezler ve Analitik İzni', content: t('privacy.s4.content') || 'Analitik depolama varsayılan olarak kapalıdır. Google Analytics yalnızca izin verirseniz etkinleşir; tercihiniz cihazınızda saklanır.' },
     { title: t('privacy.s5.title') || 'Veri Silme Hakkı', content: t('privacy.s5.content') || 'Hesabınızı istediğiniz zaman Profil > Hesabı Sil bölümünden kalıcı olarak silebilirsiniz. Silme işlemi tüm verilerinizi hem yerel depolamadan hem de bulut sunucularından geri dönüşümsüz olarak kaldırır.' },
     { title: t('privacy.s6.title') || 'İletişim', content: t('privacy.s6.content') || 'Gizlilik politikamız hakkında sorularınız için info@fullbalance.app adresinden bize ulaşabilirsiniz.' },
+    { title: t('privacy.s7.title'), content: t('privacy.s7.content') },
   ];
 
   return (

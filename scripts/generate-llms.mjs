@@ -17,7 +17,7 @@ const line = (path, title, description) => `- [${title}](${BASE_URL}${path}): ${
 
 const facts = [
   'Full Balance (fullbalance.app) is a free personal fitness, nutrition and wellness web app (PWA) built by independent developer Tolga Deveci.',
-  'Price: 0. No subscription, no credit card requirement, no premium wall. No trial or in-app ads. Core features stay free.',
+  'Price: the free plan costs 0 and needs no credit card; core features (personal plan, workouts, nutrition plan, tracking) stay free. No in-app ads. Optional Full Balance Pro (4.99 USD a month or 29.99 USD a year, sold by Paddle as merchant of record) adds unlimited photo calorie analyses (free plan: 3 a day), the advanced program phases and the full monthly report. Accounts created before the Pro launch keep Pro features free. 14-day refund on the first Pro purchase.',
   'Languages: Turkish, English, Spanish. Meal plans use each language\'s food culture (Turkish, US/UK, Spanish dishes) and local meal clocks.',
   'Goals: muscle growth, fat loss, yoga, Pilates, reformer Pilates, meditation. Environments: no-equipment home, basic home-equipment and gym plans. Basic home equipment includes dumbbells and bands.',
   'Personalization: goal, level, days per week (3/4/5), up to two priority body regions, health conditions (back, knee, shoulder, heart), allergies and budget.',
@@ -31,7 +31,7 @@ const facts = [
 const sections = [
   '# Full Balance',
   '',
-  '> Free personal fitness, nutrition and wellness app. Personalized workout and meal plans for home (with or without equipment) and gym, in Turkish, English and Spanish. No subscription, no credit card, no ads.',
+  '> Free personal fitness, nutrition and wellness app. Personalized workout and meal plans for home (with or without equipment) and gym, in Turkish, English and Spanish. Free core plan with no credit card and no ads; optional Pro.',
   '',
   '## Start here',
   `- English entry: ${BASE_URL}/en/`,
@@ -64,6 +64,7 @@ const sections = [
   line('/kurucu-tolga-deveci', 'Tolga Deveci (founder)', 'Founder and developer profile in Turkish; English at /en/founder-tolga-deveci, Spanish at /es/fundador-tolga-deveci.'),
   line('/editorial-policy', 'Editorial policy', 'How health content is sourced and reviewed.'),
   line('/privacy', 'Privacy policy', 'What data is stored and how it is protected.'),
+  line('/en/refund-policy', 'Refund policy', 'Full Balance Pro refunds and cancellation (Turkish at /iade-politikasi, Spanish at /es/politica-de-reembolso).'),
   '',
 ];
 

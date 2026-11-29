@@ -52,12 +52,14 @@ const BlogArticle = lazy(() => import('./components/BlogArticle'));
 const EditorialPolicy = lazy(() => import('./components/EditorialPolicy'));
 const FounderPage = lazy(() => import('./components/FounderPage'));
 const PricingPage = lazy(() => import('./components/PricingPage'));
+const RefundPolicy = lazy(() => import('./components/RefundPolicy'));
+const PayPage = lazy(() => import('./components/PayPage'));
 
 const SEO_PAGE_SLUGS = TURKISH_SEO_SLUGS;
 
 function isPublicContentPath(pathname) {
   if (pathname === '/coach') return true;
-  return ['/privacy', '/terms', '/contact', '/blog', '/en/blog', '/es/blog', '/editorial-policy', '/reviews', '/en/reviews', '/es/opiniones', '/fiyatlandirma'].includes(pathname)
+  return ['/privacy', '/terms', '/contact', '/blog', '/en/blog', '/es/blog', '/editorial-policy', '/reviews', '/en/reviews', '/es/opiniones', '/fiyatlandirma', '/iade-politikasi', '/pay'].includes(pathname)
     || pathname.startsWith('/blog/')
     || pathname.startsWith('/en/blog/') || pathname.startsWith('/es/blog/')
     || pathname === '/en' || pathname.startsWith('/en/')
@@ -816,6 +818,16 @@ function AppContent() {
                 </motion.div>
               } />
             ))}
+
+            {['/iade-politikasi', '/en/refund-policy', '/es/politica-de-reembolso'].map((path) => (
+              <Route key={path} path={path} element={
+                <motion.div key={path} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={pageTransition}>
+                  <RefundPolicy />
+                </motion.div>
+              } />
+            ))}
+
+            <Route path="/pay" element={<PayPage />} />
 
             {SEO_PAGE_SLUGS.map((slug) => (
               <Route
