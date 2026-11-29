@@ -70,3 +70,15 @@ describe('rest day detection', () => {
     expect(isRestDay({ focus: 'Recovery', isRest: true })).toBe(true);
   });
 });
+
+describe('WorkoutSession exit measurement', () => {
+  it('records how long the session was open and how far the member looked', async () => {
+    const { trackEvent } = await import('../lib/analytics');
+    trackEvent.mockClear();
+    render(<WorkoutSession session={buildSession(day)} onFinish={vi.fn()} onClose={vi.fn()} />);
+    fireEvent.click(screen.getByText('Next exercise'));
+    fireEvent.click(screen.getByLabelText(/close|kapat|cerrar/i));
+    const call = trackEvent.mock.calls.find(([name]) => name === 'workout_session_abandoned');
+    expect(call[1]).toMatchObject({ progressBucket: 'none', openBucket: 'under_15s', exercisesSeen: 2 });
+  });
+});

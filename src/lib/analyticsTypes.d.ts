@@ -25,7 +25,7 @@ export interface GrowthEventMap {
   founder_note_action: { action: 'idea' | 'review' | 'support' | 'close'; noteId: string };
   workout_session_started: { module?: string; source?: string; resumed?: boolean };
   workout_session_completed: { module?: string; mode?: 'guided' | 'quick'; durationBucket?: string; records?: boolean };
-  workout_session_abandoned: { progressBucket: WorkoutSessionProgressBucket; exitMethod: 'button' | 'escape' };
+  workout_session_abandoned: { progressBucket: WorkoutSessionProgressBucket; exitMethod: 'button' | 'escape'; openBucket?: 'under_15s' | '15_59s' | '1_4m' | '5m_plus'; exercisesSeen?: number };
   workout_session_save_failed: { progressBucket: WorkoutSessionProgressBucket; reason: 'preparation' | 'save' };
   nutrition_logged: { source?: string; category?: string; photoAssisted?: boolean };
   water_logged: { source?: string; targetReached?: boolean };

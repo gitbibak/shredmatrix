@@ -30,7 +30,7 @@ export const GROWTH_EVENT_SCHEMAS = Object.freeze({
   workout_completed: { allowed: ['module', 'source'] },
   workout_session_started: { allowed: ['module', 'source', 'resumed', 'starter'] },
   workout_session_completed: { allowed: ['module', 'mode', 'durationBucket', 'records'] },
-  workout_session_abandoned: { allowed: ['progressBucket', 'exitMethod'], required: ['progressBucket', 'exitMethod'] },
+  workout_session_abandoned: { allowed: ['progressBucket', 'exitMethod', 'openBucket', 'exercisesSeen'], required: ['progressBucket', 'exitMethod'] },
   workout_session_save_failed: { allowed: ['progressBucket', 'reason'], required: ['progressBucket', 'reason'] },
   nutrition_logged: { allowed: ['source', 'category', 'photoAssisted'] },
   water_logged: { allowed: ['source', 'targetReached'] },
@@ -71,6 +71,8 @@ export function validateGrowthEvent(eventName, properties = {}) {
       && ['none', 'under_25', '25_49', '50_74', '75_99', 'all_sets'].includes(filtered.progressBucket)
       && (eventName === 'workout_session_abandoned'
         ? ['button', 'escape'].includes(filtered.exitMethod)
+          && (filtered.openBucket === undefined || ['under_15s', '15_59s', '1_4m', '5m_plus'].includes(filtered.openBucket))
+          && (filtered.exercisesSeen === undefined || (Number.isInteger(filtered.exercisesSeen) && filtered.exercisesSeen >= 1 && filtered.exercisesSeen <= 20))
         : ['preparation', 'save'].includes(filtered.reason));
   }
   return { valid, properties: filtered };

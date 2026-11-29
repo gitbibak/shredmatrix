@@ -92,6 +92,8 @@ export default function WorkoutSession({ session: initialSession, onFinish, onCl
   const chipsRef = useRef(null);
   const closeReportedRef = useRef(false);
   const finishPendingRef = useRef(false);
+  const openedAtRef = useRef(Date.now());
+  const maxSeenRef = useRef(0);
 
   const index = Math.min(session.exerciseIndex || 0, session.exercises.length - 1);
   const exercise = session.exercises[index];
@@ -101,14 +103,20 @@ export default function WorkoutSession({ session: initialSession, onFinish, onCl
   const summary = summarizeSession(session, now);
   const restLeft = restEndsAt ? Math.ceil((restEndsAt - now) / 1000) : 0;
   const isLast = index === session.exercises.length - 1;
+  if (index > maxSeenRef.current) maxSeenRef.current = index;
 
   const handleClose = useCallback((exitMethod) => {
     if (closeReportedRef.current) return;
     closeReportedRef.current = true;
     if (!finishPendingRef.current) {
+      // How long it stayed open and how far the member looked tell a quick glance
+      // apart from someone who tried the first move and gave up.
+      const openSec = (Date.now() - openedAtRef.current) / 1000;
       trackEvent('workout_session_abandoned', {
         progressBucket: sessionProgressBucket(summarizeSession(session)),
         exitMethod,
+        openBucket: openSec < 15 ? 'under_15s' : openSec < 60 ? '15_59s' : openSec < 300 ? '1_4m' : '5m_plus',
+        exercisesSeen: Math.min(maxSeenRef.current + 1, 20),
       });
     }
     onClose?.();
