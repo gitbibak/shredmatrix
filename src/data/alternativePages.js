@@ -55,7 +55,7 @@ const definitions = {
       better: ['Mağazadan indirilen yerel bir uygulama istiyorsan: Full Balance şimdilik tarayıcıdan çalışır ve ana ekrana eklenir; App Store ve Google Play sürümü henüz yok.', 'Barkod okutarak paketli ürün eklemek istiyorsan: Full Balance\'ta barkod okuyucu yok.'],
       pick: 'Sadece fotoğrafla kalori takibi yapacaksan ve ödemeye razıysan Cal AI\'ın mağaza uygulaması rahattır. Önce ücretsiz denemek istiyorsan (günde 3 fotoğraf, sınırsız için Pro) ya da beslenmeyle birlikte antrenman planı da istiyorsan Full Balance daha uygun.',
       faqs: [
-        ['Full Balance gerçekten ücretsiz mi?', 'Çekirdek plan ücretsiz ve reklam yok. Fotoğrafla kalori günde 3 fotoğrafla ücretsiz planda; sınırsız analiz isteğe bağlı Pro ile geliyor. Proje Pro ve isteyen kullanıcıların isteğe bağlı küçük destekleriyle sürüyor.'],
+        ['Full Balance gerçekten ücretsiz mi?', 'Çekirdek plan ücretsiz ve reklam yok. Fotoğrafla kalori günde 3 fotoğrafla ücretsiz planda; sınırsız analiz isteğe bağlı Pro ile geliyor.'],
         ['Fotoğraftan kalori ne kadar doğru?', 'Hiçbir fotoğraf aracı kesin gram veremez; porsiyon derinliği, pişirme yağı ve sos görünmez. Full Balance bu yüzden bir aralık gösterir ve yiyecekleri, gramları ve gizli malzemeleri düzeltmene izin verir.'],
         ['Uygulama indirmem gerekir mi?', 'Hayır. Tarayıcıda çalışır; istersen telefonunun ana ekranına uygulama gibi ekleyebilirsin.'],
       ],
@@ -77,7 +77,7 @@ const definitions = {
       better: ['You want a native app from the App Store: Full Balance runs in the browser and installs to your home screen; there is no App Store or Google Play version yet.', 'You want to scan barcodes of packaged food: Full Balance has no barcode scanner.'],
       pick: 'If you only track food by photo and are happy to pay, Cal AI\'s store app is convenient. If you want to start with photo calorie estimates for free (3 a day, unlimited with Pro), or want a workout plan alongside nutrition, Full Balance is the better fit.',
       faqs: [
-        ['Is Full Balance really free?', 'The core plan is free and there are no ads. Photo calories are included with 3 photos a day; unlimited analyses come with optional Pro. The project runs on Pro and small, optional support from people who use it.'],
+        ['Is Full Balance really free?', 'The core plan is free and there are no ads. Photo calories are included with 3 photos a day; unlimited analyses come with optional Pro.'],
         ['How accurate is a photo calorie estimate?', 'No photo tool can give exact grams: portion depth, cooking oil and sauce are not visible. Full Balance therefore shows a range and lets you correct foods, grams and hidden ingredients.'],
         ['Do I need to download an app?', 'No. It runs in the browser, and you can add it to your phone\'s home screen like an app.'],
       ],
@@ -99,7 +99,7 @@ const definitions = {
       better: ['Quieres una app nativa de la App Store: Full Balance funciona en el navegador y se instala en la pantalla de inicio; todavía no hay versión en App Store ni Google Play.', 'Quieres escanear códigos de barras de productos envasados: Full Balance no tiene escáner de códigos.'],
       pick: 'Si solo registras comida con fotos y no te importa pagar, la app de Cal AI es cómoda. Si quieres empezar con calorías con foto gratis (3 al día, ilimitadas con Pro), o un plan de entreno junto a la nutrición, Full Balance encaja mejor.',
       faqs: [
-        ['¿Full Balance es gratis de verdad?', 'El plan básico es gratis y no hay anuncios. Las calorías con foto están incluidas con 3 fotos al día; los análisis ilimitados llegan con Pro, que es opcional. El proyecto se mantiene con Pro y con apoyos pequeños y opcionales de quienes lo usan.'],
+        ['¿Full Balance es gratis de verdad?', 'El plan básico es gratis y no hay anuncios. Las calorías con foto están incluidas con 3 fotos al día; los análisis ilimitados llegan con Pro, que es opcional.'],
         ['¿Qué tan precisa es una estimación con foto?', 'Ninguna herramienta puede dar gramos exactos con una foto: la profundidad de la porción, el aceite y la salsa no se ven. Por eso Full Balance muestra un rango y te deja corregir alimentos, gramos e ingredientes ocultos.'],
         ['¿Tengo que descargar una app?', 'No. Funciona en el navegador y puedes añadirla a la pantalla de inicio como una app.'],
       ],

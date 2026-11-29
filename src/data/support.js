@@ -1,7 +1,8 @@
-// Optional "buy me a protein shake" support. The core plan stays free;
-// the buttons stay hidden until SUPPORT_URL is set to the founder's own page
-// (Buy Me a Coffee or similar), so nothing points at a page that does not exist.
-export const SUPPORT_URL = 'https://buymeacoffee.com/tolgadeveci';
+// Optional "buy me a protein shake" support. Turned off on 2026-11-29: Paddle
+// does not accept domains that take donations, and Full Balance Pro is the paid
+// option now. Every support card, link and founder-note button stays hidden while
+// SUPPORT_URL is empty. Do not re-enable without checking Paddle's policy first.
+export const SUPPORT_URL = '';
 
 export function isSupportEnabled(url = SUPPORT_URL) {
   return /^https:\/\/[^\s]+$/.test(url);

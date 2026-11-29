@@ -8,6 +8,13 @@ import { rememberAccountCreated } from '../lib/engagementAsks';
 vi.mock('../lib/dataService', () => ({ getUserId: () => 'member-1', getProfile: vi.fn(() => Promise.resolve(null)), submitTestimonial: vi.fn() }));
 vi.mock('../lib/supportService', () => ({ submitSupportTicket: vi.fn() }));
 vi.mock('../lib/analytics', () => ({ trackEvent: vi.fn() }));
+// Donations are switched off in production (SUPPORT_URL is empty); these tests
+// keep the support behaviour covered in case it is ever turned back on.
+vi.mock('../data/support', async (importOriginal) => {
+  const actual = await importOriginal();
+  const url = 'https://example.test/support';
+  return { ...actual, SUPPORT_URL: url, isSupportEnabled: (value = url) => /^https:\/\/[^\s]+$/.test(value) };
+});
 
 describe('Today engagement slot', () => {
   beforeEach(() => {
@@ -82,7 +89,7 @@ describe('Today engagement slot', () => {
     render(<EngagementSlot lang="tr" />);
     expect(screen.getByText('Kurucudan bir rica')).toBeInTheDocument();
     const link = screen.getByRole('link', { name: 'Protein shake ısmarla 🥤' });
-    expect(link).toHaveAttribute('href', expect.stringContaining('buymeacoffee.com'));
+    expect(link).toHaveAttribute('href', expect.stringContaining('example.test/support'));
     await waitFor(() => expect(trackEvent).toHaveBeenCalledWith('engagement_ask_shown', { kind: 'founder_note', placement: 'today' }));
   });
 

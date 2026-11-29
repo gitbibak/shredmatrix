@@ -3,6 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import UserStoryForm, { shortName } from './UserStoryForm';
 import { submitTestimonial } from '../lib/dataService';
 vi.mock('../lib/dataService', () => ({ submitTestimonial: vi.fn(), getUserId: vi.fn(() => 'member-1'), getProfile: vi.fn(() => Promise.resolve({ name: 'Ayşe Nur Kaya' })) }));
+// Donations are switched off in production (SUPPORT_URL is empty); these tests
+// keep the support behaviour covered in case it is ever turned back on.
+vi.mock('../data/support', async (importOriginal) => {
+  const actual = await importOriginal();
+  const url = 'https://example.test/support';
+  return { ...actual, SUPPORT_URL: url, isSupportEnabled: (value = url) => /^https:\/\/[^\s]+$/.test(value) };
+});
 describe('review consent and submission', () => {
   beforeEach(() => { vi.clearAllMocks(); localStorage.clear(); sessionStorage.clear(); });
   it('requires an explicit rating and accepts a negative public review', async () => {

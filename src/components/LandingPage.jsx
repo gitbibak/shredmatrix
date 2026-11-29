@@ -150,7 +150,7 @@ const more = {
     faqTitle: 'Aklındaki sorular',
     faqs: [
       ['Gerçekten ücretsiz mi?', 'Evet, çekirdek plan ücretsiz: kişisel plan, antrenman modu, beslenme planı, ilerleme takibi ve günde 3 fotoğraflı kalori analizi. Kredi kartı istenmez. İsteğe bağlı Pro (aylık 4,99 USD veya yıllık 29,99 USD) sınırsız fotoğraf analizi, programın ileri fazları ve tam aylık rapor ekler.'],
-      ['Nasıl ücretsiz kalıyor?', 'Verilerin satılmaz ve reklam amacıyla paylaşılmaz. Full Balance, isteğe bağlı Pro planı ve isteyen kullanıcıların küçük destekleriyle ayakta kalıyor. Pro lansmanından önce açılan hesaplar Pro özelliklerini ömür boyu ücretsiz kullanır.'],
+      ['Nasıl ücretsiz kalıyor?', 'Verilerin satılmaz ve reklam amacıyla paylaşılmaz. Full Balance, isteğe bağlı Pro aboneliğiyle ayakta kalıyor. Pro lansmanından önce açılan hesaplar Pro özelliklerini ömür boyu ücretsiz kullanır.'],
       ['Uygulama indirmem gerekiyor mu?', 'Hayır. Full Balance tarayıcıda çalışır; telefonunda ana ekrana ekleyerek uygulama gibi açabilirsin. Aynı hesapla telefon ve bilgisayarda kullanırsın.'],
       ['Ekipmanım yok, yeni başlıyorum. Bana uygun mu?', 'Evet. Kayıtta evde ekipmansız, evde temel ekipman veya salon seçersin. Başlangıç seviyesinde hareketler daha basittir ve her birinin anlatımı vardır.'],
       ['Verilerim ne oluyor?', 'Verilerin hesabında tutulur; dışa aktarabilir ve Profil bölümünden hesabını kalıcı olarak silebilirsin. Öğün fotoğrafları yalnızca analiz için işlenir, saklanmaz.'],
@@ -182,7 +182,7 @@ const more = {
     faqTitle: 'Questions you might have',
     faqs: [
       ['Is it really free?', 'Yes, the core plan is free: your personal plan, workout mode, nutrition plan, progress tracking and 3 photo calorie analyses a day. No credit card needed. Optional Pro ($4.99 a month or $29.99 a year) adds unlimited photo analyses, the advanced program phases and the full monthly report.'],
-      ['How does it stay free?', 'Your data is never sold or shared for advertising. Full Balance is kept running by optional Pro and small, optional support from people who use it. Accounts created before the Pro launch keep Pro features free forever.'],
+      ['How does it stay free?', 'Your data is never sold or shared for advertising. Full Balance is kept running by its optional Pro subscription. Accounts created before the Pro launch keep Pro features free forever.'],
       ['Do I need to download an app?', 'No. Full Balance runs in your browser; add it to your phone\'s home screen to open it like an app. Use the same account on your phone and computer.'],
       ['I have no equipment and I am a beginner. Is it for me?', 'Yes. At signup you choose home with no equipment, home with basic equipment or the gym. Beginner exercises are simpler and each one comes with instructions.'],
       ['What happens to my data?', 'Your data stays in your account; you can export it and permanently delete your account from your profile. Meal photos are processed only for the analysis and never stored.'],
@@ -214,7 +214,7 @@ const more = {
     faqTitle: 'Dudas habituales',
     faqs: [
       ['¿Es gratis de verdad?', 'Sí, el plan básico es gratis: tu plan personal, el modo entrenamiento, el plan de nutrición, el seguimiento del progreso y 3 análisis de calorías con foto al día. No hace falta tarjeta. Pro, opcional (4,99 USD al mes o 29,99 USD al año), añade análisis con foto ilimitados, las fases avanzadas del programa y el informe mensual completo.'],
-      ['¿Cómo sigue siendo gratis?', 'Tus datos no se venden ni se comparten con fines publicitarios. Full Balance se mantiene gracias a Pro, que es opcional, y al apoyo voluntario de quienes la usan. Las cuentas creadas antes del lanzamiento de Pro mantienen las funciones Pro gratis para siempre.'],
+      ['¿Cómo sigue siendo gratis?', 'Tus datos no se venden ni se comparten con fines publicitarios. Full Balance se mantiene gracias a su suscripción Pro opcional. Las cuentas creadas antes del lanzamiento de Pro mantienen las funciones Pro gratis para siempre.'],
       ['¿Tengo que descargar una app?', 'No. Full Balance funciona en el navegador; añádela a la pantalla de inicio del móvil para abrirla como una app. Usas la misma cuenta en el móvil y en el ordenador.'],
       ['No tengo material y soy principiante. ¿Es para mí?', 'Sí. Al registrarte eliges casa sin equipo, casa con equipo básico o gimnasio. Los ejercicios de nivel inicial son más sencillos y cada uno tiene su explicación.'],
       ['¿Qué pasa con mis datos?', 'Tus datos se guardan en tu cuenta; puedes exportarlos y eliminar tu cuenta de forma permanente desde tu perfil. Las fotos de comida solo se procesan para el análisis y no se guardan.'],
