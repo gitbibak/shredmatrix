@@ -577,6 +577,7 @@ export default function LandingPage({ onStart, language }) {
               <Link to="/editorial-policy" className="hover:text-white">{lang === 'tr' ? 'Yayın ilkeleri' : lang === 'es' ? 'Política editorial' : 'Editorial policy'}</Link>
               <Link to={pricingAlternates[lang] || pricingAlternates.tr} className="hover:text-white">{pricing.eyebrow}</Link>
               <Link to={lang === 'tr' ? '/kurucu-tolga-deveci' : lang === 'es' ? '/es/fundador-tolga-deveci' : '/en/founder-tolga-deveci'} className="hover:text-white">{c.founderLink}</Link>
+              <a href={lang === 'tr' ? 'https://devecilabs.com/tr/' : 'https://devecilabs.com'} className="hover:text-white">{lang === 'tr' ? 'Deveci Labs ürünü' : 'Made by Deveci Labs'}</a>
               <SupportCard lang={lang} placement="landing_footer" variant="footer" />
             </div>
           </div>

@@ -123,12 +123,11 @@
               "availability": "https://schema.org/InStock",
               "category": "Free"
             },
-            "publisher": {
-              "@id": "https://fullbalance.app/#organization"
-            },
-            "creator": {
-              "@id": "https://fullbalance.app/#tolga-deveci"
-            },
+            "publisher": { "@type": "Organization", "name": "Deveci Labs", "url": "https://devecilabs.com" },
+            "creator": [
+              { "@id": "https://fullbalance.app/#tolga-deveci" },
+              { "@type": "Organization", "name": "Deveci Labs", "url": "https://devecilabs.com" }
+            ],
             "potentialAction": {
               "@type": "RegisterAction",
               "target": "https://fullbalance.app/auth",
@@ -163,9 +162,8 @@
             "name": "Full Balance",
             "url": "https://fullbalance.app/",
             "inLanguage": ["tr", "en", "es"],
-            "publisher": {
-              "@id": "https://fullbalance.app/#organization"
-            }
+            "publisher": { "@type": "Organization", "name": "Deveci Labs", "url": "https://devecilabs.com" },
+            "creator": { "@type": "Organization", "name": "Deveci Labs", "url": "https://devecilabs.com" }
           }
         ]
       }

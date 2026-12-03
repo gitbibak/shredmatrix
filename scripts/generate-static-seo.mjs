@@ -57,9 +57,18 @@ const distDir = join(rootDir, 'dist');
 const template = (await readFile(join(distDir, 'index.html'), 'utf8')).replace('<footer data-coach-placeholder></footer>', coachMarketingHtml('tr'));
 await writeFile(join(distDir, 'index.html'), template);
 
+// Studio credit: Full Balance is built by Deveci Labs.
+const DEVECI_LABS = { '@type': 'Organization', name: 'Deveci Labs', url: 'https://devecilabs.com' };
+
+function studioLinkHtml(lang) {
+  return lang === 'tr'
+    ? '<a href="https://devecilabs.com/tr/">Deveci Labs ürünü</a>'
+    : '<a href="https://devecilabs.com">Made by Deveci Labs</a>';
+}
+
 function coachMarketingHtml(lang) {
   const c = coachMarketing[lang];
-  return '<footer id="for-trainers"><a href="/coach">'+escapeHtml(c.nav)+'</a></footer>';
+  return '<footer id="for-trainers"><a href="/coach">'+escapeHtml(c.nav)+'</a> · '+studioLinkHtml(lang)+'</footer>';
 }
 
 function escapeHtml(value) {
@@ -349,7 +358,7 @@ for (const page of founderPages) {
       { '@type': 'ProfilePage', '@id': `${canonical}#profile`, url: canonical, name: page.title, description: page.description, inLanguage: page.locale, mainEntity: { '@id': `${BASE_URL}/#tolga-deveci` } },
       { '@type': 'Person', '@id': `${BASE_URL}/#tolga-deveci`, name: 'Tolga Deveci', jobTitle: page.lang === 'tr' ? 'Full Balance Kurucusu ve Yazılım Geliştiricisi' : page.lang === 'es' ? 'Fundador y Desarrollador de Software de Full Balance' : 'Founder and Software Developer of Full Balance', url: `${BASE_URL}${founderAlternates.tr}`, identifier: 'tolga-deveci-full-balance-app', sameAs: ['https://x.com/TolgaDeveci'], worksFor: { '@id': `${BASE_URL}/#organization` }, knowsAbout: ['Software development', 'Product development', 'User experience', 'Fitness application development'] },
       { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Full Balance', alternateName: ['Full Balance App', 'Full Balance Fitness & Wellness App'], identifier: 'fullbalance.app', description: 'The independent Full Balance Fitness & Wellness application published at fullbalance.app.', url: `${BASE_URL}/`, logo: `${BASE_URL}/icon-512.png`, founder: { '@id': `${BASE_URL}/#tolga-deveci` } },
-      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', alternateName: ['Full Balance App', 'Full Balance Fitness & Wellness App'], identifier: 'fullbalance.app', url: `${BASE_URL}/`, creator: { '@id': `${BASE_URL}/#tolga-deveci` }, publisher: { '@id': `${BASE_URL}/#organization` }, applicationCategory: 'HealthApplication', isAccessibleForFree: true },
+      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', alternateName: ['Full Balance App', 'Full Balance Fitness & Wellness App'], identifier: 'fullbalance.app', url: `${BASE_URL}/`, creator: { '@id': `${BASE_URL}/#tolga-deveci` }, publisher: DEVECI_LABS, applicationCategory: 'HealthApplication', isAccessibleForFree: true },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Full Balance', item: `${BASE_URL}/` }, { '@type': 'ListItem', position: 2, name: 'Tolga Deveci', item: canonical }] },
     ],
   };
@@ -367,7 +376,7 @@ for (const page of internationalSeoPages) {
       { '@type': 'WebPage', name: page.metaTitle, description: page.description, url: canonical, inLanguage: page.locale, dateModified: SEO_LAST_REVIEWED, isPartOf: { '@id': `${BASE_URL}/#website` }, about: { '@id': `${BASE_URL}/#app` } },
       { '@type': 'FAQPage', mainEntity: page.faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Full Balance', item: `${BASE_URL}/${page.lang}` }, { '@type': 'ListItem', position: 2, name: page.title, item: canonical }] },
-      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: BASE_URL, applicationCategory: 'HealthApplication', operatingSystem: 'Web, iOS, Android, PWA', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: BASE_URL, applicationCategory: 'HealthApplication', operatingSystem: 'Web, iOS, Android, PWA', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: DEVECI_LABS, publisher: DEVECI_LABS },
     ],
   };
   await writeRoute(page.path, buildDocument({ title: page.metaTitle, description: page.description, canonical, image: `${BASE_URL}/og/full-balance-og-${page.lang}.png?v=2`, schema, body, lang: page.lang, alternates: page.alternates }));
@@ -405,7 +414,7 @@ for (const page of pricingPages) {
     '@graph': [
       { '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: page.title, description: page.description, inLanguage: page.locale, about: { '@id': `${BASE_URL}/#app` } },
       { '@type': 'FAQPage', '@id': `${canonical}#faq`, inLanguage: page.locale, mainEntity: page.faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
-      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: `${BASE_URL}/`, applicationCategory: 'HealthApplication', operatingSystem: 'Web, iOS, Android, PWA', isAccessibleForFree: true, offers: [{ '@type': 'Offer', name: page.plans.free, price: '0', priceCurrency: page.lang === 'tr' ? 'TRY' : page.lang === 'es' ? 'EUR' : 'USD', availability: 'https://schema.org/InStock' }, { '@type': 'Offer', name: `${page.plans.pro} (${page.plans.proMonthly})`, price: PRO_PRICE_USD.monthly, priceCurrency: 'USD' }, { '@type': 'Offer', name: `${page.plans.pro} (${page.plans.proYearly})`, price: PRO_PRICE_USD.yearly, priceCurrency: 'USD' }], publisher: { '@id': `${BASE_URL}/#organization` } },
+      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: `${BASE_URL}/`, applicationCategory: 'HealthApplication', operatingSystem: 'Web, iOS, Android, PWA', isAccessibleForFree: true, offers: [{ '@type': 'Offer', name: page.plans.free, price: '0', priceCurrency: page.lang === 'tr' ? 'TRY' : page.lang === 'es' ? 'EUR' : 'USD', availability: 'https://schema.org/InStock' }, { '@type': 'Offer', name: `${page.plans.pro} (${page.plans.proMonthly})`, price: PRO_PRICE_USD.monthly, priceCurrency: 'USD' }, { '@type': 'Offer', name: `${page.plans.pro} (${page.plans.proYearly})`, price: PRO_PRICE_USD.yearly, priceCurrency: 'USD' }], creator: DEVECI_LABS, publisher: DEVECI_LABS },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Full Balance', item: `${BASE_URL}/` }, { '@type': 'ListItem', position: 2, name: page.eyebrow, item: canonical }] },
     ],
   };
@@ -439,7 +448,7 @@ function alternativeDocument(page) {
     '@graph': [
       { '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: page.title, description: page.description, inLanguage: page.locale, dateModified: page.checkedAt, about: { '@id': `${BASE_URL}/#app` } },
       { '@type': 'FAQPage', '@id': `${canonical}#faq`, inLanguage: page.locale, mainEntity: page.faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
-      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: `${BASE_URL}/`, applicationCategory: 'HealthApplication', operatingSystem: 'Web, PWA', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: page.lang === 'tr' ? 'TRY' : page.lang === 'es' ? 'EUR' : 'USD' } },
+      { '@type': ['WebApplication', 'SoftwareApplication'], '@id': `${BASE_URL}/#app`, name: 'Full Balance', url: `${BASE_URL}/`, applicationCategory: 'HealthApplication', operatingSystem: 'Web, PWA', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: page.lang === 'tr' ? 'TRY' : page.lang === 'es' ? 'EUR' : 'USD' }, creator: DEVECI_LABS, publisher: DEVECI_LABS },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Full Balance', item: `${BASE_URL}/` }, { '@type': 'ListItem', position: 2, name: page.heading, item: canonical }] },
     ],
   };

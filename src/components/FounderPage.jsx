@@ -211,7 +211,7 @@ export default function FounderPage() {
           identifier: 'fullbalance.app',
           url: `${BASE_URL}/`,
           creator: { '@id': `${BASE_URL}/#tolga-deveci` },
-          publisher: { '@id': `${BASE_URL}/#organization` },
+          publisher: { '@type': 'Organization', name: 'Deveci Labs', url: 'https://devecilabs.com' },
           applicationCategory: 'HealthApplication',
           isAccessibleForFree: true,
         },

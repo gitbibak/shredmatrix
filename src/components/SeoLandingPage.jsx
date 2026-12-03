@@ -190,6 +190,8 @@ function useSeo(page, slug) {
             price: '0',
             priceCurrency: 'USD',
           },
+          creator: { '@type': 'Organization', name: 'Deveci Labs', url: 'https://devecilabs.com' },
+          publisher: { '@type': 'Organization', name: 'Deveci Labs', url: 'https://devecilabs.com' },
         },
       ],
     });
