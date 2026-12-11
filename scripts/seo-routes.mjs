@@ -23,13 +23,13 @@ export const BASE_URL = 'https://fullbalance.app';
 
 export const publicPages = [
   ...reviewPages.map((page) => [page.path, '2026-09-20']),
-  ['/', '2026-10-15'],
+  ['/', '2026-12-11'],
   ['/press', '2026-11-08'],
   ...alternativePages.map((page) => [page.path, page.checkedAt]),
   ['/editorial-policy', '2026-08-10'],
-  ['/fiyatlandirma', '2026-11-29'],
-  ['/en/pricing', '2026-11-29'],
-  ['/es/precios', '2026-11-29'],
+  ['/fiyatlandirma', '2026-12-11'],
+  ['/en/pricing', '2026-12-11'],
+  ['/es/precios', '2026-12-11'],
   ['/iade-politikasi', '2026-11-29'],
   ['/en/refund-policy', '2026-11-29'],
   ['/es/politica-de-reembolso', '2026-11-29'],
@@ -42,5 +42,5 @@ export const publicPages = [
   ...Object.keys(turkishSeoPages).map((slug) => [`/${slug}`, TURKISH_UPDATED_2026_11_29.has(slug) ? '2026-11-29' : (turkishPageLastmod[slug] || '2026-09-02')]),
   ...blogArticles.map((article) => [getArticlePath(article), article.updatedAt]),
   // Every international landing changed in the 29 November 2026 audit (titles, copy, Pro plan wording).
-  ...internationalSeoPages.map((page) => [page.path, '2026-11-29']),
+  ...internationalSeoPages.map((page) => [page.path, '2026-12-11']),
 ];
