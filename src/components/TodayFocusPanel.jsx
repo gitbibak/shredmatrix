@@ -82,6 +82,7 @@ function getWeekRows(plan, workoutDates) {
 export default function TodayFocusPanel({ plan, onNavigate }) {
   const { t, lang } = useTranslation();
   const [logs, setLogs] = useState([]);
+  const [logsLoaded, setLogsLoaded] = useState(false);
   const [showWeek, setShowWeek] = useState(false);
   const [freezes, setFreezes] = useState([]);
   const [activatedReferrals, setActivatedReferrals] = useState(0);
@@ -90,7 +91,7 @@ export default function TodayFocusPanel({ plan, onNavigate }) {
   useEffect(() => {
     let cancelled = false;
     getWorkoutLogs()
-      .then((data) => { if (!cancelled) setLogs(Array.isArray(data) ? data : []); })
+      .then((data) => { if (!cancelled) { setLogs(Array.isArray(data) ? data : []); setLogsLoaded(true); } })
       .catch(() => { if (!cancelled) setLogs([]); });
     getStreakFreezes()
       .then((data) => { if (!cancelled) setFreezes(Array.isArray(data) ? data : []); })
@@ -163,21 +164,33 @@ export default function TodayFocusPanel({ plan, onNavigate }) {
       ? t('todayFocus.hardFollowUp')
       : null;
 
+  // A new member whose plan has a rest day (or nothing scheduled) today used to see
+  // "Recovery day" and no workout button at all. Until the first workout is logged,
+  // offer the first training day of the plan right now instead.
+  const firstTrainingRow = weekRows.find((row) => !row.rest && (row.dayPlan?.exercises?.length || 0) > 0) || null;
+  const firstWorkoutMode = logsLoaded && logs.length === 0 && Boolean(firstTrainingRow)
+    && (restToday || todayExerciseCount === 0);
+  const firstWorkoutCount = firstTrainingRow?.dayPlan?.exercises?.length || 0;
+
   const dayLabels = DAY_NAMES[lang] || DAY_NAMES.tr;
-  const title = restToday ? t('todayFocus.restTitle') : t(`todayFocus.modules.${moduleKey}.title`);
-  const subtitle = restToday
+  const title = firstWorkoutMode ? t('todayFocus.firstTitle') : restToday ? t('todayFocus.restTitle') : t(`todayFocus.modules.${moduleKey}.title`);
+  const subtitle = firstWorkoutMode
+    ? t('todayFocus.firstSubtitle', { focus: firstTrainingRow.dayPlan?.focus || t('todayFocus.training'), count: firstWorkoutCount })
+    : restToday
     ? t('todayFocus.restSubtitle')
     : t('todayFocus.workoutSubtitle', {
       focus: todayRow?.dayPlan?.focus || t('todayFocus.training'),
     });
-  const ctaLabel = restToday
+  const ctaLabel = firstWorkoutMode ? t('todayFocus.firstCta') : restToday
     ? t('todayFocus.restCta')
     : todayCompleted && nextTraining
       ? t('todayFocus.nextPreview', { focus: nextTraining.dayPlan?.focus || t('todayFocus.training') })
       : todayCompleted ? t('todayFocus.completedCta') : sessionText(lang, 'start');
-  const startsSession = !restToday && !todayCompleted && todayExerciseCount > 0;
-  const ctaTarget = restToday ? 'nutrition' : 'workout';
-  const ctaDayIndex = todayCompleted && nextTraining ? nextTraining.index : todayRow.index;
+  const startsSession = firstWorkoutMode || (!restToday && !todayCompleted && todayExerciseCount > 0);
+  const ctaTarget = firstWorkoutMode || !restToday ? 'workout' : 'nutrition';
+  const ctaDayIndex = firstWorkoutMode
+    ? firstTrainingRow.index
+    : todayCompleted && nextTraining ? nextTraining.index : todayRow.index;
 
   const statusClass = {
     done: 'border-emerald-400/50 bg-emerald-400/15 text-emerald-300',
@@ -198,7 +211,7 @@ export default function TodayFocusPanel({ plan, onNavigate }) {
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex items-start gap-3 min-w-0">
           <div className="p-2 rounded-xl bg-orange-500/10 border border-orange-500/20 shrink-0">
-            {restToday ? (
+            {restToday && !firstWorkoutMode ? (
               <Moon size={20} className="text-purple-300" />
             ) : (
               <Dumbbell size={20} className="text-orange-400" />
@@ -226,14 +239,20 @@ export default function TodayFocusPanel({ plan, onNavigate }) {
       <button
         type="button"
         onClick={() => {
-          trackEvent('primary_action_click', { destination: ctaTarget, module: moduleKey, completed: todayCompleted });
+          trackEvent('primary_action_click', { destination: ctaTarget, module: moduleKey, completed: todayCompleted, ...(firstWorkoutMode ? { first_workout: true } : {}) });
           onNavigate?.(ctaTarget, ctaTarget === 'workout' ? ctaDayIndex : undefined, { start: startsSession });
         }}
-        className="w-full flex items-center justify-center gap-2 rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-sm font-outfit font-bold text-orange-300 hover:bg-orange-500/15 transition-colors"
+        className={firstWorkoutMode
+          ? 'w-full flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3.5 text-base font-outfit font-extrabold text-white shadow-lg shadow-orange-500/25 hover:bg-orange-400 transition-colors'
+          : 'w-full flex items-center justify-center gap-2 rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-sm font-outfit font-bold text-orange-300 hover:bg-orange-500/15 transition-colors'}
       >
         {ctaLabel}
         <ArrowRight size={16} />
       </button>
+
+      {firstWorkoutMode && restToday && (
+        <p className="mt-2 text-xs leading-relaxed text-slate-500">{t('todayFocus.firstRestNote')}</p>
+      )}
 
       <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5 text-xs">
         <span className="text-slate-500">

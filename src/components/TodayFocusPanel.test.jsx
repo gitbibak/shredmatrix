@@ -132,3 +132,30 @@ describe('TodayFocusPanel primary action', () => {
     expect(onNavigate).toHaveBeenCalledWith('workout', 0, { start: false });
   });
 });
+
+describe('TodayFocusPanel first workout', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.clearAllMocks();
+  });
+
+  it('offers the first training day right away when the member has no workouts yet, even on a rest day', async () => {
+    const onNavigate = vi.fn();
+    getWorkoutLogs.mockResolvedValue([]);
+    const restEveryDayButMonday = plan;
+    renderPanel(restEveryDayButMonday, onNavigate);
+
+    const todayIndex = (new Date().getDay() + 6) % 7;
+    const cta = await screen.findByRole('button', { name: /İlk antrenmanı şimdi başlat/i });
+    fireEvent.click(cta);
+    expect(onNavigate).toHaveBeenCalledWith('workout', 0, { start: true });
+    if (todayIndex !== 0) expect(screen.getByText(/ilk antrenmanı istediğin gün yapabilirsin/i)).toBeInTheDocument();
+  });
+
+  it('keeps the normal view once a workout has been logged', async () => {
+    getWorkoutLogs.mockResolvedValue([{ date: '2026-08-21' }]);
+    renderPanel();
+    await waitFor(() => expect(getWorkoutLogs).toHaveBeenCalled());
+    expect(screen.queryByRole('button', { name: /İlk antrenmanı şimdi başlat/i })).not.toBeInTheDocument();
+  });
+});
