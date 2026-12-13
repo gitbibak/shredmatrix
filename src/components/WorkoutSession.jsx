@@ -6,6 +6,7 @@ import { sessionText } from '../i18n/workoutSessionCopy';
 import { getExerciseInfo } from '../data/exerciseDatabase';
 import { getExerciseVideo } from '../data/exerciseVideos';
 import { trackEvent } from '../lib/analytics';
+import { playTimerSound, unlockTimerSound } from '../lib/workoutSound';
 import {
   addSet,
   completeSet,
@@ -21,23 +22,6 @@ function formatClock(totalSeconds) {
   const seconds = Math.max(0, Math.round(totalSeconds));
   const minutes = Math.floor(seconds / 60);
   return `${minutes}:${String(seconds % 60).padStart(2, '0')}`;
-}
-
-function beep() {
-  try {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
-    const ctx = new AudioContext();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.frequency.value = 880;
-    gain.gain.value = 0.25;
-    osc.start();
-    osc.stop(ctx.currentTime + 0.25);
-    osc.onended = () => ctx.close().catch(() => {});
-  } catch { /* audio blocked */ }
 }
 
 function NumberStepper({ value, onChange, step, label }) {
@@ -133,8 +117,18 @@ export default function WorkoutSession({ session: initialSession, onFinish, onCl
     if (!restEndsAt || now < restEndsAt) return;
     setRestEndsAt(null);
     setNotice(s('restDone'));
-    if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
-    beep();
+    playTimerSound('end');
+  }, [now, restEndsAt]);
+
+  // Short ticks for the last three seconds of rest, once per second.
+  const lastTickRef = useRef(null);
+  useEffect(() => {
+    if (!restEndsAt) { lastTickRef.current = null; return; }
+    const left = Math.ceil((restEndsAt - now) / 1000);
+    if (left >= 1 && left <= 3 && lastTickRef.current !== left) {
+      lastTickRef.current = left;
+      playTimerSound('tick');
+    }
   }, [now, restEndsAt]);
 
   useEffect(() => {
@@ -172,7 +166,10 @@ export default function WorkoutSession({ session: initialSession, onFinish, onCl
     const nextExercise = next.exercises[index];
     const finishedExercise = isExerciseDone(nextExercise);
     const finishedAll = next.exercises.every(isExerciseDone);
-    if (exercise.restSec > 0 && !finishedAll) setRestEndsAt(Date.now() + exercise.restSec * 1000);
+    if (exercise.restSec > 0 && !finishedAll) {
+      unlockTimerSound();
+      setRestEndsAt(Date.now() + exercise.restSec * 1000);
+    }
     if (finishedExercise && !isLast) {
       window.setTimeout(() => setSession((current) => (current.exerciseIndex === index ? { ...current, exerciseIndex: index + 1 } : current)), 450);
     }
@@ -420,7 +417,7 @@ export default function WorkoutSession({ session: initialSession, onFinish, onCl
             <div className="mx-auto flex max-w-xl items-center gap-3">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">{s('rest')}</span>
               <span className="flex-1 font-outfit text-3xl font-black tabular-nums text-white">{formatClock(restLeft)}</span>
-              <button type="button" onClick={() => setRestEndsAt((value) => (value || Date.now()) + 30000)} className="min-h-10 rounded-xl border border-emerald-500/30 px-3 text-xs font-bold text-emerald-200">
+              <button type="button" onClick={() => { unlockTimerSound(); setRestEndsAt((value) => (value || Date.now()) + 30000); }} className="min-h-10 rounded-xl border border-emerald-500/30 px-3 text-xs font-bold text-emerald-200">
                 {s('addRest')}
               </button>
               <button type="button" onClick={() => setRestEndsAt(null)} className="min-h-10 rounded-xl bg-emerald-500 px-4 text-xs font-bold text-slate-950">

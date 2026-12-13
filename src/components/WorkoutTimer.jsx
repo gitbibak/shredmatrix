@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Timer, Play, Pause, RotateCcw } from 'lucide-react';
 import { useTranslation } from '../i18n/LanguageContext';
+import { playTimerSound, unlockTimerSound } from '../lib/workoutSound';
 
 const PRESETS = [
   { label: '30s', seconds: 30 },
@@ -10,36 +11,6 @@ const PRESETS = [
   { label: '90s', seconds: 90 },
   { labelKey: 'timer.twoMinutes', seconds: 120 },
 ];
-
-function createBeep(ctx, frequency, duration) {
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.frequency.value = frequency;
-  osc.type = 'square';
-  gain.gain.value = 0.3;
-  osc.start();
-  osc.stop(ctx.currentTime + duration);
-}
-
-async function playBeep() {
-  let ctx;
-  try {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    createBeep(ctx, 880, 0.15);
-    // Double beep
-    setTimeout(() => {
-      createBeep(ctx, 1100, 0.2);
-    }, 200);
-    setTimeout(() => {
-      ctx.close().catch(() => {});
-    }, 500);
-  } catch {
-    if (ctx) ctx.close().catch(() => {});
-    // Audio not supported
-  }
-}
 
 export default function WorkoutTimer() {
   const { t } = useTranslation();
@@ -68,6 +39,7 @@ export default function WorkoutTimer() {
 
   const startTimer = () => {
     if (remaining <= 0) return;
+    unlockTimerSound();
     setStatus('running');
     clearTimer();
     intervalRef.current = setInterval(() => {
@@ -75,9 +47,10 @@ export default function WorkoutTimer() {
         if (prev <= 1) {
           clearTimer();
           setStatus('finished');
-          playBeep();
+          playTimerSound('end');
           return 0;
         }
+        if (prev <= 4) playTimerSound('tick');
         return prev - 1;
       });
     }, 1000);
