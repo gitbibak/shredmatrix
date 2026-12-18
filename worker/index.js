@@ -51,6 +51,9 @@ async function memberId(request, env) {
     });
     if (!response.ok) return null;
     const user = await response.json();
+    // Guest (anonymous) accounts can be created by anyone, so they get the
+    // visitor limit, not the member one.
+    if (user?.is_anonymous === true) return null;
     return typeof user?.id === 'string' && /^[0-9a-f-]{36}$/i.test(user.id) ? user.id : null;
   } catch {
     return null;

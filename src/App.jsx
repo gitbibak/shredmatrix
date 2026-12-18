@@ -10,7 +10,7 @@ const TURKISH_TEXT = /[çğıöşüÇĞİÖŞÜ]/;
 // The plan engine is ~220 kB; load it only when a plan must be generated so
 // landing and SEO pages stay light.
 const loadPlanEngine = () => import('./data/planGenerator');
-import { getSession, onAuthStateChange, loadPlan, recordActivityDay, savePlan, signOut as authSignOut } from './lib/dataService';
+import { getSession, onAuthStateChange, loadPlan, recordActivityDay, savePlan, signOut as authSignOut, startGuestSession } from './lib/dataService';
 import { isSupabaseReady } from './lib/supabase';
 import { Dumbbell, Flame, Brain, Leaf, Target, Wrench } from 'lucide-react';
 import { ToastProvider } from './components/ToastProvider';
@@ -26,6 +26,7 @@ import {
   trackPendingAuthCompletion,
   trackPlanCreated,
   trackReferral,
+  trackSignUp,
 } from './lib/analytics';
 import AnalyticsConsent from './components/AnalyticsConsent';
 import PasswordRecoveryPrompt from './components/PasswordRecoveryPrompt';
@@ -382,6 +383,12 @@ function PageLoader() {
   );
 }
 
+// ── Guest start: opens the questionnaire without a sign-up step ──
+function GuestStarter({ onStart }) {
+  useEffect(() => { onStart(); }, []);
+  return <PageLoader />;
+}
+
 // ── Protected Route ──────────────────────────────────────
 function ProtectedRoute({ user, plan, children, requirePlan = false }) {
   if (!user) return <Navigate to="/auth" replace />;
@@ -484,7 +491,7 @@ function AppContent() {
           const u = sessionData.user;
           identifyUser(u.id, lang);
           trackPendingAuthCompletion();
-          const userData = { name: u.name, email: u.email, id: u.id };
+          const userData = { name: u.name, email: u.email, id: u.id, isGuest: Boolean(u.isGuest) };
           setUser(userData);
           try { localStorage.setItem('shredmatrix_user', JSON.stringify(userData)); } catch (err) { console.warn('[App]', err?.message || err); }
           const savedPlan = await loadPlan(u.email);
@@ -531,7 +538,7 @@ function AppContent() {
     const subscription = onAuthStateChange((event, userData) => {
       if (event === 'SIGNED_IN' && userData) {
         identifyUser(userData.id, lang);
-        const u = { name: userData.name, email: userData.email, id: userData.id };
+        const u = { name: userData.name, email: userData.email, id: userData.id, isGuest: Boolean(userData.isGuest) };
         setUser(u);
         try { localStorage.setItem('shredmatrix_user', JSON.stringify(u)); } catch (err) { console.warn('[App]', err?.message || err); }
       } else if (event === 'SIGNED_OUT') {
@@ -697,7 +704,47 @@ function AppContent() {
     navigate('/onboarding', { replace: true });
   };
 
+  // A visitor who starts the questionnaire gets a guest account right away, so
+  // the plan and logs are saved under their own id before they choose to sign up.
+  const guestStartRef = useRef(false);
+  const startGuest = async () => {
+    if (guestStartRef.current) return;
+    guestStartRef.current = true;
+    try {
+      const guest = await startGuestSession(lang);
+      if (!guest?.id) throw new Error('guest_unavailable');
+      identifyUser(guest.id, lang);
+      trackEvent('guest_started', { language: lang });
+      setUser({ name: '', email: '', id: guest.id, isGuest: true });
+    } catch (err) {
+      console.warn('[App] guest start failed', err?.message || err);
+      // Hide the "no sign-up" button on the auth screen for this visit.
+      try { sessionStorage.setItem('fb_guest_unavailable', '1'); } catch { /* Optional hint. */ }
+      navigate('/auth?mode=register', { replace: true });
+    } finally {
+      guestStartRef.current = false;
+    }
+  };
+
+  const handleAccountSaved = ({ email, name }) => {
+    setUser((current) => {
+      if (!current) return current;
+      const next = { ...current, email, name: name || current.name, isGuest: false };
+      try { localStorage.setItem('shredmatrix_user', JSON.stringify(next)); } catch { /* Optional cache. */ }
+      return next;
+    });
+    trackSignUp('guest_upgrade');
+  };
+
   const handleLogout = async () => {
+    if (user?.isGuest) {
+      const warning = lang === 'tr'
+        ? 'Hesabını kaydetmeden çıkarsan planın ve kayıtların bu cihazdan silinir. Yine de çıkılsın mı?'
+        : lang === 'es'
+          ? 'Si sales sin guardar tu cuenta, perderás tu plan y tus registros. ¿Salir de todos modos?'
+          : 'If you sign out without saving your account, your plan and logs will be lost. Sign out anyway?';
+      if (!window.confirm(warning)) return;
+    }
     await authSignOut();
     clearAnalyticsIdentity();
     setUser(null);
@@ -727,7 +774,7 @@ function AppContent() {
             <Route path="/es/opiniones" element={<ReviewsPage language="es" />} />
             <Route path="/" element={
               <motion.div key="landing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={pageTransition}>
-                <LandingPage onStart={() => navigate('/auth?mode=register')} />
+                <LandingPage onStart={() => navigate('/onboarding')} />
               </motion.div>
             } />
 
@@ -739,6 +786,7 @@ function AppContent() {
             } />
 
             <Route path="/onboarding" element={
+              !user ? <GuestStarter onStart={startGuest} /> :
               <ProtectedRoute user={user}>
                 <motion.div key="onboarding" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={pageTransition}>
                   <Onboarding
@@ -762,7 +810,7 @@ function AppContent() {
             <Route path="/dashboard" element={
               <ProtectedRoute user={user} plan={plan} requirePlan>
                 <motion.div key="dashboard" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={pageTransition}>
-                  <Dashboard plan={plan} user={user} onBack={handleBack} onLogout={handleLogout} onPlanUpdate={handlePlanUpdate} onShowGuide={() => setShowTour(true)} />
+                  <Dashboard plan={plan} user={user} onBack={handleBack} onLogout={handleLogout} onPlanUpdate={handlePlanUpdate} onShowGuide={() => setShowTour(true)} onAccountSaved={handleAccountSaved} />
                 </motion.div>
               </ProtectedRoute>
             } />

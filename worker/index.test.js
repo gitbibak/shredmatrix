@@ -114,6 +114,17 @@ describe('meal photo access limits', () => {
     fetchSpy.mockRestore();
   });
 
+  it('gives a guest (anonymous) account the visitor limit', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ id: memberId, is_anonymous: true })));
+    const memberLimit = vi.fn().mockResolvedValue({ success: true });
+    const anonLimit = vi.fn().mockResolvedValue({ success: true });
+    const env = authEnv({ AI: { run: okModel() }, MEAL_RATE_LIMIT: { limit: memberLimit }, MEAL_ANON_RATE_LIMIT: { limit: anonLimit } });
+    expect((await worker.fetch(mealRequest(undefined, undefined, { authorization: 'Bearer guest' }), env)).status).toBe(200);
+    expect(memberLimit).not.toHaveBeenCalled();
+    expect(anonLimit).toHaveBeenCalledWith({ key: '203.0.113.5' });
+    fetchSpy.mockRestore();
+  });
+
   it('treats an invalid session as a visitor', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 401 }));
     const memberLimit = vi.fn().mockResolvedValue({ success: true });

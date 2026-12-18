@@ -15,6 +15,7 @@ const ProgressTracker = lazy(() => import('./ProgressTracker'));
 const loadProfilePage = () => import('./ProfilePage');
 const ProfilePage = lazy(loadProfilePage);
 const WaterTracker = lazy(() => import('./WaterTracker'));
+const SaveGuestCard = lazy(() => import('./SaveGuestCard'));
 const SleepTracker = lazy(() => import('./SleepTracker'));
 const WorkoutTimer = lazy(() => import('./WorkoutTimer'));
 const WeeklyReport = lazy(() => import('./WeeklyReport'));
@@ -91,7 +92,7 @@ function DisclosureSection({ title, description, icon: Icon, open, onToggle, chi
 }
 
 // ═════════════════════════════════════════════════════════
-export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, onShowGuide }) {
+export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, onShowGuide, onAccountSaved }) {
   const { t, lang } = useTranslation();
   const [startTab] = useState(() => {
     // ?tab= opens a tab directly (manifest shortcuts, "write a review" links).
@@ -386,6 +387,7 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
                       reminder question (no email provider yet) were removed in Dec 2026;
                       usage data showed few members opening them. */}
                   <TodayFocusPanel plan={plan} onNavigate={navigateFromToday} />
+                  {user?.isGuest && <SaveGuestCard lang={lang} name={plan?.userName || ''} onSaved={onAccountSaved} />}
                   <WaterTracker compact />
                   <Challenge28Card plan={plan} onPlanUpdate={onPlanUpdate} lang={lang} />
                   <MilestoneStoryPrompt key={`review-${user?.id}`} lang={lang} userId={user?.id} />

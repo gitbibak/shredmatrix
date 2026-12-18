@@ -11,6 +11,9 @@ export interface GrowthEventMap {
   affiliate_link_click: { placement: string; productId: string; language?: 'tr' | 'en' | 'es'; store?: string };
   signup_started: SignupProperties;
   signup_completed: SignupProperties;
+  guest_started: { language?: 'tr' | 'en' | 'es' };
+  guest_saved: { language?: 'tr' | 'en' | 'es'; surface?: string };
+  guest_save_failed: { language?: 'tr' | 'en' | 'es'; reason?: string };
   login_completed: { method?: string };
   onboarding_started: { source?: string; goalType?: string };
   onboarding_step_completed: { stepName: string; stepNumber: number; goalType?: string };

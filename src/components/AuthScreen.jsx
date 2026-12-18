@@ -109,6 +109,9 @@ function AuthInput({
 // AuthScreen Component
 // ═════════════════════════════════════════════════════════
 export default function AuthScreen({ onAuth, onBack }) {
+  const [guestAvailable] = useState(() => {
+    try { return sessionStorage.getItem('fb_guest_unavailable') !== '1'; } catch { return true; }
+  });
   const { t, lang } = useTranslation();
   const [mode, setMode] = useState(() => (
     new URLSearchParams(window.location.search).get('mode') === 'register' ? 'register' : 'login'
@@ -321,6 +324,17 @@ export default function AuthScreen({ onAuth, onBack }) {
         </motion.div>
 
         <AnalyticsConsent active delayMs={0} placement="inline" />
+
+        {mode === 'register' && guestAvailable && (
+          <Link
+            to="/onboarding"
+            onClick={() => trackEvent('landing_cta_click', { source: 'auth_guest' })}
+            className="mb-5 flex w-full flex-col items-center justify-center rounded-xl bg-orange-500 px-4 py-3.5 text-center font-outfit text-white shadow-lg shadow-orange-500/25 transition-colors hover:bg-orange-400"
+          >
+            <span className="text-base font-extrabold">{t('auth.guestCta')}</span>
+            <span className="mt-0.5 text-xs font-semibold text-orange-50/90">{t('auth.guestHint')}</span>
+          </Link>
+        )}
 
         {/* ── Mode Toggle ── */}
         <motion.div

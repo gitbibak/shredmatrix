@@ -412,6 +412,8 @@ export const translations = {
       noAccount: 'Hesabın yok mu?', hasAccount: 'Zaten hesabın var mı?',
       tagline: 'Bedenin. Zihnin. Dengen. ✨',
       googleSignIn: 'Google ile Devam Et',
+      guestCta: 'Kayıt olmadan planımı oluştur',
+      guestHint: 'Önce planını gör; istersen sonra e-postanla kaydet.',
       orContinueWith: 'veya',
       errors: {
         nameRequired: 'İsim gerekli',
@@ -1692,6 +1694,8 @@ export const translations = {
       noAccount: "Don't have an account?", hasAccount: 'Already have an account?',
       tagline: 'Body. Mind. Balance. ✨',
       googleSignIn: 'Continue with Google',
+      guestCta: 'Create my plan without signing up',
+      guestHint: 'See your plan first; save it with your email later if you like.',
       orContinueWith: 'or',
       errors: {
         nameRequired: 'Name is required',
@@ -2892,6 +2896,8 @@ export const translations = {
       noAccount: '¿No tienes cuenta?', hasAccount: '¿Ya tienes cuenta?',
       tagline: 'Cuerpo. Mente. Equilibrio. ✨',
       googleSignIn: 'Continuar con Google',
+      guestCta: 'Crear mi plan sin registrarme',
+      guestHint: 'Mira tu plan primero; guárdalo con tu email después si quieres.',
       orContinueWith: 'o',
       errors: {
         nameRequired: 'El nombre es obligatorio',

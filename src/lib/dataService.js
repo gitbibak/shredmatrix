@@ -155,6 +155,33 @@ export async function signUp(email, password, name, language) {
   return { user: data.user, session: data.session };
 }
 
+// Guests: a visitor gets an anonymous Supabase account so the questionnaire, the
+// plan and every log are stored under their own user id (RLS unchanged). They
+// can save it later with an email and password; the user id and data stay the same.
+export async function startGuestSession(language) {
+  if (!isSupabaseReady()) {
+    throw new Error('Authentication service unavailable. Please try again later.');
+  }
+  const { data, error } = await supabase.auth.signInAnonymously({
+    options: { data: { ...getAcquisitionContext(language) } },
+  });
+  if (error) throw error;
+  activeUserId = data.user?.id || null;
+  return data.user;
+}
+
+/** Turns the current guest into a normal email account without changing its id. */
+export async function saveGuestAccount({ email, password, name }) {
+  if (!isSupabaseReady()) {
+    throw new Error('Authentication service unavailable. Please try again later.');
+  }
+  const first = await supabase.auth.updateUser({ email, ...(name ? { data: { name } } : {}) });
+  if (first.error) throw first.error;
+  const second = await supabase.auth.updateUser({ password });
+  if (second.error) throw second.error;
+  return second.data?.user || first.data?.user || null;
+}
+
 export async function signIn(email, password) {
   if (!isSupabaseReady()) {
     throw new Error('Authentication service unavailable. Please try again later.');
@@ -238,6 +265,7 @@ export async function getSession() {
       id: session.user.id,
       name: session.user.user_metadata?.name || 'User',
       email: session.user.email,
+      isGuest: Boolean(session.user.is_anonymous),
     },
     session,
   };
@@ -255,6 +283,7 @@ export function onAuthStateChange(callback) {
         id: session.user.id,
         name: session.user.user_metadata?.name || 'User',
         email: session.user.email,
+        isGuest: Boolean(session.user.is_anonymous),
       });
     } else if (event === 'SIGNED_OUT') {
       activeUserId = null;
