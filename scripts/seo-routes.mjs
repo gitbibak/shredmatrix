@@ -4,6 +4,7 @@ import { reviewPages } from '../src/data/reviewPages.js';
 import { internationalSeoPages } from '../src/data/internationalSeoPages.js';
 import { alternativePages } from '../src/data/alternativePages.js';
 import { turkishSeoPages } from '../src/data/turkishSeoPages.js';
+import { EXERCISE_LIBRARY, LIBRARY_PATH } from '../src/data/exerciseLibrary.js';
 
 // Last meaningful content change per Turkish page; new pages default to today.
 const turkishPageLastmod = {
@@ -43,4 +44,7 @@ export const publicPages = [
   ...blogArticles.map((article) => [getArticlePath(article), article.updatedAt]),
   // Every international landing changed in the 29 November 2026 audit (titles, copy, Pro plan wording).
   ...internationalSeoPages.map((page) => [page.path, '2026-12-11']),
+  // Public exercise library (scripts/generate-exercise-pages.mjs).
+  [LIBRARY_PATH, '2026-12-18'],
+  ...EXERCISE_LIBRARY.map((item) => [item.path, '2026-12-18']),
 ];

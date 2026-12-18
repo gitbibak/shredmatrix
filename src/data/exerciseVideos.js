@@ -1,4 +1,4 @@
-import { EXERCISE_VIDEO_MAP } from './exerciseVideoMap';
+import { EXERCISE_VIDEO_MAP } from './exerciseVideoMap.js';
 
 // Exercise technique videos hosted on Cloudflare R2 (bucket fullbalance-media, custom domain media.fullbalance.app).
 // Files: <base>/<version>/<lang>/<id>.mp4 and .jpg (poster). Add a language here once its videos are uploaded.

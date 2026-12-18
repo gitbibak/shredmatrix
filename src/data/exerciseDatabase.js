@@ -222,3 +222,6 @@ export function getDifficultyLabel(level) {
     default: return { text: '—', color: 'text-slate-500', bg: 'bg-slate-800' };
   }
 }
+
+/** Read-only view for build scripts (public exercise library pages). */
+export const EXERCISE_DB = exerciseDB;

@@ -10,6 +10,7 @@ import { internationalSeoPages } from '../src/data/internationalSeoPages.js';
 import { turkishSeoPages } from '../src/data/turkishSeoPages.js';
 import { pricingPages } from '../src/data/pricingPages.js';
 import { reviewPages } from '../src/data/reviewPages.js';
+import { EXERCISE_LIBRARY, LIBRARY_PATH } from '../src/data/exerciseLibrary.js';
 import { BASE_URL } from './seo-routes.mjs';
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -57,6 +58,7 @@ const sections = [
   '',
   '## Türkçe rehberler',
   line(getBlogPath('tr'), getBlogCopy('tr').indexTitle, getBlogCopy('tr').indexDescription),
+  line(LIBRARY_PATH, 'Hareket kütüphanesi (Turkish exercise library)', `${EXERCISE_LIBRARY.length} egzersizin doğru formu, çalışan kaslar ve sık hatalar; ${EXERCISE_LIBRARY.filter((item) => item.video).length} harekette video. Her hareket /hareketler/<hareket>-nasil-yapilir adresinde.`),
   ...Object.entries(turkishSeoPages).map(([slug, page]) => line(`/${slug}`, page.metaTitle || page.title, page.description || '')),
   ...blogArticles.filter((article) => getArticleLanguage(article) === 'tr').map((article) => line(getArticlePath(article), article.title, article.description)),
   '',
