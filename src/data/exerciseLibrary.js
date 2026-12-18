@@ -3,7 +3,7 @@
 // technique video the app shows during a workout. Synonyms that share the same
 // form steps (e.g. "şınav" and "push-up") become one page.
 import { EXERCISE_DB } from './exerciseDatabase.js';
-import { EXERCISE_VIDEO_BASE, EXERCISE_VIDEO_VERSION, getExerciseVideoId } from './exerciseVideos.js';
+import { EXERCISE_VIDEO_BASE, EXERCISE_VIDEO_VERSION, getExerciseVideoId, normalizeExerciseName } from './exerciseVideos.js';
 
 export const LIBRARY_PATH = '/hareketler';
 
@@ -124,3 +124,20 @@ function buildLibrary() {
 }
 
 export const EXERCISE_LIBRARY = buildLibrary();
+
+// Name → library page, for linking exercise names on program pages. Matches an
+// exact name or alias first, then the technique video the app would play.
+const BY_ALIAS = new Map();
+const BY_VIDEO = new Map();
+for (const item of EXERCISE_LIBRARY) {
+  for (const alias of item.aliases) BY_ALIAS.set(normalizeExerciseName(alias), item);
+  if (item.video) BY_VIDEO.set(item.video.id, item);
+}
+
+export function findLibraryItem(name) {
+  const key = normalizeExerciseName(name);
+  if (!key) return null;
+  if (BY_ALIAS.has(key)) return BY_ALIAS.get(key);
+  const videoId = getExerciseVideoId(name);
+  return (videoId && BY_VIDEO.get(videoId)) || null;
+}

@@ -16,6 +16,7 @@ import { seoLandingPages } from './seo-static-pages.mjs';
 import { SEO_LAST_REVIEWED, formatReviewedDate, internationalSeoPages, getAlternatesForTurkishPath, getInternationalRelatedPages } from '../src/data/internationalSeoPages.js';
 
 import { formatSampleExercise, getFourWeekPlan, getSampleWeek } from '../src/data/sampleWeekMap.js';
+import { findLibraryItem } from '../src/data/exerciseLibrary.js';
 
 // Blog photos have WebP variants (scripts/optimize-images.mjs); the JPG stays as fallback.
 function blogPicture(article) {
@@ -25,11 +26,19 @@ function blogPicture(article) {
   return `<picture><source type="image/webp" srcset="${escapeHtml(base)}-960.webp 960w, ${escapeHtml(base)}.webp 1600w" sizes="(min-width: 960px) 960px, 100vw">${img}</picture>`;
 }
 
+// Turkish pages link each exercise that has a page in the /hareketler library.
+function sampleExerciseHtml(exercise, copy, lang) {
+  const text = formatSampleExercise(exercise, copy);
+  const item = lang === 'tr' ? findLibraryItem(exercise.name) : null;
+  if (!item || !text.startsWith(exercise.name)) return escapeHtml(text);
+  return `<a href="${item.path}">${escapeHtml(exercise.name)}</a>${escapeHtml(text.slice(exercise.name.length))}`;
+}
+
 function sampleWeekHtml(path, lang) {
   const sample = getSampleWeek(path, lang);
   if (!sample) return '';
   const { days, copy } = sample;
-  const rows = days.map((day) => `<tr><th scope="row">${escapeHtml(day.day)}</th><td>${escapeHtml(day.rest ? copy.restDay : day.focus)}</td><td>${day.rest ? '' : `<ul>${day.exercises.map((exercise) => `<li>${escapeHtml(formatSampleExercise(exercise, copy))}</li>`).join('')}</ul>`}</td></tr>`).join('');
+  const rows = days.map((day) => `<tr><th scope="row">${escapeHtml(day.day)}</th><td>${escapeHtml(day.rest ? copy.restDay : day.focus)}</td><td>${day.rest ? '' : `<ul>${day.exercises.map((exercise) => `<li>${sampleExerciseHtml(exercise, copy, lang)}</li>`).join('')}</ul>`}</td></tr>`).join('');
   const fourWeek = getFourWeekPlan(path, lang);
   const fourWeekHtml = fourWeek
     ? `<h3>${escapeHtml(fourWeek.title)}</h3><p>${escapeHtml(fourWeek.intro)}</p><table><thead><tr>${fourWeek.columns.map((column) => `<th scope="col">${escapeHtml(column)}</th>`).join('')}</tr></thead><tbody>${fourWeek.rows.map((row) => `<tr><th scope="row">${escapeHtml(row[0])}</th>${row.slice(1).map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`

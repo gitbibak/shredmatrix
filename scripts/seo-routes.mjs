@@ -20,6 +20,10 @@ const turkishPageLastmod = {
 // Pages whose title, description or copy changed in the 29 November 2026 audit.
 const TURKISH_UPDATED_2026_11_29 = new Set(["28-gunluk-challenge", "30-gunluk-evde-spor-programi", "40-yas-ustu-evde-spor-programi", "baslangic-pilates-programi", "bazal-metabolizma-hesaplama", "direnc-bandi-antrenman-programi", "evde-dambil-antrenman-programi", "evde-kas-gelistirme-hareketleri", "fotografla-kalori-hesaplama", "gunluk-kalori-ihtiyaci-hesaplama", "kadinlar-icin-evde-spor-programi", "kalori-makro-takibi", "pilates-mi-yoga-mi", "ucretsiz-fitness-uygulamasi", "uyku-meditasyonu", "yoga-uygulamasi"]);
 
+// Pages changed on 18 December 2026: exercise names in the sample week link to
+// the /hareketler library; the two below also got new titles and FAQs.
+const TURKISH_UPDATED_2026_12_18 = new Set(['evde-kas-gelistirme-hareketleri', 'baslangic-pilates-programi', 'evde-spor-programi', 'evde-dambil-antrenman-programi', 'direnc-bandi-antrenman-programi', '30-gunluk-evde-spor-programi', 'kadinlar-icin-evde-spor-programi', '40-yas-ustu-evde-spor-programi', '28-gunluk-challenge', 'pilates-programi']);
+
 export const BASE_URL = 'https://fullbalance.app';
 
 export const publicPages = [
@@ -40,7 +44,7 @@ export const publicPages = [
   ['/blog', '2026-10-10'],
   ['/en/blog', '2026-10-10'],
   ['/es/blog', '2026-10-10'],
-  ...Object.keys(turkishSeoPages).map((slug) => [`/${slug}`, TURKISH_UPDATED_2026_11_29.has(slug) ? '2026-11-29' : (turkishPageLastmod[slug] || '2026-09-02')]),
+  ...Object.keys(turkishSeoPages).map((slug) => [`/${slug}`, TURKISH_UPDATED_2026_12_18.has(slug) ? '2026-12-18' : TURKISH_UPDATED_2026_11_29.has(slug) ? '2026-11-29' : (turkishPageLastmod[slug] || '2026-09-02')]),
   ...blogArticles.map((article) => [getArticlePath(article), article.updatedAt]),
   // Every international landing changed in the 29 November 2026 audit (titles, copy, Pro plan wording).
   ...internationalSeoPages.map((page) => [page.path, '2026-12-11']),

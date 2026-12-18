@@ -1,7 +1,22 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, Moon, Printer } from 'lucide-react';
 import { formatSampleExercise, getFourWeekPlan, getSampleWeek } from '../data/sampleWeekMap';
+import { findLibraryItem } from '../data/exerciseLibrary';
 import { trackEvent, trackLandingCta } from '../lib/analytics';
+
+// Turkish pages link an exercise to its /hareketler page when the library has one
+// (a full page load: the library pages are standalone HTML, not app routes).
+function SampleExercise({ exercise, copy, lang }) {
+  const text = formatSampleExercise(exercise, copy);
+  const item = lang === 'tr' ? findLibraryItem(exercise.name) : null;
+  if (!item || !text.startsWith(exercise.name)) return text;
+  return (
+    <>
+      <a href={item.path} className="text-slate-200 underline decoration-slate-600 underline-offset-2 hover:text-orange-300">{exercise.name}</a>
+      {text.slice(exercise.name.length)}
+    </>
+  );
+}
 
 /**
  * Real beginner week from the plan engine, shown on home-workout landing pages
@@ -47,7 +62,9 @@ export default function SampleHomeWeek({ path, lang = 'tr', registerUrl = '/auth
                   <td className="px-4 py-3 text-slate-400">
                     <ul className="space-y-1">
                       {day.exercises.map((exercise) => (
-                        <li key={`${day.day}-${exercise.name}`}>{formatSampleExercise(exercise, copy)}</li>
+                        <li key={`${day.day}-${exercise.name}`}>
+                          <SampleExercise exercise={exercise} copy={copy} lang={lang} />
+                        </li>
                       ))}
                     </ul>
                   </td>
