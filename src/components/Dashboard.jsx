@@ -15,6 +15,7 @@ const ProgressTracker = lazy(() => import('./ProgressTracker'));
 const loadProfilePage = () => import('./ProfilePage');
 const ProfilePage = lazy(loadProfilePage);
 const WaterTracker = lazy(() => import('./WaterTracker'));
+const SleepTracker = lazy(() => import('./SleepTracker'));
 const WorkoutTimer = lazy(() => import('./WorkoutTimer'));
 const WeeklyReport = lazy(() => import('./WeeklyReport'));
 const MonthlyReport = lazy(() => import('./MonthlyReport'));
@@ -22,30 +23,25 @@ const Achievements = lazy(() => import('./Achievements'));
 const RecoveryGuide = lazy(() => import('./RecoveryGuide'));
 const ShareCard = lazy(() => import('./ShareCard'));
 const BodyMeasurements = lazy(() => import('./BodyMeasurements'));
-const SleepTracker = lazy(() => import('./SleepTracker'));
 const CalorieCalc = lazy(() => import('./CalorieCalc'));
 const DataExport = lazy(() => import('./DataExport'));
 const ProgramAdvisor = lazy(() => import('./ProgramAdvisor'));
 const TodayFocusPanel = lazy(() => import('./TodayFocusPanel'));
 const Challenge28Card = lazy(() => import('./Challenge28Card'));
-const BalanceScoreCard = lazy(() => import('./BalanceScoreCard'));
 const MuscleRecovery = lazy(() => import('./MuscleRecovery'));
 const StreakCalendar = lazy(() => import('./StreakCalendar'));
 const LongevityPanel = lazy(() => import('./LongevityPanel'));
 const PushPermission = lazy(() => import('./PushPermission'));
 const MilestoneStoryPrompt = lazy(() => import('./MilestoneStoryPrompt'));
 const HeardFromCard = lazy(() => import('./HeardFromCard'));
-const EmailReminderCard = lazy(() => import('./EmailReminderCard'));
-const EngagementSlot = lazy(() => import('./EngagementSlot'));
 
-const DailyChallenge = lazy(() => import('./DailyChallenge'));
 const Leaderboard = lazy(() => import('./Leaderboard'));
 
 import BrandMark from './BrandMark';
 import {
   Sparkles, UtensilsCrossed, Dumbbell, TrendingUp, User,
   LogOut, Target, CalendarCheck, Share2, ChevronDown,
-  Calculator, SlidersHorizontal, HeartPulse, Trophy,
+  Calculator, SlidersHorizontal, HeartPulse,
 } from 'lucide-react';
 
 
@@ -118,7 +114,6 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
   const [showNutritionTools, setShowNutritionTools] = useState(startTab.fromLanding);
   const [showWorkoutTools, setShowWorkoutTools] = useState(false);
   const [showLongevity, setShowLongevity] = useState(false);
-  const [showChallenge, setShowChallenge] = useState(false);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [daysSinceJoin] = useState(() => {
     try { const d = localStorage.getItem('shredmatrix_first_login'); return d ? Math.floor((Date.now() - new Date(d).getTime()) / 86400000) : 0; } catch (err) { console.warn('[Dashboard]', err?.message || err); return 0; }
@@ -386,26 +381,15 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
               <Suspense fallback={<div className="flex items-center justify-center py-12"><div className="w-6 h-6 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" /></div>}>
               <motion.div variants={containerVariants} initial="hidden" animate="visible">
                 <motion.div variants={columnVariants} className="max-w-4xl mx-auto space-y-4">
+                  {/* Today stays short: the workout, water and at most one prompt.
+                      Balance score, daily challenge, sleep, support asks and the email
+                      reminder question (no email provider yet) were removed in Dec 2026;
+                      usage data showed few members opening them. */}
                   <TodayFocusPanel plan={plan} onNavigate={navigateFromToday} />
-                  <EmailReminderCard key={`email-${user?.id}`} userId={user?.id} lang={lang} />
-                  <EngagementSlot key={user?.id} lang={lang} />
-                  <MilestoneStoryPrompt key={`review-${user?.id}`} lang={lang} userId={user?.id} />
+                  <WaterTracker compact />
                   <Challenge28Card plan={plan} onPlanUpdate={onPlanUpdate} lang={lang} />
-                  <BalanceScoreCard plan={plan} />
+                  <MilestoneStoryPrompt key={`review-${user?.id}`} lang={lang} userId={user?.id} />
                   <HeardFromCard key={user?.id} userId={user?.id} lang={lang} />
-                  <div className="grid grid-cols-2 gap-3">
-                    <WaterTracker compact />
-                    <SleepTracker compact />
-                  </div>
-                  <DisclosureSection
-                    title={t('dashboard.simple.challengeTitle')}
-                    description={t('dashboard.simple.challengeDesc')}
-                    icon={Trophy}
-                    open={showChallenge}
-                    onToggle={() => setShowChallenge((value) => !value)}
-                  >
-                    <DailyChallenge />
-                  </DisclosureSection>
                   <PushPermission daysSinceJoin={daysSinceJoin} />
                 </motion.div>
               </motion.div>
@@ -525,6 +509,7 @@ export default function Dashboard({ plan, user, onBack, onLogout, onPlanUpdate, 
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                       <StreakCalendar plan={plan} /><Achievements plan={plan} user={user} />
                     </div>
+                    <SleepTracker compact />
                     <DisclosureSection title={t('dashboard.simple.longevityTitle')} description={t('dashboard.simple.longevityDesc')} icon={HeartPulse} open={showLongevity} onToggle={() => setShowLongevity((value) => !value)}>
                       <LongevityPanel plan={plan} />
                     </DisclosureSection>
