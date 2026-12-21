@@ -142,14 +142,21 @@ describe('TodayFocusPanel first workout', () => {
   it('offers the first training day right away when the member has no workouts yet, even on a rest day', async () => {
     const onNavigate = vi.fn();
     getWorkoutLogs.mockResolvedValue([]);
-    const restEveryDayButMonday = plan;
-    renderPanel(restEveryDayButMonday, onNavigate);
-
+    // Train only on the day after today, so today is always a rest day.
     const todayIndex = (new Date().getDay() + 6) % 7;
+    const trainingIndex = (todayIndex + 1) % 7;
+    const restToday = {
+      ...plan,
+      workoutSplit: Array.from({ length: 7 }, (_, index) => (index === trainingIndex
+        ? { day: 'Antrenman', focus: 'Tam Vücut', exercises: [{ name: 'Squat' }] }
+        : { day: `Dinlenme ${index}`, focus: 'Dinlenme', isRest: true })),
+    };
+    renderPanel(restToday, onNavigate);
+
     const cta = await screen.findByRole('button', { name: /İlk antrenmanı şimdi başlat/i });
     fireEvent.click(cta);
-    expect(onNavigate).toHaveBeenCalledWith('workout', 0, { start: true });
-    if (todayIndex !== 0) expect(screen.getByText(/ilk antrenmanı istediğin gün yapabilirsin/i)).toBeInTheDocument();
+    expect(onNavigate).toHaveBeenCalledWith('workout', trainingIndex, { start: true });
+    expect(screen.getByText(/ilk antrenmanı istediğin gün yapabilirsin/i)).toBeInTheDocument();
   });
 
   it('keeps the normal view once a workout has been logged', async () => {

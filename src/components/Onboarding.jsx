@@ -127,8 +127,8 @@ function toggleMultiValue(values, value, noneValue = 'none') {
 // ═════════════════════════════════════════════════════════
 // Onboarding Component
 // ═════════════════════════════════════════════════════════
-export default function Onboarding({ onSubmit, initialData = null, resetDraftKey = 0, defaultName = '' }) {
-  const { t } = useTranslation();
+export default function Onboarding({ onSubmit, initialData = null, resetDraftKey = 0, defaultName = '', onLogin = null }) {
+  const { t, lang } = useTranslation();
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -405,6 +405,15 @@ export default function Onboarding({ onSubmit, initialData = null, resetDraftKey
           <p className="text-slate-500 text-sm font-outfit">
             {t('onboarding.step1.subtitle')}
           </p>
+          {/* Returning members on a new device would otherwise build a second, guest plan. */}
+          {onLogin && (
+            <p className="mt-2 text-xs text-slate-500">
+              {lang === 'tr' ? 'Zaten hesabın var mı?' : lang === 'es' ? '¿Ya tienes cuenta?' : 'Already have an account?'}{' '}
+              <button type="button" onClick={onLogin} className="font-semibold text-orange-400 underline underline-offset-2 hover:text-orange-300">
+                {lang === 'tr' ? 'Giriş yap' : lang === 'es' ? 'Inicia sesión' : 'Sign in'}
+              </button>
+            </p>
+          )}
         </motion.div>
 
         {/* ── Progress Bar ── */}

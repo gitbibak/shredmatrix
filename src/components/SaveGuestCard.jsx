@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, ShieldCheck } from 'lucide-react';
 import { saveGuestAccount } from '../lib/dataService';
 import { trackEvent } from '../lib/analytics';
@@ -11,7 +12,7 @@ const COPY = {
     email: 'E-posta', password: 'Şifre (10+ karakter, büyük/küçük harf, rakam, sembol)', cta: 'Hesabımı kaydet', saving: 'Kaydediliyor…',
     done: 'Hesabın kaydedildi. Artık bu e-postayla her cihazdan girebilirsin.',
     errEmail: 'Geçerli bir e-posta yaz.', errPassword: 'Şifre en az 10 karakter olmalı; büyük ve küçük harf, rakam ve sembol içermeli.',
-    errTaken: 'Bu e-postayla zaten bir hesap var. Çıkış yapıp o hesapla giriş yapabilirsin.', errGeneric: 'Kaydedilemedi. Lütfen tekrar dene.',
+    errTaken: 'Bu e-postayla zaten bir hesap var.', login: 'O hesapla giriş yap', loginNote: 'Bu misafir plan bu cihazda kalmaz; kayıtlı hesabındaki planın açılır.', errGeneric: 'Kaydedilemedi. Lütfen tekrar dene.',
     note: 'Kredi kartı yok, ücret yok.',
   },
   en: {
@@ -20,7 +21,7 @@ const COPY = {
     email: 'Email', password: 'Password (10+ characters, upper/lower case, number, symbol)', cta: 'Save my account', saving: 'Saving…',
     done: 'Your account is saved. You can now sign in with this email on any device.',
     errEmail: 'Enter a valid email.', errPassword: 'Use at least 10 characters with upper and lower case letters, a number and a symbol.',
-    errTaken: 'An account already uses this email. Sign out and sign in to that account instead.', errGeneric: "Couldn't save. Please try again.",
+    errTaken: 'An account already uses this email.', login: 'Sign in to that account', loginNote: 'This guest plan is not kept; your saved account opens instead.', errGeneric: "Couldn't save. Please try again.",
     note: 'No credit card, no cost.',
   },
   es: {
@@ -29,7 +30,7 @@ const COPY = {
     email: 'Email', password: 'Contraseña (10+ caracteres, mayúscula/minúscula, número, símbolo)', cta: 'Guardar mi cuenta', saving: 'Guardando…',
     done: 'Tu cuenta está guardada. Ya puedes entrar con este email en cualquier dispositivo.',
     errEmail: 'Escribe un email válido.', errPassword: 'Usa al menos 10 caracteres con mayúsculas y minúsculas, un número y un símbolo.',
-    errTaken: 'Ya existe una cuenta con este email. Cierra sesión y entra con esa cuenta.', errGeneric: 'No se pudo guardar. Inténtalo de nuevo.',
+    errTaken: 'Ya existe una cuenta con este email.', login: 'Entrar en esa cuenta', loginNote: 'Este plan de invitado no se guarda; se abre tu cuenta guardada.', errGeneric: 'No se pudo guardar. Inténtalo de nuevo.',
     note: 'Sin tarjeta y sin coste.',
   },
 };
@@ -42,6 +43,8 @@ export default function SaveGuestCard({ lang = 'tr', name = '', surface = 'today
   const [password, setPassword] = useState('');
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
+  const [emailTaken, setEmailTaken] = useState(false);
+  const navigate = useNavigate();
 
   const submit = async (event) => {
     event.preventDefault();
@@ -61,6 +64,7 @@ export default function SaveGuestCard({ lang = 'tr', name = '', surface = 'today
       const taken = message.includes('already') || message.includes('registered') || message.includes('exists');
       trackEvent('guest_save_failed', { language: lang, reason: taken ? 'email_taken' : 'error' });
       setError(taken ? c.errTaken : c.errGeneric);
+      setEmailTaken(taken);
       setState('idle');
     }
   };
@@ -89,6 +93,12 @@ export default function SaveGuestCard({ lang = 'tr', name = '', surface = 'today
             placeholder={c.password} aria-label={c.password} className="min-h-12 w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
         </label>
         {error && <p role="alert" className="text-xs text-rose-300">{error}</p>}
+        {emailTaken && (
+          <div className="rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-slate-400">
+            <button type="button" onClick={() => navigate('/auth?mode=login')} className="font-semibold text-orange-400 underline underline-offset-2">{c.login}</button>
+            <p className="mt-1">{c.loginNote}</p>
+          </div>
+        )}
         <button type="submit" disabled={state === 'saving'}
           className="min-h-12 w-full rounded-xl bg-orange-500 font-outfit text-sm font-extrabold text-white hover:bg-orange-400 disabled:opacity-60">
           {state === 'saving' ? c.saving : c.cta}
