@@ -38,6 +38,7 @@ const sections = [
   `- English entry: ${BASE_URL}/en/`,
   `- Spanish entry: ${BASE_URL}/es/`,
   `- Turkish entry: ${BASE_URL}/`,
+  `- Markdown: every page below also has a plain Markdown copy at the same URL plus ".md" (for example ${BASE_URL}/en/pricing.md, ${BASE_URL}/hareketler/sinav-push-up-nasil-yapilir.md).`,
   '',
   '## Key facts',
   ...facts.map((fact) => `- ${fact}`),

@@ -62,7 +62,7 @@ for (const article of blogArticles) {
       assert(html.includes(`hreflang="${getArticleLanguage(translated)}" href="${BASE_URL}${getArticlePath(translated)}"`), `${path} translation alternate is missing`);
     }
   } else {
-    assert(!html.includes('rel="alternate"'), `${path} has an incorrect language alternate`);
+    assert(!/rel="alternate"[^>]*hreflang=/.test(html), `${path} has an incorrect language alternate`);
   }
   if (article.cta) {
     assert(html.includes(`href="${article.cta.href}"`), `${path} article CTA link is missing`);
