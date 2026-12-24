@@ -141,7 +141,7 @@ function exercisePage(item) {
       description: `${name} hareketinin doğru formu: ${item.steps[0]}`,
       thumbnailUrl: [item.video.poster],
       contentUrl: item.video.mp4,
-      uploadDate: '2026-10-01',
+      uploadDate: '2026-10-01T00:00:00+03:00',
       inLanguage: 'tr',
     });
   }
